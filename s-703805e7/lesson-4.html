@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעור 04 מתוך 13 · Claude שמכיר אותך, ומה לא מכניסים | AI Lab</title>
+<title>שיעור 04 · מיילים באנגלית ללקוחות | AI Lab</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,315 +158,378 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
   .pbox pre{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* המשימה לשבוע: תיבות סימון שנשמרות במחשב הזה */
-.tasks{display:grid;margin-top:2px}
-.tasks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
-.tasks label:first-child{border-top:0;padding-top:2px}
-.tasks input{width:19px;height:19px;margin-top:4px;accent-color:var(--amber);flex:none;cursor:pointer}
-.tasks label:has(input:checked) span{color:var(--txt-faint);text-decoration:line-through}
-/* כפתור ההעתקה לא מסתיר את הכותרת של התיבה */
-.pbox .pcap{padding-inline-start:100px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;vertical-align:middle}
-.dot.g{background:#5f8f6a}.dot.y{background:#d9b23c}.dot.r{background:#c0584a}
+</style>
+<style>
+/* תוספת לשיעור: פסקאות בתוך קופסת צעד, ותיבות סימון למשימה */
+.do p{margin:0 0 10px;font-size:clamp(15px,1.9vw,17px);color:var(--txt)}
+.do p:last-child{margin-bottom:0}
+.do p b{font-weight:500;color:#fff}
+.ex p b{font-weight:500;color:#fff}
+.pbox:has(.copy)>.pcap{min-height:34px;display:flex;align-items:center;padding-inline-start:84px;margin:0 0 4px}
+.tasks{display:grid;gap:10px;margin-top:2px}
+.tasks-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
+.tasks-h b{font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
+.tasks-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.tasks-h .tk-count{color:var(--amber);order:2}
+.tk{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:rgba(18,23,31,.86);border-radius:4px;padding:12px 14px;cursor:pointer;font-size:clamp(14.5px,1.8vw,16.5px);color:var(--txt);transition:border-color .15s}
+.tk:hover{border-color:var(--amber-soft)}
+.tk input{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;margin:3px 0 0;border:1px solid var(--amber-soft);border-radius:3px;background:transparent;cursor:pointer;display:grid;place-content:center}
+.tk input:checked{background:var(--amber);border-color:var(--amber)}
+.tk input:checked::after{content:"";width:5px;height:9px;border:solid #12100b;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tk.on{border-color:var(--amber-soft)}
+.tk.on span{color:var(--txt-dim);text-decoration:line-through;text-decoration-color:var(--amber-soft)}
 </style>
 </head>
 <body>
 <div class="deck">
   <div class="topbar">
-    <span class="b">AI Lab</span><span>· שיעור 04 מתוך 13</span>
-    <span class="tb-title">Claude שמכיר אותך, ומה לא מכניסים</span>
+    <span class="b">AI Lab</span><span>· שיעור 04 מתוך 12</span>
+    <span class="tb-title">חלק ב · מיילים באנגלית ללקוחות</span>
     <a class="tb-back" href="index.html">חזרה לפורטל</a>
-    <span class="mono"><span id="cur">1</span> / <span id="tot">20</span></span>
+    <span class="mono"><span id="cur">1</span> / <span id="tot">1</span></span>
   </div>
   <div class="pbar"><div id="pfill"></div></div>
 
   <main id="stage">
-
     <!-- 1 -->
     <section class="slide title-slide active">
-      <div class="kick">שיעור 04 מתוך 13 · חלק א: הבסיס</div>
-      <h1 class="big">Claude שמכיר אותך,<br>ומה לא מכניסים</h1>
-      <p class="sub">כל שיחה חדשה עם Claude מתחילה מאפס. היום כותבים לו דף היכרות קבוע, <bdi class="mono">CLAUDE.md</bdi>, שהוא קורא בתחילת כל שיחה. ומסדרים ביחד מה מותר להכניס לכלי, ומה לא.</p>
-      <p class="note"><b>מה בונים היום:</b> קובץ <bdi class="mono">CLAUDE.md</bdi> בשורש <bdi class="mono">Shemer AI</bdi>, ורשימת "לא מכניסים" אישית בקובץ <bdi>לא-מכניסים.md</bdi>.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 04 · חלק א</div>
+      <div class="kick">שיעור 04 מתוך 12 · חלק ב: העבודה היומיומית</div>
+      <h1 class="big">מיילים באנגלית<br>ללקוחות</h1>
+      <p class="sub">רוב הלקוחות שלך כותבים באנגלית. היום עוברים מנקודות בעברית למייל באנגלית ברמה גבוהה, בטון שלך. ולפני כל שליחה, Claude מתרגם חזרה לעברית, כדי שתדע בדיוק מה יוצא בשמך.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 04 · חלק ב</div>
     </section>
 
     <!-- 2 -->
     <section class="slide">
-      <div class="kick">היום נלמד</div>
-      <h2>חמישה דברים</h2>
+      <div class="kick">מה לומדים היום</div>
+      <h2>שש מיומנויות למייל באנגלית</h2>
       <div class="rule"></div>
       <ul class="num">
-        <li><b>למה Claude שוכח בין שיחות</b> <span>כל שיחה חדשה מתחילה מאפס. הוא לא זוכר מה דיברתם אתמול.</span></li>
-        <li><b>הקובץ CLAUDE.md</b> <span>קובץ הוראות קבוע. Claude קורא אותו לבד בתחילת כל שיחה שנפתחת מתוך <bdi class="mono">Shemer AI</bdi>.</span></li>
-        <li><b>Claude מראיין אותך</b> <span>הוא שואל, אתה עונה, והוא כותב: מי אתה, מה החברה עושה, איך אתה כותב ומדבר.</span></li>
-        <li><b>רמזור המידע</b> <span>ירוק מכניסים, צהוב מנקים קודם, אדום לא מכניסים.</span></li>
-        <li><b>רשימת "לא מכניסים" שלך</b> <span>והגנה קטנה בתוך CLAUDE.md, ליתר ביטחון.</span></li>
+        <li><b>מנקודות בעברית למייל באנגלית</b> <span>אתה חושב ומחליט בעברית. Claude כותב באנגלית ברמה גבוהה.</span></li>
+        <li><b>כיוונון טון</b> <span>טון הוא איך המייל נשמע, לא מה כתוב בו. חם, מדויק, יוקרתי, קצר: ומה ההבדל ביניהם.</span></li>
+        <li><b>תשובה למייל שקיבלת</b> <span>קודם מבינים מה הלקוח שואל, אחר כך עונים.</span></li>
+        <li><b>הודעת וואטסאפ קצרה באנגלית</b> <span>אותו רעיון, בשתיים או שלוש שורות.</span></li>
+        <li><b>בדיקה לפני שליחה</b> <span>Claude מתרגם חזרה לעברית, כדי שתבין בדיוק מה יוצא בשמך.</span></li>
+        <li><b>הקובץ "הקול שלי באנגלית"</b> <span>כדי ש-Claude יכתוב כמוך, בכל פעם, בלי הסבר.</span></li>
       </ul>
+      <p class="note"><b>מה בונים היום:</b> שלושה מיילים אמיתיים שאתה שולח, וקובץ <bdi class="mono">הקול-שלי-באנגלית.md</bdi> בתיקייה <bdi class="mono">מיילים</bdi>.</p>
     </section>
 
     <!-- 3 -->
     <section class="slide">
       <div class="kick">מה נעשה היום</div>
-      <h2>חמישה דברים, בסדר הזה</h2>
+      <h2>חמישה שלבים, על חומר אמיתי שלך</h2>
       <div class="rule"></div>
       <ul class="num">
-        <li><b>ניסוי קטן</b> <span>מה Claude יודע עליך בשיחה חדשה.</span></li>
-        <li><b>Claude מראיין אותך</b> <span>שאלה אחת בכל פעם. אפשר לענות בקצרה.</span></li>
-        <li><b>טיוטה, תיקון ושמירה</b> <span>הקובץ <bdi class="mono">CLAUDE.md</bdi> נשמר רק אחרי שקראת ואישרת.</span></li>
-        <li><b>בודקים שזה עובד</b> <span>שיחה חדשה, אותה שאלה, תשובה אחרת.</span></li>
-        <li><b>הרמזור, והרשימה שלך</b> <span>הקובץ <bdi>לא-מכניסים.md</bdi>, ושורת הגנה ב-<bdi class="mono">CLAUDE.md</bdi>.</span></li>
+        <li><b>מייל ראשון</b> <span>מנקודות בעברית למייל באנגלית.</span></li>
+        <li><b>מכווננים טון</b> <span>שתי גרסאות, בוחרים אחת, ומתקנים עד שזה נשמע כמוך.</span></li>
+        <li><b>תשובה למייל של לקוח, והודעת וואטסאפ</b> <span>על חומר אמיתי שהבאת.</span></li>
+        <li><b>בדיקה לפני שליחה</b> <span>תרגום חזרה לעברית, ואתה שולח.</span></li>
+        <li><b>הקול שלך</b> <span>Claude כותב את <bdi class="mono">הקול-שלי-באנגלית.md</bdi> מתוך המיילים שאישרת.</span></li>
       </ul>
-      <p class="note"><b>מביאים לשיעור</b> את שלושת הדברים שרשמת השבוע: מה חשוב ש-Claude יידע עליך ועל איך אתה כותב. הראיון לוקח את רוב השיעור, וזה בסדר.</p>
+      <p class="note"><b>להביא לשיעור:</b> את שלושת המיילים מהמשימה של השבוע, עם נקודות בעברית לכל אחד, ואת המיילים הישנים שאתה אוהב. בלי שמות וטלפונים.</p>
     </section>
 
     <!-- 4 -->
     <section class="slide">
-      <div class="kick">למה הוא שוכח</div>
-      <h2>עובד חדש, כל בוקר מחדש</h2>
+      <div class="kick">המסלול של כל מייל</div>
+      <h2>חמישה שלבים, תמיד באותו סדר</h2>
       <div class="rule"></div>
-      <p class="lead">כל שיחה חדשה עם Claude מתחילה מאפס. הוא לא זוכר את השיחות הקודמות. אז שמים לו על השולחן דף אחד, שהוא קורא בכל פעם שהוא מתחיל.</p>
-      <div class="compare">
-        <div class="card bad"><span class="lbl mono">בלי הדף</span><ul><li>מסבירים מי אתה בכל שיחה</li><li>מתקנים את אותו טון שוב ושוב</li></ul></div>
-        <div class="card good"><span class="lbl mono">עם CLAUDE.md</span><ul><li>הוא כבר יודע מי אתה ואיך אתה כותב</li><li>הכללים שלך עובדים בכל בקשה</li></ul></div>
-      </div>
+      <ul class="num">
+        <li><b>נקודות בעברית</b> <span>כמו שהן בראש, עם מטרה ואורך.</span></li>
+        <li><b>טיוטה באנגלית</b> <span>Claude כותב. במקום שם: [Name].</span></li>
+        <li><b>כיוונון טון</b> <span>תיקון קצר, באותה שיחה.</span></li>
+        <li><b>תרגום חזרה לעברית</b> <span>בודקים שזה מה שהתכוונת.</span></li>
+        <li><b>אתה שולח</b> <span>מתוכנת המייל שלך, עם השם האמיתי.</span></li>
+      </ul>
+      <p class="note">לכל צעד בשקפים הבאים: מה עושים, למה זה חשוב, וממה נזהרים. כל בקשה אפשר להעתיק בכפתור.</p>
     </section>
 
     <!-- 5 -->
     <section class="slide">
       <div class="kick">עושים ביחד · צעד 01 מתוך 07</div>
-      <h2>הניסוי: מה הוא זוכר?</h2>
+      <h2>נקודות בעברית, מייל באנגלית</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> נכנסים במסלול הקבוע, פותחים New Session, ושואלים: "מה אתה יודע עליי, ואיך אני אוהב שכותבים לי?"</p>
-      <div class="compare">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>כל שיחה חדשה מתחילה בלי זיכרון של השיחות הקודמות. כמו עובד חדש שמגיע כל בוקר ולא זוכר את אתמול. לכן צריך דף שהוא קורא בכל בוקר.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>זו לא תקלה, ככה הכלי בנוי. הפתרון הוא קובץ, לא להסביר את עצמך מחדש בכל שיחה.</p></div>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>נכנסים במסלול הקבוע, New Session. בוחרים אחד משלושת המיילים שהכנת. כותבים את הנקודות בעברית, כמו שהן בראש, ומוסיפים מה המטרה ומה האורך. שולחים.</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>אתה יודע מה להגיד. Claude יודע איך להגיד את זה באנגלית טובה. ככה אתה חושב בעברית, והלקוח קורא אנגלית ברמה גבוהה.</li></ul></div>
       </div>
-      <div class="pbox"><p class="pcap">שאלת הבדיקה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>מה אתה יודע עליי, ואיך אני אוהב שכותבים לי? תענה בחמש שורות.</pre></div>
+      <p class="note"><b>ממה נזהרים:</b> במקום שם הלקוח כותבים [Name]. את השם האמיתי מוסיפים בתוכנת המייל, לא אצל Claude.</p>
+      <div class="pbox"><p class="pcap">מייל מנקודות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>כתוב מייל באנגלית ללקוח שמתעניין בדירה בפרויקט שלי. במקום השם שלו כתוב [Name].
+המטרה: [מה אני רוצה שיקרה, למשל: לקבוע ביקור / לשלוח חומר / לענות על שאלה].
+הנקודות שלי בעברית:
+- [נקודה]
+- [נקודה]
+- [נקודה]
+טון: חם ומדויק, יוקרתי בשקט, בלי מילים מכירתיות.
+אורך: עד [מספר] שורות.
+אל תוסיף הבטחות, מועדים, מחירים או פרטים שלא כתבתי. מה שחסר, סמן [להשלים].</pre></div>
     </section>
 
     <!-- 6 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 02 מתוך 07</div>
-      <h2>מה זה CLAUDE.md</h2>
+      <div class="kick">דוגמה</div>
+      <h2>מנקודות למייל</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> מכירים את הקובץ: קובץ טקסט רגיל, בשם הזה בדיוק, בשורש של <bdi class="mono">Shemer AI</bdi>. "שורש" אומר ישר בתוך התיקייה, לא בתוך אחת מתתי-התיקיות. Claude קורא אותו לבד בתחילת כל שיחה שנפתחת מהתיקייה.</p>
-      <div class="compare">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>מה שכתוב בו, לא צריך להסביר שוב: מי אתה, איך לכתוב לך, ומה הכללים שלך.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>השם חייב להיות בדיוק CLAUDE.md, באותיות גדולות. והוא עובד רק כשנכנסת במסלול הקבוע, כש-<bdi class="mono">Shemer AI</bdi> פתוחה ב-Cursor.</p></div>
+      <div class="grid2">
+        <div class="pbox"><p class="pcap">הנקודות שלך, בעברית</p><pre>- תודה על הביקור אתמול
+- אשלח תוכנית של הדירה
+- מציע שיחה קצרה בשבוע הבא
+- בלי לחץ</pre></div>
+        <div class="pbox"><p class="pcap">המייל של Claude, באנגלית</p><pre dir="ltr" style="direction:ltr;text-align:left">Dear [Name],
+
+Thank you for visiting yesterday. It was a pleasure to show you the apartment.
+
+As we discussed, I am attaching the floor plan.
+
+Would a short call next week suit you? I would be glad to answer any questions.
+
+Warm regards,
+[Your name]</pre></div>
       </div>
+      <p class="note">דוגמה בדויה. אין במייל מועד מדויק, מחיר או הבטחה, כי לא היו בנקודות.</p>
     </section>
 
     <!-- 7 -->
     <section class="slide">
-      <div class="kick">מה יש בקובץ</div>
-      <h2>CLAUDE.md, דוגמה קצרה</h2>
+      <div class="kick">עושים ביחד · צעד 02 מתוך 07</div>
+      <h2>מכווננים טון</h2>
       <div class="rule"></div>
-      <div class="pbox"><p class="pcap">דוגמה למבנה בלבד</p><pre># מי אני
-יזם נדל&quot;ן. מוביל בעצמי את המכירות בפרויקט שלי.
-
-# איך לכתוב לי
-עברית פשוטה, קצר ולעניין. בלי מילים טכניות.
-
-# איך אני כותב ללקוחות
-באנגלית, חם ומדויק. בלי מילים מכירתיות.
-
-# כללים
-- אתה מכין, אני שולח.
-- לא ממציאים מספרים. מה שחסר: [להשלים].
-
-# התיקיות שלי
-מיילים · דירות · מסמכים · תוכניות · הדמיות · דפים</pre></div>
-      <p class="note">הקובץ שלך ייכתב מהראיון, במילים שלך. זו רק דוגמה למבנה.</p>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>מבקשים שתי גרסאות של אותו מייל, בטון שונה. בוחרים אחת, ומתקנים בתיקון קצר: "חם יותר", "קצר יותר", "פחות מכירתי".</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>ללקוחות ברמה הזאת, הטון הוא חלק מהמסר. מייל מכירתי מדי מרגיש זול. מייל יבש מדי מרגיש מרוחק.</li></ul></div>
+      </div>
+      <p class="note"><b>ממה נזהרים:</b> יוקרתי לא אומר מילים גבוהות ותארים מפוצצים. באנגלית, יוקרה נשמעת שקטה ומדויקת. יותר מדי <bdi dir="ltr">stunning</bdi> או <bdi dir="ltr">exclusive</bdi>? מבקשים להוריד.</p>
+      <div class="pbox"><p class="pcap">שתי גרסאות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>תן לי שתי גרסאות של המייל: אחת חמה ואישית יותר, ואחת קצרה ועניינית.
+מתחת לכל גרסה, משפט אחד בעברית: מה ההבדל ביניהן.</pre></div>
+      <div class="pbox"><p class="pcap">כיוונון טון · להעתקה</p><button class="copy" type="button">העתקה</button><pre>קח את הגרסה [הראשונה / השנייה] ותעשה אותה [חמה יותר / קצרה יותר / פחות מכירתית].
+אל תשנה את התוכן, רק את הטון.</pre></div>
     </section>
 
     <!-- 8 -->
     <section class="slide">
-      <div class="kick">איפה הוא יושב</div>
-      <h2>בשורש, ישר בתוך Shemer AI</h2>
+      <div class="kick">טון</div>
+      <h2>ארבע מילים לטון</h2>
       <div class="rule"></div>
-      <ul class="b">
-        <li><b>Shemer AI</b><span>התיקייה הראשית, בתוך "מסמכים".</span></li>
-        <li><b>CLAUDE.md</b><span>ישר בתוכה. Claude קורא אותו בתחילת כל שיחה.</span></li>
-        <li><b>על-עצמי.md · לא-מכניסים.md</b><span>גם הם בשורש.</span></li>
-        <li><b>מיילים · דירות · מסמכים · תוכניות · הדמיות · דפים</b><span>תתי-התיקיות, לפי נושא.</span></li>
-      </ul>
-      <p class="note"><b>זה עובד רק במסלול הקבוע:</b> Cursor, פותחים את Shemer AI, הכפתור של Claude, New Session.</p>
+      <div class="grid2">
+        <div class="card"><span class="tag">חם</span><h3>אישי, בלי להתחנף</h3><p><bdi dir="ltr">It was a pleasure to meet you.</bdi></p></div>
+        <div class="card"><span class="tag">מדויק</span><h3>עובדות, בלי ערפל</h3><p><bdi dir="ltr">I am attaching the floor plan we discussed.</bdi></p></div>
+        <div class="card hi"><span class="tag">יוקרתי</span><h3>שקט ובטוח</h3><p><bdi dir="ltr">I would be glad to arrange a private visit.</bdi></p></div>
+        <div class="card"><span class="tag">קצר</span><h3>מה שצריך, ולא יותר</h3><p><bdi dir="ltr">Happy to send the floor plan.</bdi></p></div>
+      </div>
     </section>
 
     <!-- 9 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 03 מתוך 07</div>
-      <h2>Claude מראיין אותך</h2>
+      <div class="kick">מילים</div>
+      <h2>מה נשמע זול, ומה נשמע נכון</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> מעתיקים את בקשת הראיון (בשקף הבא). Claude קורא את <bdi>על-עצמי.md</bdi> משיעור 2, ואז שואל שאלה אחת בכל פעם. עונים בקצרה, במילים שלך.</p>
       <div class="compare">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>קל יותר לענות על שאלות מאשר לכתוב מסמך מאפס. והוא יודע מה הוא צריך לשאול כדי לעבוד טוב בשבילך.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>בתשובות לא נותנים שמות של לקוחות, טלפונים או פרטים על השותפים. מספיק לכתוב "יש לי שותפים בפרויקט" או "אדריכלית".</p></div>
+        <div class="card bad"><span class="lbl mono">נשמע מכירתי</span><ul>
+          <li><bdi dir="ltr">An amazing opportunity!</bdi></li>
+          <li><bdi dir="ltr">Don&#x27;t miss out!</bdi></li>
+          <li><bdi dir="ltr">Truly stunning and exclusive</bdi></li></ul></div>
+        <div class="card good"><span class="lbl mono">נשמע שקט ומדויק</span><ul>
+          <li><bdi dir="ltr">I would be glad to show you the apartment.</bdi></li>
+          <li><bdi dir="ltr">Please let me know what suits you.</bdi></li>
+          <li><bdi dir="ltr">I am happy to answer any questions.</bdi></li></ul></div>
       </div>
     </section>
 
     <!-- 10 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 03 · הבקשה</div>
-      <h2>בקשת הראיון</h2>
+      <div class="kick">עושים ביחד · צעד 03 מתוך 07</div>
+      <h2>תשובה למייל שקיבלת</h2>
       <div class="rule"></div>
-      <div class="pbox"><p class="pcap">בקשת הראיון · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני רוצה שתכתוב בשבילי קובץ CLAUDE.md בשורש התיקייה Shemer AI, כלומר ישר בתוכה ולא בתת-תיקייה.
-קודם קרא את הקובץ על-עצמי.md.
-אחר כך תראיין אותי. שאל שאלה אחת בכל פעם, וחכה לתשובה שלי. עד 12 שאלות, על הנושאים האלה:
-1. מי אני ומה התפקיד שלי.
-2. מה החברה עושה, ואיזה סוג פרויקטים.
-3. עם מי אני עובד, לפי תפקיד ולא לפי שם.
-4. איך אני כותב בעברית ובאנגלית, ואיך אני מדבר עם לקוחות.
-5. מה אני לא אוהב בטקסטים.
-6. איך אני רוצה שתכתוב לי: אורך, שפה וטון.
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>מדביקים מייל של לקוח, אחרי שמחקת ממנו שם, טלפון וכתובת מייל. קודם מבקשים מ-Claude להסביר בעברית מה הלקוח שואל. אחר כך נותנים לו את הנקודות שלך לתשובה.</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>אם מבינים לא נכון את השאלה, גם התשובה הכי יפה לא עוזרת. שני שלבים, וזה כמעט לא לוקח זמן.</li></ul></div>
+      </div>
+      <p class="note"><b>ממה נזהרים:</b> לפעמים Claude עונה גם על שאלות שלא נתת עליהן תשובה. מה שלא אמרת, נמחק או מסומן [להשלים].</p>
+      <div class="pbox"><p class="pcap">שלב 1: להבין את המייל · להעתקה</p><button class="copy" type="button">העתקה</button><pre>זה מייל שקיבלתי מלקוח. מחקתי ממנו שם, טלפון וכתובת מייל.
+[להדביק כאן את המייל]
 
-בקובץ יהיו תמיד גם הכללים האלה:
-- אתה מכין, אני שולח. אף פעם לא שולחים שום דבר בשמי.
-- לא ממציאים מספרים, תאריכים או הבטחות. מה שחסר, מסמנים [להשלים].
-- התיקיות שלי: מיילים, דירות, מסמכים, תוכניות, הדמיות, דפים.
-
-אחרי השאלות, כתוב טיוטה של הקובץ והראה לי אותה כאן. אל תשמור עד שאכתוב שהיא מאושרת.</pre></div>
-      <p class="note">הראיון לוקח זמן, וזה בסדר. עונים בקצרה, שאלה אחרי שאלה.</p>
+לפני שעונים: תכתוב לי בעברית, בשלוש נקודות, מה הוא שואל, מה הוא מבקש, ואם יש משהו שלא ברור או שכדאי לשים אליו לב.</pre></div>
+      <div class="pbox"><p class="pcap">שלב 2: לנסח תשובה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>עכשיו נסח תשובה באנגלית. הנקודות שלי בעברית:
+- [נקודה]
+- [נקודה]
+ענה רק על מה שכתבתי. על שאלה שלא נתתי לה תשובה, כתוב [להשלים] ואל תמציא.</pre></div>
     </section>
 
     <!-- 11 -->
     <section class="slide">
       <div class="kick">עושים ביחד · צעד 04 מתוך 07</div>
-      <h2>טיוטה, תיקון, ושמירה</h2>
+      <h2>הודעת וואטסאפ קצרה</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> בסוף הראיון Claude מראה טיוטה. קוראים אותה כולה. מתקנים מה שלא מדויק, בתיקון קצר. רק אז כותבים "מאושר, תשמור". הקובץ מופיע ברשימת הקבצים, ישר בתוך <bdi class="mono">Shemer AI</bdi>.</p>
-      <div class="compare">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>הקובץ הזה מדבר בשמך מול Claude בכל שיחה. אם יש בו טעות, היא תחזור בכל מייל ובכל מסמך.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>לא מאשרים שמירה של טיוטה שלא קראת. ואם הוא רוצה לשמור בתת-תיקייה, כותבים לו: "בשורש, ישר בתוך Shemer AI".</p></div>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>אותו רעיון, בגרסה קצרה: שתיים או שלוש שורות באנגלית, בלי פתיחה רשמית. מעתיקים עם <bdi class="mono" dir="ltr">Command+C</bdi> ומדביקים בוואטסאפ במחשב.</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>הרבה מהקשר עם לקוחות קורה בוואטסאפ. הודעה קצרה וטובה עושה את העבודה, בלי לעבור דרך Google Translate.</li></ul></div>
       </div>
-      <div class="pbox"><p class="pcap">תיקון בטיוטה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>בטיוטה יש כמה דברים לתקן:
-- [מה לא מדויק, ואיך זה צריך להיות]
-- [עוד תיקון]
-תקן רק אותם, והראה לי שוב את כל הקובץ לפני שאתה שומר.</pre></div>
+      <p class="note"><b>ממה נזהרים:</b> בוואטסאפ קל לשלוח מהר מדי. גם הודעה קצרה עוברת את הבדיקה של הצעד הבא.</p>
+      <div class="pbox"><p class="pcap">הודעת וואטסאפ · להעתקה</p><button class="copy" type="button">העתקה</button><pre>כתוב הודעת וואטסאפ קצרה באנגלית ללקוח: שתיים או שלוש שורות, בלי פתיחה רשמית.
+מה אני רוצה להגיד: [בעברית, במילים שלי].
+טון: חם ואישי.</pre></div>
     </section>
 
     <!-- 12 -->
     <section class="slide">
       <div class="kick">עושים ביחד · צעד 05 מתוך 07</div>
-      <h2>בודקים שזה עובד</h2>
+      <h2>בדיקה לפני שליחה: תרגום חזרה</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> פותחים New Session ושואלים שוב את שאלת הבדיקה מצעד 01. אחר כך בקשה קטנה: "נסח לי הודעה קצרה לאדריכלית, שאני רוצה לקבוע פגישה בשבוע הבא".</p>
-      <div class="compare">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>כאן רואים את ההבדל. אותה שאלה, תשובה אחרת לגמרי. וההודעה כבר נשמעת יותר כמוך.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>אם הוא עדיין לא יודע מי אתה, כנראה שהשיחה נפתחה מתיקייה אחרת, או שהקובץ נשמר במקום אחר. בודקים ברשימת הקבצים איפה <bdi class="mono">CLAUDE.md</bdi> נמצא.</p></div>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>לפני כל שליחה מבקשים מ-Claude לתרגם את הנוסח חזרה לעברית, משפט אחרי משפט. קוראים בעברית ושואלים: זה מה שהתכוונתי? יש הבטחה, מועד או מספר שלא אמרתי?</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>אתה חותם על המייל. התרגום חזרה מראה לך בדיוק מה הלקוח יקרא, גם כשהאנגלית מורכבת.</li></ul></div>
       </div>
-      <div class="pbox"><p class="pcap">אחרי כמה שיחות: מה ללמוד מהתיקונים · להעתקה</p><button class="copy" type="button">העתקה</button><pre>עשינו כמה תיקונים בשיחה הזאת. עבור עליה וכתוב לי עד שלוש שורות שכדאי להוסיף ל-CLAUDE.md, כדי שלא אצטרך לתקן את אותם דברים שוב.
-כל שורה במשפט אחד. אל תכלול דברים שנכונים רק למשימה הזאת.
-אל תשנה את הקובץ עד שאבחר אילו שורות להוסיף.</pre></div>
+      <p class="note"><b>ממה נזהרים:</b> משפטים כמו <bdi dir="ltr">we guarantee</bdi> או <bdi dir="ltr">will be ready by</bdi>, וכל מחיר, נבדקים פעמיים. אם לא אמרת את זה, זה יוצא מהמייל.</p>
+      <div class="pbox"><p class="pcap">תרגום חזרה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>לפני שאני שולח: תרגם לי את הנוסח האחרון חזרה לעברית, משפט אחרי משפט.
+אחר כך סמן כל משפט שיכול להישמע כמו הבטחה, התחייבות למועד, מחיר, או פרט שלא אני נתתי.</pre></div>
     </section>
 
     <!-- 13 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 06 מתוך 07</div>
-      <h2>רמזור המידע: שלושה צבעים, החלטה מהירה</h2>
+      <div class="kick">לפני שליחה</div>
+      <h2>תרגום חזרה: מה מחפשים</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> עוברים ביחד על שלושת הצבעים, עם דוגמאות מהעבודה שלך.</p>
-      <div class="scroll"><table class="tbl">
-        <tr><th>צבע</th><th>דוגמאות מהעבודה שלך</th></tr>
-        <tr><td><span class="dot g"></span>ירוק<br>מכניסים</td><td>טקסטים שכתבת בעצמך · נקודות למייל, עם "הלקוח" במקום שם · מידע על הפרויקט שכבר פורסם · רשימות משימות</td></tr>
-        <tr><td><span class="dot y"></span>צהוב<br>מנקים קודם</td><td>מייל של לקוח (בלי שם, טלפון וכתובת מייל) · מפרט טכני או פרוטוקול · תוכנית מהאדריכלית · טבלת פניות בלי שמות מלאים</td></tr>
-        <tr><td><span class="dot r"></span>אדום<br>לא מכניסים</td><td>שמות מלאים של לקוחות ומספרי טלפון · פרטי חשבון בנק ותעודות זהות · חוזים חתומים · מסמכים של השותפים · סיסמאות וקודים</td></tr>
-      </table></div>
-      <p class="note"><b>למה זה חשוב:</b> Claude עובד הכי טוב כשהוא מקבל חומר אמיתי. הרמזור עוזר להחליט מהר מה אפשר לתת לו, בלי לחשוב כל פעם מחדש.</p>
-      <p class="note"><b>ממה נזהרים:</b> בספק, זה צהוב. מנקים לפני שמדביקים: שם הופך ל"הלקוח" או לאות, טלפון ומייל נמחקים. ואם עדיין לא בטוח, שואלים אותי.</p>
+      <ul class="b">
+        <li><b>הבטחות</b> <span>"מובטח", "בוודאות". אם לא אמרת, זה יוצא.</span></li>
+        <li><b>מועדים</b> <span>"יהיה מוכן עד...". רק מה שאתה נתת.</span></li>
+        <li><b>מספרים ומחירים</b> <span>בודקים כל מספר מול מה שאתה כתבת.</span></li>
+        <li><b>הטון</b> <span>זה נשמע כמוך? אם לא, תיקון קצר ושוב בדיקה.</span></li>
+      </ul>
     </section>
 
     <!-- 14 -->
     <section class="slide">
-      <div class="kick">לפני שמדביקים</div>
-      <h2>ניקוי בשלושה צעדים</h2>
+      <div class="kick">עושים ביחד · צעד 06 מתוך 07</div>
+      <h2>שולחים, אתה</h2>
       <div class="rule"></div>
-      <ul class="num">
-        <li><b>שם של אדם הופך ל"הלקוח" או לאות</b> <span>"הלקוח א", "הלקוח ב".</span></li>
-        <li><b>טלפון, מייל וכתובת נמחקים</b> <span>Claude לא צריך אותם כדי לעזור לך.</span></li>
-        <li><b>שואלים: הפרט הזה באמת נחוץ?</b> <span>אם לא, מוחקים אותו לפני שמדביקים.</span></li>
-      </ul>
-      <p class="note">את השם האמיתי מוסיפים בסוף, בתוכנת המייל או בוואטסאפ. לא אצל Claude.</p>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>מעתיקים את הנוסח הסופי מהלוח של Claude, מדביקים ב-Outlook, מוסיפים את שם הלקוח, וקוראים פעם אחרונה. ואז אתה שולח.</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>זה הכלל של הקורס: AI מכין, אתה שולח. Claude לא שולח שום דבר ללקוח.</li></ul></div>
+      </div>
+      <p class="note"><b>ממה נזהרים:</b> אחרי ההדבקה בודקים שהשורות לא נשברו, שהחתימה שלך במקום, ושלא נשארה בסוף שורה בעברית.</p>
     </section>
 
     <!-- 15 -->
     <section class="slide rule-slide">
       <div class="kick">כלל לקורס</div>
-      <p class="huge"><b>בספק,</b><br>זה צהוב.</p>
+      <p class="huge"><b>מה שיוצא בשמך,</b><br>עבר את העיניים שלך. בעברית.</p>
       <div class="rule"></div>
       <ul class="b">
-        <li><b>מנקים לפני שמדביקים</b><span>לא אחרי. מה שנכנס לשיחה, כבר נכנס.</span></li>
-        <li><b>עדיין לא בטוח?</b><span>שואלים אותי בוואטסאפ, ולא מכניסים בינתיים.</span></li>
+        <li><b>AI מכין, אתה שולח</b> <span>Claude לא שולח שום דבר ללקוח.</span></li>
+        <li><b>תרגום חזרה, לפני כל שליחה</b> <span>גם בהודעת וואטסאפ קצרה.</span></li>
       </ul>
     </section>
 
     <!-- 16 -->
     <section class="slide">
       <div class="kick">עושים ביחד · צעד 07 מתוך 07</div>
-      <h2>הרשימה שלך, ושורת הגנה</h2>
+      <h2>הקול שלך באנגלית</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> Claude עוזר לך לכתוב רשימה אישית בקובץ <bdi>לא-מכניסים.md</bdi>. אחר כך מוסיפים ל-<bdi class="mono">CLAUDE.md</bdi> כלל אחד: אם הדבקתי משהו אדום, תעצור ותגיד לי. שתי הבקשות בשקף הבא.</p>
-      <div class="compare">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>הרמזור הכללי טוב, אבל לך יש דברים משלך. כשהם כתובים, קל להיזכר בהם. והשורה ב-CLAUDE.md היא רשת ביטחון.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>הרשת לא מחליפה אותך. Claude יכול לפספס. ההחלטה מה נכנס לשיחה היא שלך, ולפני שמדביקים.</p></div>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>אחרי שלושה מיילים שאישרת, מבקשים מ-Claude לכתוב קובץ בשם <bdi class="mono">הקול-שלי-באנגלית.md</bdi> בתיקייה <bdi class="mono">מיילים</bdi>. הוא כותב איך אתה פותח וחותם, מה האורך, ואילו מילים כן ולא. ומוסיפים שורה ל-<bdi class="mono" dir="ltr">CLAUDE.md</bdi>: לפני כל מייל באנגלית, לקרוא את הקובץ.</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>בפעם הבאה לא צריך להסביר את הטון. Claude פותח את הקובץ וכותב כמוך מההתחלה.</li></ul></div>
       </div>
+      <p class="note"><b>ממה נזהרים:</b> אם הדבקת מיילים ישנים כדוגמה, מוחקים מהם קודם שמות וטלפונים. בקובץ הקול נשארים רק סגנון ומשפטים כלליים, בלי פרטים של לקוחות.</p>
+      <div class="pbox"><p class="pcap">הקול שלי באנגלית · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני רוצה שתכתוב כמוני באנגלית. קרא את המיילים שאישרתי בשיחה הזאת, ואת הדוגמאות שהדבקתי.
+צור קובץ בשם הקול-שלי-באנגלית.md בתיקייה מיילים, ובו:
+1. איך אני פותח מייל, ואיך אני חותם.
+2. האורך הרגיל של מייל ושל הודעת וואטסאפ.
+3. הטון שלי, בשלוש מילים.
+4. מילים וביטויים שאני משתמש בהם, ומילים שאני לא רוצה.
+5. שלוש דוגמאות קצרות של משפטים בסגנון שלי, בלי שמות ופרטים של לקוחות.
+אחר כך הוסף ל-CLAUDE.md שורה אחת: לפני כל מייל או הודעה באנגלית, קרא את מיילים/הקול-שלי-באנגלית.md.
+הראה לי את שני השינויים לפני שאתה שומר.</pre></div>
     </section>
 
     <!-- 17 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 07 · הבקשות</div>
-      <h2>רשימת "לא מכניסים", ושורת ההגנה</h2>
+      <div class="kick">הקול שלך</div>
+      <h2>מה יש בקובץ הקול-שלי-באנגלית.md</h2>
       <div class="rule"></div>
-      <div class="pbox"><p class="pcap">רשימת לא מכניסים · להעתקה</p><button class="copy" type="button">העתקה</button><pre>עזור לי לכתוב רשימה אישית של דברים שאני לא מכניס לשיחות איתך.
-זה מה שכבר ברור לי: שמות מלאים של לקוחות, מספרי טלפון, פרטי חשבון, חוזים חתומים, מסמכים של השותפים, סיסמאות.
-שאל אותי שלוש שאלות על העבודה שלי, אחת בכל פעם, כדי למצוא עוד דברים שכדאי להוסיף.
-אחר כך צור קובץ בשם לא-מכניסים.md בשורש Shemer AI, עם שלושה חלקים: ירוק, צהוב ואדום. בכל חלק דוגמאות מהעבודה שלי, בלי שמות.</pre></div>
-      <div class="pbox"><p class="pcap">שורת ההגנה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>הוסף ל-CLAUDE.md, בסוף, כלל אחד:
-אם אני מדביק שם מלא של לקוח, מספר טלפון, פרטי חשבון או תעודת זהות, תעצור, תגיד לי מה ראית, ותציע להחליף אותו ב&quot;הלקוח&quot; או באות.
-הראה לי את השינוי לפני שאתה שומר.</pre></div>
+      <div class="grid2">
+        <div class="card"><span class="tag">01</span><h3>פתיחה וחתימה</h3><p>איך אתה מתחיל מייל, ואיך אתה מסיים.</p></div>
+        <div class="card"><span class="tag">02</span><h3>אורך</h3><p>מייל רגיל, והודעת וואטסאפ.</p></div>
+        <div class="card"><span class="tag">03</span><h3>טון בשלוש מילים</h3><p>למשל: חם, מדויק, שקט.</p></div>
+        <div class="card"><span class="tag">04</span><h3>מילים כן ולא</h3><p>מה אתה אוהב לכתוב, ומה לא.</p></div>
+      </div>
+      <p class="note">הקובץ בתיקייה <b>מיילים</b>, ושורה ב-CLAUDE.md אומרת ל-Claude לקרוא אותו לפני כל מייל באנגלית.</p>
     </section>
 
     <!-- 18 -->
     <section class="slide">
-      <div class="kick">מילים חדשות</div>
-      <h2>CLAUDE.md, ועוד ארבע מילים</h2>
+      <div class="kick">התרגיל</div>
+      <h2>עכשיו אתה: שני המיילים הנותרים</h2>
       <div class="rule"></div>
-      <div class="card hi" style="margin-bottom:14px"><span class="tag">CLAUDE.md · קובץ ההוראות</span><p>קובץ הוראות קבוע בשורש Shemer AI. Claude קורא אותו לבד בתחילת כל שיחה שנפתחת מהתיקייה.</p><p style="margin-top:6px">"לא הייתי צריך להסביר לו שוב איך אני כותב. זה כבר כתוב ב-CLAUDE.md."</p></div>
-      <div class="grid2">
-        <div class="card"><h3>שורש התיקייה</h3><p>ישר בתוך Shemer AI, לא באחת מתתי-התיקיות.</p></div>
-        <div class="card"><h3>רמזור המידע</h3><p>ירוק מכניסים, צהוב מנקים קודם, אדום לא מכניסים.</p></div>
-        <div class="card"><h3>טיוטה</h3><p>גרסה ראשונה שמחכה שתקרא ותאשר.</p></div>
-        <div class="card"><h3>[להשלים]</h3><p>סימן ש-Claude שם במקום פרט שחסר לו, במקום להמציא.</p></div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span><span class="model mono">OPUS</span>
+          <h3>אותו מסלול, על המייל השני והשלישי שהבאת</h3></div>
+        <p class="goal">אני רק מסתכל. אתה עובר את חמשת השלבים לבד, עם הבקשות מהשקפים הקודמים.</p>
+        <ul class="num">
+          <li>נקודות בעברית, ומייל באנגלית עם [Name] במקום השם.</li>
+          <li>תיקון טון אחד, באותה שיחה.</li>
+          <li>תרגום חזרה לעברית, ומחיקה של כל מה שלא אמרת.</li>
+          <li>מדביק ב-Outlook, מוסיף את השם, קורא פעם אחרונה, ושולח בעצמך.</li>
+        </ul>
+        <div class="check"><b>מה בודקים</b><ul>
+          <li>אין במייל הבטחה, מועד או מחיר שלא נתת</li>
+          <li>אחרי שלושה מיילים מאושרים, אפשר לעבור לקובץ הקול</li></ul></div>
       </div>
     </section>
 
     <!-- 19 -->
     <section class="slide">
-      <div class="kick">המשימה לשבוע</div>
-      <h2>בערך 25 דקות</h2>
+      <div class="kick">מילים חדשות</div>
+      <h2>חמש מילים מהשיעור</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>המשימה עד השיעור הבא</b><span id="task-count" class="mono"></span></div>
-        <div class="tasks" id="task-list" data-key="shemer-lesson4-tasks">
-          <label><input type="checkbox"><span>פתחתי את CLAUDE.md וקראתי אותו שוב בראש שקט. תיקנתי או הוספתי שורה אחת</span></label>
-          <label><input type="checkbox"><span>בשלוש שיחות חדשות השבוע בדקתי שהתשובות כבר נשמעות כמוני, בלי שהסברתי מי אני</span></label>
-          <label><input type="checkbox"><span>הוספתי לקובץ לא-מכניסים.md דבר אחד שנזכרתי בו</span></label>
-          <label><input type="checkbox"><span>לשיעור הבא: הכנתי שלושה מיילים באנגלית שאני צריך לענות או לשלוח, ונקודות בעברית לכל אחד, בלי שמות וטלפונים</span></label>
-          <label><input type="checkbox"><span>לשיעור הבא: מצאתי שניים או שלושה מיילים באנגלית ששלחתי בעבר ואני אוהב איך הם יצאו, ומחקתי מהם שמות וטלפונים</span></label>
-        </div>
+      <div class="grid2">
+        <div class="card hi"><span class="tag mono">Back translation</span><h3>תרגום חזרה</h3><p>Claude מתרגם את המייל שכתב באנגלית חזרה לעברית, רק בשבילך, כדי שתבדוק שהתוכן נכון לפני שליחה.</p><p style="margin-top:8px">"בתרגום חזרה ראיתי שהוא כתב 'מובטח'. מחקתי, ורק אז שלחתי."</p></div>
+        <div class="card"><span class="tag mono">Tone</span><h3>טון</h3><p>איך הטקסט נשמע: חם, יבש, רשמי, מכירתי.</p></div>
+        <div class="card"><span class="tag mono">Placeholder</span><h3>[Name]</h3><p>מקום לשם הלקוח. את השם האמיתי מוסיפים בתוכנת המייל.</p></div>
+        <div class="card"><span class="tag mono">Voice</span><h3>הקול שלי</h3><p>קובץ שמתאר איך אתה כותב, ש-Claude קורא לפני כל מייל.</p></div>
+        <div class="card"><span class="tag mono">Version</span><h3>גרסה</h3><p>עוד נוסח של אותו מייל, כדי לבחור.</p></div>
       </div>
-      <p class="note">שני הסעיפים האחרונים הם הכנה לשיעור הבא. לא בטוח אם משהו ירוק, צהוב או אדום? שולחים לי שאלה בוואטסאפ, בלי לצרף את המסמך עצמו. הסימונים נשמרים במחשב הזה בלבד.</p>
     </section>
 
     <!-- 20 -->
-    <section class="slide title-slide">
-      <div class="kick">בשיעור הבא · שיעור 05 · חלק ב: העבודה היומיומית</div>
-      <h1 class="big">מיילים באנגלית<br>ללקוחות</h1>
-      <p class="sub">מנקודות בעברית למייל באנגלית ברמה גבוהה, בטון שלך. ולפני כל שליחה, Claude מתרגם חזרה לעברית כדי שתדע בדיוק מה יוצא בשמך.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 04 · Claude שמכיר אותך, ומה לא מכניסים</div>
+    <section class="slide">
+      <div class="kick">המשימה לשבוע</div>
+      <h2>שלושה מיילים אמיתיים, ובדיקה של הקול</h2>
+      <div class="rule"></div>
+      <p class="lead">בערך 30 דקות במהלך השבוע. המיילים עצמם הם עבודה שאתה עושה בכל מקרה.</p>
+      <div class="tasks-h"><b>עד השיעור הבא</b><span class="tk-count"></span></div>
+      <div class="tasks" data-key="shemer-lesson4-tasks">
+        <label class="tk"><input type="checkbox"><span>שלחתי השבוע שלושה מיילים אמיתיים באנגלית שהכנתי עם Claude, כל אחד אחרי תרגום חזרה לעברית</span></label>
+        <label class="tk"><input type="checkbox"><span>שלחתי לפחות הודעת וואטסאפ אחת באנגלית שנכתבה באותה דרך</span></label>
+        <label class="tk"><input type="checkbox"><span>פתחתי את הקול-שלי-באנגלית.md ותיקנתי בו דבר אחד שלא מדויק</span></label>
+        <label class="tk"><input type="checkbox"><span>בדקתי בשיחה חדשה שמייל חדש כבר יוצא בטון שלי, בלי שהסברתי</span></label>
+        <label class="tk"><input type="checkbox"><span>לשיעור הבא: הכנתי פרטים על שתי דירות (קומה, שטח, כיוונים, מה מיוחד בה), בלי שמות של לקוחות</span></label>
+      </div>
+      <p class="note">מייל רגיש או לא בטוח? שולחים לי שאלה לפני ששולחים ללקוח. הסימונים נשמרים במחשב הזה בלבד.</p>
     </section>
+
+    <!-- 21 -->
+    <section class="slide title-slide">
+      <div class="kick">בשיעור הבא</div>
+      <h1 class="big">מיילים על<br>דירות ספציפיות</h1>
+      <p class="sub">דף נתונים לכל דירה, ו-Claude מרכיב ממנו מייל מותאם ללקוח. ותבניות חוזרות: אחרי פגישה, אחרי סיור, עדכון התקדמות ומענה לשאלה.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 05 · חלק ב</div>
+    </section>
+
   </main>
 
   <div class="navbar">
@@ -532,27 +595,24 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
 </script>
 <script>
 (function(){
-  /* המשימה לשבוע: הסימונים נשמרים במחשב הזה, כמערך של מספרי הסעיפים שסומנו */
-  var list=document.getElementById('task-list'); if(!list)return;
-  var key=list.getAttribute('data-key'),count=document.getElementById('task-count'),
+  /* המשימה לשבוע: הסימונים נשמרים במחשב הזה (מערך של מספרי השורות שסומנו) */
+  var list=document.querySelector('.tasks'); if(!list)return;
+  var key=list.getAttribute('data-key'),count=list.parentNode.querySelector('.tk-count'),
       boxes=[].slice.call(list.querySelectorAll('input[type=checkbox]')),saved=[];
   try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
-  boxes.forEach(function(c,k){
-    c.checked=saved.indexOf(k)>-1;
-    c.addEventListener('change',function(){
-      saved=[];boxes.forEach(function(b,j){if(b.checked)saved.push(j)});
-      try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
-      upd();
-    });
-  });
-  function upd(){
-    var d=boxes.filter(function(c){return c.checked}).length;
-    if(count)count.textContent=d===boxes.length?'הכל מוכן ✓':d+' / '+boxes.length;
+  function save(){
+    var on=[];boxes.forEach(function(c,k){if(c.checked)on.push(k)});
+    try{localStorage.setItem(key,JSON.stringify(on))}catch(e){}
   }
-  /* רווח או Enter על תיבת סימון מסמנים אותה, ולא מעבירים שקף */
-  document.addEventListener('keydown',function(e){
-    if(e.target.tagName==='INPUT'&&(e.key===' '||e.key==='Enter'))e.stopImmediatePropagation();
-  },true);
+  function upd(){
+    var d=0;boxes.forEach(function(c){c.parentNode.classList.toggle('on',c.checked);if(c.checked)d++});
+    if(count)count.textContent=d===boxes.length?'הכול מוכן ✓':d+' / '+boxes.length;
+  }
+  boxes.forEach(function(c,k){
+    c.checked=saved.indexOf(k)!==-1;
+    c.addEventListener('change',function(){save();upd()});
+    c.addEventListener('keydown',function(e){if(e.key===' ')e.stopPropagation()});
+  });
   upd();
 })();
 </script>

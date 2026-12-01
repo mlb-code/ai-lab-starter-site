@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעור 07 · מסמכים, PDF ואקסל | AI Lab</title>
+<title>שיעור 07 · תוכניות: הערות מסודרות לאדריכלית | AI Lab</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,341 +158,319 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
   .pbox pre{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
-<style>
-/* תוספת לשיעור: פסקאות בתוך קופסת צעד, ותיבות סימון למשימה */
-.do p{margin:0 0 10px;font-size:clamp(15px,1.9vw,17px);color:var(--txt)}
-.do p:last-child{margin-bottom:0}
-.do p b{font-weight:500;color:#fff}
-.ex p b{font-weight:500;color:#fff}
-.pbox:has(.copy)>.pcap{min-height:34px;display:flex;align-items:center;padding-inline-start:84px;margin:0 0 4px}
-.tasks{display:grid;gap:10px;margin-top:2px}
-.tasks-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
-.tasks-h b{font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
-.tasks-h::after{content:"";flex:1;height:1px;background:var(--line)}
-.tasks-h .tk-count{color:var(--amber);order:2}
-.tk{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:rgba(18,23,31,.86);border-radius:4px;padding:12px 14px;cursor:pointer;font-size:clamp(14.5px,1.8vw,16.5px);color:var(--txt);transition:border-color .15s}
-.tk:hover{border-color:var(--amber-soft)}
-.tk input{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;margin:3px 0 0;border:1px solid var(--amber-soft);border-radius:3px;background:transparent;cursor:pointer;display:grid;place-content:center}
-.tk input:checked{background:var(--amber);border-color:var(--amber)}
-.tk input:checked::after{content:"";width:5px;height:9px;border:solid #12100b;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.tk.on{border-color:var(--amber-soft)}
-.tk.on span{color:var(--txt-dim);text-decoration:line-through;text-decoration-color:var(--amber-soft)}
+
+/* המשימה לשבוע: תיבות סימון שנשמרות במחשב הזה */
+.do>p{margin:0;font-size:clamp(15px,1.9vw,17.5px);color:var(--txt)}
+.do>p b{font-weight:500;color:#fff}
+.task{border:1px solid var(--amber-soft);border-radius:4px;background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9);padding:15px 18px 12px}
+.task-h{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.task-h b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
+.task-count{font-family:var(--mono);font-size:11px;color:var(--txt-faint);margin-inline-start:auto}
+.task label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
+.task label:first-of-type{border-top:0}
+.task input{width:19px;height:19px;margin-top:5px;accent-color:var(--amber);flex:none;cursor:pointer}
+.task label:has(input:checked){color:var(--txt-faint);text-decoration:line-through}
+.task-foot{margin:8px 0 0;font-size:12.5px;color:var(--txt-faint)}
+.pbox>.pcap{min-height:26px;display:flex;align-items:center;padding-inline-start:78px}
+.pbox>.pcap+.copy{top:0}
+.pbox pre[dir=ltr]{direction:ltr;text-align:left;font-family:var(--mono);font-size:13px}
 </style>
 </head>
 <body>
 <div class="deck">
   <div class="topbar">
-    <span class="b">AI Lab</span><span>· שיעור 07 מתוך 13</span>
-    <span class="tb-title">חלק ב · מסמכים, PDF ואקסל</span>
+    <span class="b">AI Lab</span><span>· שיעור 07 מתוך 12</span>
+    <span class="tb-title">תוכניות: הערות מסודרות לאדריכלית</span>
     <a class="tb-back" href="index.html">חזרה לפורטל</a>
     <span class="mono"><span id="cur">1</span> / <span id="tot">1</span></span>
   </div>
   <div class="pbar"><div id="pfill"></div></div>
 
   <main id="stage">
+
     <!-- 1 -->
     <section class="slide title-slide active">
-      <div class="kick">שיעור 07 מתוך 13 · חלק ב: העבודה היומיומית</div>
-      <h1 class="big">מסמכים,<br>PDF ואקסל</h1>
-      <p class="sub">בתיבה שלך יש מסמכים ארוכים: מפרט, פרוטוקול, הצעת מחיר. היום Claude קורא אותם בשבילך, מסכם בעמוד אחד, ועונה על שאלות עם ציטוט מהמקור. אחר כך עוברים לאקסל: שואלים שאלות על טבלה, ובונים טבלת מעקב פניות.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 07 · חלק ב</div>
+      <div class="kick">שיעור 07 מתוך 12 · חלק ג · תוכניות והדמיות</div>
+      <h1 class="big">תוכניות: הערות<br>מסודרות לאדריכלית</h1>
+      <p class="sub">האדריכלית שולחת תוכנית, ויש לך הערות. היום אתה אומר אותן בחופשיות, ו-Claude מסדר אותן למסמך ממוספר וברור, מוכן לשליחה. ככה אתה "משחק" עם התוכנית בעצמך, ומגיע לאדריכלית עם הערות מסודרות במקום לחכות לסבב הבא.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 07 · חלק ג</div>
     </section>
 
     <!-- 2 -->
     <section class="slide">
-      <div class="kick">מה לומדים היום</div>
-      <h2>מסמך ארוך, שתי גרסאות, וטבלה</h2>
+      <div class="kick">היום נלמד</div>
+      <h2>חמישה דברים על תוכנית ו-Claude</h2>
       <div class="rule"></div>
       <ul class="num">
-        <li><b>הרמזור על מסמכים.</b> <span>מה ירוק ונכנס, מה צהוב ונכנס רק אחרי ניקוי, ומה אדום ולא נכנס.</span></li>
-        <li><b>PDF.</b> <span>קובץ מסמך שנראה אותו דבר בכל מחשב. Claude קורא אותו ישר, כולל טבלאות.</span></li>
-        <li><b>סיכום בעמוד אחד, ושאלות על המסמך.</b> <span>כל תשובה עם ציטוט ומספר עמוד, כדי שתוכל לבדוק.</span></li>
-        <li><b>השוואה בין שתי גרסאות.</b> <span>מה נוסף, מה נמחק ומה השתנה, בלי לקרוא שורה מול שורה.</span></li>
-        <li><b>אקסל.</b> <span>שומרים טבלה כ-CSV, הפורמט הכי פשוט ש-Claude קורא, ושואלים עליה שאלות.</span></li>
-        <li><b>טבלת מעקב פניות.</b> <span>מי בשלב מה, ומה הצעד הבא. בלי שמות מלאים.</span></li>
+        <li><b>Claude רואה תמונות ו-PDF.</b> <span>מכניסים תוכנית קומה לתיקייה, והוא מתאר מה הוא רואה בה.</span></li>
+        <li><b>קודם תיאור, אחר כך הערות.</b> <span>ככה אתה יודע שהוא קרא את התוכנית נכון, לפני שהוא כותב משהו בשמך.</span></li>
+        <li><b>מהערות בחופשיות למסמך ממוספר.</b> <span>לכל הערה: איפה בתוכנית, מה ההערה, למה, ושאלה לאדריכלית.</span></li>
+        <li><b>חלופות לחלוקה, כרעיונות לדיון.</b> <span>עוזרות לך לחשוב ולשאול שאלות טובות.</span></li>
+        <li><b>מה Claude עושה עם תוכנית, ומה לא.</b> <span>הגבולות, בקצרה, בשקף משלהם בסוף השיעור.</span></li>
       </ul>
-      <p class="note"><b>מה בונים היום:</b> סיכום של מסמך אמיתי בעמוד אחד, וטבלת מעקב פניות בלי שמות מלאים.</p>
     </section>
 
     <!-- 3 -->
     <section class="slide">
       <div class="kick">מה נעשה היום</div>
-      <h2>שישה שלבים</h2>
+      <h2>מסמך הערות ממוספר, על תוכנית אמיתית</h2>
       <div class="rule"></div>
+      <p class="lead"><b>מה בונים היום:</b> מסמך הערות ממוספר על תוכנית אמיתית, מוכן לשליחה, בתיקייה <bdi class="mono">תוכניות</bdi>.</p>
       <ul class="num">
-        <li><b>פתיחה:</b> מייל מתבנית שנשלח השבוע. מה תיקנת לפני ששלחת?</li>
-        <li><b>הרמזור</b> על המסמכים שהבאת, לפני שמשהו נכנס לתיקייה.</li>
-        <li><b>מסמך ארוך:</b> סיכום בעמוד אחד, ושאלות עם ציטוט.</li>
-        <li><b>שתי גרסאות</b> של אותו מסמך: מה השתנה.</li>
-        <li><b>אקסל:</b> שומרים כ-CSV, ושואלים על הטבלה.</li>
-        <li><b>טבלת מעקב פניות</b>, עם שלוש פניות אמיתיות.</li>
+        <li><b>פתיחה:</b> הסיכום וטבלת המעקב מהשבוע. מה עבד?</li>
+        <li><b>התוכנית נכנסת</b> לתיקייה <bdi class="mono">תוכניות</bdi>.</li>
+        <li><b>Claude מתאר</b>, ואתה מתקן.</li>
+        <li><b>אתה מדבר, הוא מסדר:</b> מסמך הערות ממוספר.</li>
+        <li><b>חלופות לדיון</b>, על חלל אחד שמטריד אותך.</li>
+        <li><b>בדיקה אחרונה, ומייל לאדריכלית.</b> <span>אתה שולח.</span></li>
       </ul>
-      <p class="note"><b>להביא לשיעור:</b> מסמך ארוך אחד כ-PDF, ואם יש, שתי גרסאות של אותו מסמך. אם יש לך היום טבלת פניות באקסל, גם אותה. בלי חוזים חתומים ובלי מסמכים של השותפים.</p>
+      <p class="note"><b>להביא לשיעור:</b> תוכנית קומה אחת (PDF או תמונה) ושלוש הערות שיש לך עליה.</p>
     </section>
 
     <!-- 4 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 01 מתוך 07</div>
-      <h2>הרמזור, לפני הכול</h2>
+      <div class="kick">הדרך</div>
+      <h2>חמישה צעדים, באותו סדר</h2>
       <div class="rule"></div>
-      <p class="lead">שבעה צעדים. בכל צעד: מה עושים, למה זה חשוב, וממה נזהרים. נכנסים כמו תמיד: Cursor, ואז התיקייה <bdi class="mono">Shemer AI</bdi>, ואז Claude, ואז New Session.</p>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>עוברים על המסמכים שהבאת, עם רשימת "לא מכניסים" שכתבת בשיעור 4. כל מסמך מקבל צבע.</p>
-        <p><b>ירוק:</b> מפרט טכני, פרוטוקול של ישיבת תכנון, מסמך שאתה כתבת. <b>צהוב:</b> הצעת מחיר מספק, טבלת פניות, כל מסמך עם שמות: נכנס רק אחרי שמוחקים או מחליפים פרטים מזהים. <b>אדום:</b> חוזה חתום, מסמכים של השותפים, פרטי חשבון, צילומי תעודות: לא נכנס.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>מה שנכנס לתיקייה, Claude יכול לקרוא. ההחלטה מה נכנס היא שלך, והיא קורית לפני, לא אחרי.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> בספק, זה צהוב. מוחקים את הפרט, או שואלים אותי. אפשר גם לתאר מסמך ל-Claude במילים ולשאול באיזה צבע הוא, בלי להכניס אותו.</p>
-      <div class="pbox"><p class="pcap">באיזה צבע המסמך? מתארים במילים, לא מדביקים ולא גוררים · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני רוצה להכניס לתיקייה מסמך, ועוד לא הכנסתי אותו. זה התיאור שלו, במילים: [מה המסמך, ממי הוא, ואילו פרטים יש בו].
-לפי הרשימה "לא מכניסים" שלי, תגיד לי אם הוא ירוק, צהוב או אדום. אם הוא צהוב, כתוב אילו פרטים למחוק או להחליף לפני שהוא נכנס.</pre></div>
+      <ul class="num">
+        <li><b>התוכנית נכנסת</b> לתיקייה <bdi class="mono">תוכניות</bdi>.</li>
+        <li><b>Claude מתאר</b> מה הוא רואה.</li>
+        <li><b>אתה מתקן</b> את התיאור, ומדבר בחופשיות.</li>
+        <li><b>Claude מסדר</b> מסמך הערות ממוספר.</li>
+        <li><b>אתה קורא ושולח.</b></li>
+      </ul>
+      <p class="note">נכנסים כמו תמיד: Cursor, ואז התיקייה <bdi class="mono">Shemer AI</bdi>, ואז Claude, ואז New Session. בכל צעד: מה עושים, למה זה חשוב, וממה נזהרים.</p>
     </section>
 
     <!-- 5 -->
     <section class="slide">
-      <div class="kick">הרמזור על מסמכים</div>
-      <h2>מה נכנס לתיקייה</h2>
+      <div class="kick"><span class="n">צעד 01 / 06</span> עושים ביחד</div>
+      <h2>התוכנית נכנסת לתיקייה</h2>
       <div class="rule"></div>
-      <div class="compare">
-        <div class="card good"><span class="lbl mono">ירוק · נכנס</span><ul>
-          <li>מפרט טכני</li>
-          <li>פרוטוקול של ישיבת תכנון</li>
-          <li>מסמך שאתה כתבת</li></ul></div>
-        <div class="card"><span class="lbl mono" style="color:#d9b23c">צהוב · אחרי ניקוי</span><ul>
-          <li>הצעת מחיר מספק</li>
-          <li>טבלת פניות</li>
-          <li>כל מסמך עם שמות</li></ul></div>
-        <div class="card bad"><span class="lbl mono">אדום · לא נכנס</span><ul>
-          <li>חוזה חתום</li>
-          <li>מסמכים של השותפים</li>
-          <li>פרטי חשבון, צילומי תעודות</li></ul></div>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>אם עוד אין, מבקשים מ-Claude ליצור תת-תיקייה <bdi class="mono">תוכניות</bdi> בתוך <bdi class="mono">Shemer AI</bdi>. גוררים את קובץ התוכנית מ-Finder לתוך <bdi class="mono">תוכניות</bdi>, עם שם ברור: <bdi class="mono">קומה-3-גרסה-2.pdf</bdi>.</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>שם עם קומה וגרסה חוסך בלבול כשמגיעה גרסה חדשה. ותיקייה קבועה אומרת שכל ההערות על כל התוכניות נמצאות במקום אחד.</li></ul></div>
       </div>
-      <p class="note">בספק? <b>צהוב.</b> מוחקים את הפרט, או שואלים.</p>
+      <p class="note"><b>ממה נזהרים:</b> אם על התוכנית יש שם של רוכש או טבלה עם פרטים אישיים, מכסים את זה קודם. הכי פשוט: צילום מסך רק של התוכנית (<bdi class="mono">Command+Shift+4</bdi>, ומסמנים את האזור).</p>
     </section>
 
     <!-- 6 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 02 מתוך 07</div>
-      <h2>המסמך נכנס לתיקייה</h2>
+      <div class="kick"><span class="n">צעד 02 / 06</span> עושים ביחד</div>
+      <h2>Claude מתאר מה הוא רואה</h2>
       <div class="rule"></div>
       <div class="do">
         <div class="do-h"><b>מה עושים</b></div>
-        <p>אם עוד אין, מבקשים מ-Claude ליצור תת-תיקייה <bdi class="mono">מסמכים</bdi> בתוך <bdi class="mono">Shemer AI</bdi>. גוררים את קובץ ה-PDF מ-Finder לתוך <bdi class="mono">מסמכים</bdi> בסרגל הקבצים (הרשימה בצד של Cursor).</p>
-        <p>מסמך Word שומרים קודם כ-PDF: בוורד File, ואז Save As, ובפורמט בוחרים PDF.</p>
+        <p>בקשה "תאר לי את התוכנית". כותבים <bdi class="mono">@</bdi> ומתחילים להקליד את שם הקובץ, כדי לסמן ל-Claude על איזה קובץ מדובר. הוא מתאר: אילו חללים יש, איפה הכניסה, מה ליד מה, ומה לא ברור לו.</p>
         <div class="check"><b>למה זה חשוב</b><ul>
-          <li>ב-Cursor, Claude עובד על הקבצים שבתיקייה. מסמך שלא נמצא בה, הוא לא רואה.</li></ul></div>
+          <li>ככה אתה רואה אם הוא קרא נכון, לפני שהוא כותב משהו בשמך. טעות בתיאור תהפוך לטעות בהערות.</li></ul></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> גוררים עותק, לא את העותק היחיד שיש לך. ונותנים שם ברור: <bdi class="mono">מפרט-טכני-גרסה-2.pdf</bdi> עדיף על <bdi class="mono" dir="ltr">scan_0042.pdf</bdi>.</p>
+      <p class="note"><b>ממה נזהרים:</b> מה שלא נכון, מתקנים במשפט: "המטבח בצד הצפוני, לא הדרומי". ולא סומכים על מידות שהוא "קורא". מידה שחשובה לך, בודקים בעצמך.</p>
+      <div class="pbox"><p class="pcap">תאר לי את התוכנית · להעתקה</p><button class="copy" type="button">העתקה</button><pre>זו תוכנית קומה מהפרויקט שלי: @תוכניות/[שם הקובץ]
+לפני כל דבר אחר, תאר לי מה אתה רואה:
+1. אילו חללים יש, ואיך כל אחד מסומן בתוכנית.
+2. איפה הכניסה, ומה מחובר למה.
+3. כיוונים ומרפסות, אם הם מסומנים.
+4. מה לא ברור לך או קשה לקריאה.
+אל תכתוב מידות, אלא אם הן כתובות בתוכנית במפורש. ואז כתוב שקראת אותן מהתוכנית.
+אל תעיר הערות ואל תציע שינויים בשלב הזה.</pre></div>
+      <div class="pbox"><p class="pcap">תיקון התיאור · להעתקה</p><button class="copy" type="button">העתקה</button><pre>תיקונים לתיאור: [מה לא נכון. למשל: המטבח בצד הצפוני, ויש שני חדרי רחצה ולא אחד].
+עדכן את התיאור, ומעכשיו עבוד לפי התיאור המתוקן.</pre></div>
     </section>
 
     <!-- 7 -->
     <section class="slide">
-      <div class="kick">איך מסמך נכנס</div>
-      <h2>כל סוג קובץ, מה עושים</h2>
+      <div class="kick">קודם תיאור</div>
+      <h2>למה לא ישר להערות</h2>
       <div class="rule"></div>
-      <div class="scroll"><table class="tbl">
-        <tr><th>סוג הקובץ</th><th>מה עושים</th></tr>
-        <tr><td>PDF</td><td>גוררים לתיקייה כמו שהוא. Claude קורא ישר, כולל טבלאות</td></tr>
-        <tr><td>Word</td><td>שומרים קודם כ-PDF</td></tr>
-        <tr><td>סריקה או צילום של דף</td><td>נכנס, אבל בודקים מספרים פעמיים</td></tr>
-        <tr><td>אקסל</td><td>שומרים כ-CSV UTF-8, ואז גוררים</td></tr>
-      </table></div>
-      <p class="note">ובשיחה: <b>@ ושם הקובץ</b>, כדי ש-Claude יידע על איזה קובץ מדובר.</p>
+      <div class="compare">
+        <div class="card bad"><span class="lbl mono">בלי תיאור</span><ul>
+          <li>Claude מבין לבד מה הוא רואה</li>
+          <li>טעות בקריאה נכנסת להערות</li>
+          <li>אתה מגלה רק אחרי שליחה</li></ul></div>
+        <div class="card good"><span class="lbl mono">עם תיאור</span><ul>
+          <li>אתה רואה מה הוא הבין</li>
+          <li>מתקנים במשפט אחד</li>
+          <li>ההערות נכתבות על התוכנית הנכונה</li></ul></div>
+      </div>
     </section>
 
     <!-- 8 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 03 מתוך 07</div>
-      <h2>סיכום בעמוד אחד</h2>
+      <div class="kick"><span class="n">צעד 03 / 06</span> עושים ביחד</div>
+      <h2>אתה מדבר, בחופשיות</h2>
       <div class="rule"></div>
       <div class="do">
         <div class="do-h"><b>מה עושים</b></div>
-        <p>בקשה "סיכום בעמוד אחד". כותבים @ ומתחילים להקליד את שם הקובץ: ככה מסמנים ל-Claude על איזה מסמך מדובר. הוא מסכם לפי מבנה קבוע, ושומר קובץ <bdi class="mono">מסמכים/סיכום-[שם].md</bdi>.</p>
+        <p>כותבים או מכתיבים את כל ההערות, בלי סדר, כמו שהיית אומר לאדריכלית בטלפון. להכתבה: בהגדרות המערכת של המק, מקלדת, ואז מדליקים הכתבה. מעכשיו אפשר לדבר במקום להקליד, גם בחלון של Claude.</p>
         <div class="check"><b>למה זה חשוב</b><ul>
-          <li>מבנה קבוע אומר שכל סיכום נראה אותו דבר, ואתה יודע בדיוק איפה למצוא תאריך, סכום או משהו שדורש ממך פעולה.</li></ul></div>
+          <li>לא צריך לנסח יפה. הרעיונות שלך הם החלק החשוב, ואת הסידור Claude עושה.</li></ul></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> בודקים מספר אחד ותאריך אחד מול המסמך המקורי. מסמך סרוק (תמונה של דף) נקרא פחות טוב, וטעויות במספרים נפוצות יותר.</p>
-      <div class="pbox"><p class="pcap">סיכום בעמוד אחד · להעתקה</p><button class="copy" type="button">העתקה</button><pre>קרא את @מסמכים/[שם הקובץ] וסכם אותו בעמוד אחד, לפי המבנה הזה:
-1. מה המסמך, במשפט אחד.
-2. חמש הנקודות החשובות ביותר, כל אחת בשורה.
-3. כל התאריכים, הסכומים והמספרים, בטבלה: מה, כמה או מתי, ובאיזה עמוד או סעיף.
-4. מה דורש פעולה ממני, ועד מתי.
-5. מה לא ברור או חסר.
-כתוב רק מה שמופיע במסמך. אם משהו לא כתוב בו, כתוב "לא מופיע במסמך". אל תשלים מידע מבחוץ.
-שמור את הסיכום כקובץ בתיקייה מסמכים, בשם סיכום-[שם קצר].md</pre></div>
+      <p class="note"><b>ממה נזהרים:</b> הכתבה לפעמים טועה במילים. Claude בדרך כלל מבין את הכוונה, אבל בצעד הבא קוראים הכול.</p>
     </section>
 
     <!-- 9 -->
     <section class="slide">
-      <div class="kick">סיכום בעמוד אחד</div>
-      <h2>אותו מבנה, בכל מסמך</h2>
+      <div class="kick"><span class="n">צעד 04 / 06</span> עושים ביחד</div>
+      <h2>מסמך הערות ממוספר</h2>
       <div class="rule"></div>
-      <ul class="num">
-        <li><b>מה המסמך</b>, במשפט אחד.</li>
-        <li><b>חמש הנקודות החשובות</b>, כל אחת בשורה.</li>
-        <li><b>תאריכים, סכומים ומספרים</b>, בטבלה, עם עמוד או סעיף.</li>
-        <li><b>מה דורש פעולה ממך</b>, ועד מתי.</li>
-        <li><b>מה לא ברור או חסר.</b></li>
-      </ul>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span><span class="model mono">OPUS</span>
+          <h3>מההערות שלך למסמך מסודר</h3></div>
+        <p class="goal">מדביקים את הבקשה "מסמך הערות ממוספר" עם ההערות שלך. Claude מסדר לפי חלל: מספר, איפה בתוכנית, מה ההערה, למה, ושאלה לאדריכלית. הוא שומר קובץ <bdi class="mono">תוכניות/הערות-[קומה]-[תאריך].md</bdi>.</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>מסמך ממוספר מאפשר לאדריכלית לענות "1 בוצע, 2 לא אפשרי, 3 נדבר". הרבה פחות הלוך ושוב.</li></ul></div>
+        <div class="pbox"><p class="pcap">מסמך הערות ממוספר · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אלה ההערות שלי על התוכנית, בלי סדר, כמו שהן בראש:
+[ההערות שלך, בחופשיות]
+
+סדר אותן למסמך הערות ממוספר לאדריכלית, בעברית:
+- כותרת: הערות על [קומה או דירה], גרסה [מספר], [תאריך].
+- מקובץ לפי חלל.
+- לכל הערה: מספר, איפה בתוכנית, מה ההערה, למה (אם אמרתי), ושאלה לאדריכלית (אם יש).
+- טון ענייני ומכבד, משפטים קצרים.
+אל תוסיף הערות משלך ואל תמציא מידות. אם הערה שלי לא ברורה לך, אל תנחש: כתוב אותה בסוף, תחת "לבדוק איתי".
+שמור את המסמך בתיקייה תוכניות, בשם הערות-[קומה]-[תאריך].md</pre></div>
+      </div>
+      <p class="note"><b>ממה נזהרים:</b> בודקים שכל הערה שלך נמצאת, ושהוא לא הוסיף הערות משלו. הבקשה "לא פספסת?" עושה את הבדיקה הזאת איתך.</p>
+      <div class="pbox"><p class="pcap">לא פספסת? · להעתקה</p><button class="copy" type="button">העתקה</button><pre>השווה בין ההערות שכתבתי לך בחופשיות לבין המסמך הממוספר. כתוב לי:
+1. הערה שלי שלא נכנסה למסמך, אם יש.
+2. משהו במסמך שלא אני אמרתי, אם יש.
+3. מקום שבו הניסוח שינה את הכוונה שלי.</pre></div>
     </section>
 
     <!-- 10 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 04 מתוך 07</div>
-      <h2>שאלות על המסמך, עם ציטוט</h2>
+      <div class="kick">מבנה של הערה</div>
+      <h2>ככה נראית הערה אחת</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>באותה שיחה שואלים שתיים או שלוש שאלות משלך. לכל תשובה מבקשים ציטוט מהמסמך ומספר עמוד.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>ציטוט הופך תשובה למשהו שאפשר לבדוק בעשר שניות: פותחים את העמוד, ומחפשים את המשפט.</li></ul></div>
+      <div class="card hi">
+        <span class="tag mono">הערה 3 · סלון · הקיר המערבי</span>
+        <h3>להזיז את היציאה למרפסת לכיוון הפינה</h3>
+        <p><b>למה:</b> כדי שיהיה קיר רצוף לספה.</p>
+        <p><b>שאלה לאדריכלית:</b> זה אפשרי, ומה זה משנה בחזית?</p>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> "לא מופיע במסמך" היא תשובה טובה. היא אומרת שהוא לא המציא. ושאלה משפטית או הנדסית? Claude עוזר להבין מה כתוב. ההחלטה נשארת אצל איש המקצוע.</p>
-      <div class="pbox"><p class="pcap">שאלות עם ציטוט · להעתקה</p><button class="copy" type="button">העתקה</button><pre>עכשיו כמה שאלות על המסמך:
-1. [שאלה ראשונה]
-2. [שאלה שנייה]
-3. [שאלה שלישית]
-לכל תשובה, צטט את המשפט מהמסמך שעליו היא מבוססת, וכתוב באיזה עמוד הוא.
-אם התשובה לא מופיעה במסמך, כתוב "לא מופיע במסמך" ואל תנחש.</pre></div>
+      <p class="note">דוגמה בדויה. <b>מספר, איפה, מה, למה, שאלה.</b> ככה האדריכלית עונה לפי מספרים.</p>
     </section>
 
     <!-- 11 -->
-    <section class="slide rule-slide">
-      <div class="kick">הכלל של היום</div>
-      <p class="huge"><b>"לא מופיע במסמך"</b><br>זו תשובה טובה.</p>
+    <section class="slide">
+      <div class="kick"><span class="n">צעד 05 / 06</span> עושים ביחד</div>
+      <h2>חלופות לחלוקה, כרעיונות לדיון</h2>
       <div class="rule"></div>
-      <p class="lead">היא אומרת ש-Claude לא השלים מהדמיון. ותשובה עם ציטוט ומספר עמוד, בודקים בעשר שניות.</p>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>על חלל אחד שמטריד אותך, בקשה "חלופות לדיון". Claude מציע שתיים או שלוש דרכים אחרות לחלק אותו, במילים, עם יתרון וחיסרון לכל אחת.</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>זה עוזר לך לחשוב, ולהגיע לשיחה עם האדריכלית עם שאלות טובות.</li></ul></div>
+      </div>
+      <p class="note"><b>ממה נזהרים:</b> אלה רעיונות, לא תוכנית. Claude לא בודק תקנות, קונסטרוקציה או מידות. בכותרת כתוב "רעיונות לדיון", וככה הם גם נשלחים.</p>
+      <div class="pbox"><p class="pcap">חלופות לדיון · להעתקה</p><button class="copy" type="button">העתקה</button><pre>לגבי [החלל, למשל: המטבח ופינת האוכל] בתוכנית @תוכניות/[שם הקובץ]:
+הצע שתיים או שלוש דרכים אחרות לחלק אותו, במילים בלבד. לכל אחת: מה משתנה, יתרון אחד, חיסרון אחד, ומה לשאול את האדריכלית כדי לדעת אם זה אפשרי.
+בכותרת כתוב "רעיונות לדיון, לא תוכנית". אל תכתוב מידות, ואל תקבע אם משהו עומד בתקנות.</pre></div>
     </section>
 
     <!-- 12 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 05 מתוך 07</div>
-      <h2>מה השתנה בין שתי גרסאות</h2>
+      <div class="kick">חלופות לדיון</div>
+      <h2>איך מבקשים, ואיך שולחים</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>שמים בתיקייה שתי גרסאות של אותו מסמך, למשל מפרט לפני תיקון ואחריו. בקשה "השוואת גרסאות".</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>במקום לקרוא שני מסמכים ארוכים שורה מול שורה, מקבלים רשימה של השינויים, ובודקים רק אותם.</li></ul></div>
+      <div class="grid2">
+        <div class="card"><span class="tag mono">מבקשים</span><ul>
+          <li>חלל אחד בכל פעם</li>
+          <li>שתיים או שלוש דרכים, במילים</li>
+          <li>יתרון וחיסרון לכל אחת</li>
+          <li>מה לשאול את האדריכלית</li></ul></div>
+        <div class="card hi"><span class="tag mono">שולחים</span><ul>
+          <li>בכותרת: "רעיונות לדיון"</li>
+          <li>בלי מידות</li>
+          <li>כשאלה, לא כהוראה</li></ul></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> Claude יכול לפספס שינוי קטן, למשל ספרה אחת בטבלה. סעיפים חשובים (מועדים, סכומים, אחריות) בודקים בעצמך, בשני הקבצים.</p>
-      <div class="pbox"><p class="pcap">השוואת גרסאות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>יש בתיקייה מסמכים שתי גרסאות של אותו מסמך: @מסמכים/[הגרסה הישנה] ו-@מסמכים/[הגרסה החדשה]
-כתוב לי מה השתנה, בשלוש רשימות: מה נוסף, מה נמחק, מה שונה. לכל שינוי: באיזה סעיף או עמוד, מה היה לפני ומה אחרי.
-בסוף, סמן את השינויים שנוגעים למועדים, לסכומים או לאחריות, כדי שאבדוק אותם בעצמי.
-אם אתה לא בטוח ששינוי קיים, כתוב "לבדוק" ואל תנחש.</pre></div>
     </section>
 
     <!-- 13 -->
     <section class="slide">
-      <div class="kick">שתי גרסאות</div>
-      <h2>מה מקבלים, ומה בודקים בעצמך</h2>
+      <div class="kick"><span class="n">צעד 06 / 06</span> עושים ביחד</div>
+      <h2>בדיקה אחרונה, ואתה שולח</h2>
       <div class="rule"></div>
-      <div class="grid2">
-        <div class="card"><span class="tag mono">Claude נותן</span><ul>
-          <li>מה נוסף</li>
-          <li>מה נמחק</li>
-          <li>מה שונה, לפני ואחרי</li>
-          <li>איפה: סעיף או עמוד</li></ul></div>
-        <div class="card hi"><span class="tag mono">אתה בודק</span><ul>
-          <li>מועדים</li>
-          <li>סכומים</li>
-          <li>אחריות והתחייבויות</li>
-          <li>כל מה שסומן "לבדוק"</li></ul></div>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>קוראים את המסמך מההתחלה עד הסוף. אחר כך בקשה "מייל לאדריכלית": Claude מכין מייל קצר עם ההערות, בטקסט שנשאר מסודר כשמדביקים אותו. מעתיקים (<bdi class="mono">Command+C</bdi>) ל-Outlook, ושולחים.</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>מה שיוצא בשמך עובר את העיניים שלך. AI מכין, אתה שולח.</li></ul></div>
       </div>
+      <p class="note"><b>ממה נזהרים:</b> בודקים שהמספור נשאר אחרי ההדבקה, ושאין במייל מידה או התחייבות שלא אמרת.</p>
+      <div class="pbox"><p class="pcap">מייל לאדריכלית · להעתקה</p><button class="copy" type="button">העתקה</button><pre>הכן מתוך @תוכניות/[קובץ ההערות] מייל קצר לאדריכלית, בעברית: שתי שורות פתיחה, ואחריהן ההערות הממוספרות כמו שהן, בטקסט פשוט שנשאר מסודר כשמדביקים אותו בתוכנת מייל.
+בסוף: בקשה לחזור עם תשובה לפי המספרים.
+אל תשלח שום דבר. אני שולח.</pre></div>
     </section>
 
     <!-- 14 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 06 מתוך 07</div>
-      <h2>שאלות על טבלת אקסל</h2>
+      <div class="kick">כשמגיעה גרסה חדשה</div>
+      <h2>גרסה חדשה מול ההערות</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>שומרים את הטבלה כ-CSV: באקסל File, ואז Save As, ובפורמט בוחרים CSV UTF-8. שמים את הקובץ ב-<bdi class="mono">מסמכים</bdi>, ומדביקים את הבקשה "שאלות על טבלה". Claude מתאר קודם את הטבלה, ואז עונה.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>CSV הוא טבלה בקובץ טקסט פשוט. Claude קורא אותו ישר, בלי כלי עזר. התיאור בא קודם, כדי שתראה שהוא הבין נכון את העמודות לפני שהוא עונה.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> לפני ששומרים, מוחקים עמודות של שמות מלאים, טלפונים ומיילים. ואם Claude מבקש להריץ פקודה (הוראה למחשב), הוא מסביר קודם מה היא עושה. לא ברור לך? עונים "לא".</p>
-      <div class="pbox"><p class="pcap">שאלות על טבלה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>קרא את @מסמכים/[שם הקובץ].csv. לפני שאתה עונה:
-1. תאר את הטבלה: אילו עמודות יש, כמה שורות, איזו תקופה, ומה כל עמודה כנראה אומרת.
-2. כתוב אם משהו נראה חסר, כפול או לא אחיד.
-אחר כך ענה על השאלות שלי:
-- [שאלה]
-- [שאלה]
-לכל תשובה, כתוב במשפט איך הגעת אליה. אם אתה צריך להריץ פקודה כדי לחשב, קודם תסביר לי במשפט אחד מה היא עושה.</pre></div>
+      <p class="lead">האדריכלית שולחת גרסה מתוקנת. שומרים אותה בתיקייה <bdi class="mono">תוכניות</bdi> עם מספר גרסה חדש, ומבקשים מ-Claude לעבור על ההערות ששלחת, אחת אחת.</p>
+      <div class="pbox"><p class="pcap">גרסה חדשה מול ההערות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>הגיעה גרסה חדשה של התוכנית: @תוכניות/[הגרסה החדשה]
+ההערות ששלחתי על הגרסה הקודמת: @תוכניות/[קובץ ההערות]
+עבור על ההערות אחת אחת, וכתוב ליד כל אחת: נראה שבוצעה, נראה שלא בוצעה, או לא ברור לי. ולידה, איפה בתוכנית ראית את זה.
+זו קריאה שלך, לא בדיקה מקצועית. מה שחשוב, אבדוק עם האדריכלית.</pre></div>
+      <p class="note">מעתיקים, מדביקים בשיחה ב-Cursor, ומחליפים את מה שבסוגריים המרובעים.</p>
     </section>
 
     <!-- 15 -->
-    <section class="slide">
-      <div class="kick">התרגיל · צעד 07 מתוך 07</div>
-      <h2>עכשיו אתה: טבלת מעקב פניות</h2>
+    <section class="slide rule-slide">
+      <div class="kick">הכלל של היום</div>
+      <p class="huge">Claude עוזר לנסח ולסדר.<br><b>המידות והתקנות אצל האדריכלית.</b></p>
       <div class="rule"></div>
-      <div class="ex">
-        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span><span class="model mono">OPUS</span>
-          <h3>טבלה אחת, ושלוש פניות אמיתיות</h3></div>
-        <p class="goal">בקשה "טבלת מעקב פניות". Claude בונה קובץ <bdi class="mono">מסמכים/מעקב-פניות.csv</bdi> עם עמודות קבועות, ושואל אותך על שלוש פניות אמיתיות. כל לקוח מופיע בקוד קצר, למשל ל-01, ולא בשם מלא. ככה יש טבלה אחת שמראה מי בשלב מה, ומה הצעד הבא, ואפשר לשאול עליה: "למי לא חזרתי השבוע?"</p>
-        <div class="pbox"><p class="pcap">טבלת מעקב פניות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>בנה לי טבלת מעקב פניות כקובץ CSV בשם מסמכים/מעקב-פניות.csv
-העמודות: קוד לקוח, תאריך פנייה, מאיפה הגיע, שפה, מה מעניין אותו, שלב, הצעד הבא, עד מתי, הערות.
-בעמודה "שלב" השתמש רק באפשרויות האלה: פנייה ראשונה, שיחה, פגישה, סיור, מחכה לתשובה, סגור.
-אל תיצור עמודות לשם מלא, טלפון, מייל או מחיר. כל לקוח מופיע רק בקוד, למשל ל-01.
-שמור את הקובץ כך שהעברית תיראה נכון כשפותחים אותו באקסל.
-אחרי שתיצור את הקובץ, שאל אותי על שלוש פניות, אחת בכל פעם, ומלא אותן לפי התשובות שלי.</pre></div>
-        <div class="pbox"><p class="pcap">עדכון ושאלה על המעקב, כל שבוע · להעתקה</p><button class="copy" type="button">העתקה</button><pre>עדכן את @מסמכים/מעקב-פניות.csv
-מה קרה: [למשל: ל-03 היה בסיור היום, הצעד הבא לשלוח תוכנית, עד יום חמישי].
-אחר כך ענה: למי אני צריך לחזור השבוע, ולמי לא חזרתי יותר משבוע? רשימה קצרה, לפי הקוד.</pre></div>
-        <div class="check"><b>ממה נזהרים</b><ul>
-          <li>מי זה ל-01 יודע רק אתה. אם צריך רשימה של קוד מול שם, היא נשמרת מחוץ לתיקייה, איפה שאתה כבר שומר פרטי לקוחות</li>
-          <li>בטבלה אין טלפון, מייל או מחיר</li></ul></div>
-      </div>
+      <p class="lead">ככה כל אחד עושה את מה שהוא טוב בו: אתה יודע מה אתה רוצה, Claude מסדר את זה, והאדריכלית אחראית על התוכנית.</p>
     </section>
 
     <!-- 16 -->
     <section class="slide">
-      <div class="kick">טבלת מעקב פניות</div>
-      <h2>קוד במקום שם</h2>
+      <div class="kick">הגבולות, בקצרה</div>
+      <h2>מה Claude לא עושה עם תוכנית</h2>
       <div class="rule"></div>
-      <div class="scroll"><table class="tbl">
-        <tr><th>קוד</th><th>מאיפה</th><th>מה מעניין</th><th>שלב</th><th>הצעד הבא</th></tr>
-        <tr><td>ל-01</td><td>האתר</td><td>דירה 3</td><td>סיור</td><td>לשלוח תוכנית</td></tr>
-        <tr><td>ל-02</td><td>המלצה</td><td>דירה 5</td><td>שיחה</td><td>לקבוע סיור</td></tr>
-      </table></div>
-      <p class="note">שורות לדוגמה. בטבלה <b>אין שם מלא, טלפון, מייל או מחיר.</b> מי זה ל-01, יודע רק אתה.</p>
+      <p class="lead">זה לא חיסרון, ככה עובדים נכון: Claude עוזר לך לחשוב, לנסח ולסדר. התוכנית עצמה נשארת אצל האדריכלית.</p>
+      <ul class="num">
+        <li><b>Claude לא מודד.</b> <span>מידה שהוא כותב, הוא קרא מהתוכנית או ניחש. מידה שחשובה לך, בודקים בתוכנית או שואלים את האדריכלית.</span></li>
+        <li><b>Claude לא מחליף אדריכל.</b> <span>הוא לא בודק תקנות, היתרים או קונסטרוקציה.</span></li>
+        <li><b>Claude יכול לטעות בקריאת תוכנית.</b> <span>לבלבל בין חדרים, לפספס דלת, לקרוא מספר לא נכון. לכן מתחילים מתיאור, ואתה מאשר אותו.</span></li>
+        <li><b>המידות והתקנות אצל האדריכלית.</b> <span>החלופות שהוא מציע הן רעיונות לשיחה איתה, לא תוכנית.</span></li>
+      </ul>
     </section>
 
     <!-- 17 -->
     <section class="slide">
-      <div class="kick">מילים חדשות</div>
-      <h2>שתי מילים מהשיעור</h2>
+      <div class="kick">מילה חדשה</div>
+      <h2>הזיה <bdi class="mono" style="font-size:.55em;color:var(--txt-faint)">Hallucination</bdi></h2>
       <div class="rule"></div>
-      <div class="grid2">
-        <div class="card hi"><span class="tag mono">Comma-Separated Values</span><h3>CSV</h3><p>טבלה ששמורה כקובץ טקסט פשוט. כל שורה בקובץ היא שורה בטבלה, ופסיקים מפרידים בין העמודות.</p><p style="margin-top:8px">אקסל פותח אותו, ו-Claude קורא אותו ישר. בשמירה בוחרים CSV UTF-8, כדי שהעברית תישמר.</p></div>
-        <div class="card hi"><span class="tag mono">Version</span><h3>גרסה</h3><p>עוד עותק של אותו מסמך, אחרי שינוי. שם הקובץ אומר איזו גרסה זו, למשל <bdi class="mono">גרסה-2</bdi>, כדי שתמיד תדע מה הכי חדש.</p></div>
-      </div>
+      <p class="lead">כש-Claude כותב משהו לא נכון, <b>בביטחון מלא</b>. למשל "רואה" חלון שאין בתוכנית, או קורא מידה לא נכונה.</p>
+      <p class="note">זה קורה לכל כלי AI. לכן מבקשים תיאור קודם, ובודקים.</p>
     </section>
 
     <!-- 18 -->
     <section class="slide">
       <div class="kick">המשימה לשבוע</div>
-      <h2>עוד מסמך, ציטוט, ומעקב מלא</h2>
+      <h2>עד השיעור הבא</h2>
       <div class="rule"></div>
-      <p class="lead">בערך 25 דקות.</p>
-      <div class="tasks-h"><b>עד השיעור הבא</b><span class="tk-count"></span></div>
-      <div class="tasks" data-key="shemer-lesson7-tasks">
-        <label class="tk"><input type="checkbox"><span>סיכום בעמוד אחד למסמך אמיתי נוסף, ובדיקה של מספר אחד מול המקור</span></label>
-        <label class="tk"><input type="checkbox"><span>שתי שאלות על המסמך, עם ציטוט. מצאתי ציטוט אחד בעצמי במסמך</span></label>
-        <label class="tk"><input type="checkbox"><span>הוספתי לטבלת המעקב את כל הפניות הפתוחות, בקוד או באות, ושאלתי: "למי אני צריך לחזור השבוע?"</span></label>
-        <label class="tk"><input type="checkbox"><span>לשיעור הבא: תוכנית קומה אחת מהאדריכלית (PDF או תמונה), ושלוש הערות שיש לך עליה, כתובות או בראש</span></label>
+      <div class="task" data-key="shemer-lesson7-tasks">
+        <div class="task-h"><b>מסמנים כשסיימת</b><span class="task-count"></span></div>
+        <label><input type="checkbox"><span>תוכנית נוספת, או גרסה חדשה של אותה תוכנית, נכנסה לתיקייה תוכניות, עם שם ברור</span></label>
+        <label><input type="checkbox"><span>Claude תיאר אותה, ותיקנתי בתיאור לפחות דבר אחד (או בדקתי שהכול נכון)</span></label>
+        <label><input type="checkbox"><span>מסמך הערות ממוספר: קראתי אותו עד הסוף, ושלחתי לאדריכלית בעצמי</span></label>
+        <label><input type="checkbox"><span>לשיעור הבא: צילום אחד של חלל מהפרויקט, בלי אנשים, ושלוש מילים על האווירה שאתה רוצה בו</span></label>
+        <p class="task-foot">בערך 25 דקות. הסימונים נשמרים במחשב הזה.</p>
       </div>
-      <p class="note">הסימונים נשמרים במחשב הזה בלבד.</p>
     </section>
 
     <!-- 19 -->
     <section class="slide title-slide">
-      <div class="kick">בשיעור הבא · חלק ג</div>
-      <h1 class="big">תוכניות: הערות<br>מסודרות לאדריכלית</h1>
-      <p class="sub">Claude מתאר תוכנית קומה, אתה אומר את ההערות שלך בחופשיות, והוא מסדר אותן למסמך ממוספר. וגם: מה Claude לא עושה עם תוכנית.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 08 · חלק ג</div>
+      <div class="kick">בשיעור הבא · שיעור 08</div>
+      <h1 class="big">הדמיות ב-AI</h1>
+      <p class="sub">Claude כותב תדריך לתמונה, וכלי ההדמיות שנבחר ביחד מצייר הדמיית אווירה מצילום או מתוכנית. שלוש וריאציות לחלל אחד, ולמה זה להמחשה ולחשיבה.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 08 מתוך 12 · חלק ג</div>
     </section>
 
   </main>
@@ -523,7 +501,7 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
   }
   prev.onclick=function(){show(i-1)}; next.onclick=function(){show(i+1)};
   document.addEventListener('keydown',function(e){
-    if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+    if((e.target.tagName==='BUTTON'||e.target.tagName==='INPUT')&&(e.key===' '||e.key==='Enter'))return;
     if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
     else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(i-1)}
     else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(slides.length-1)}
@@ -554,31 +532,27 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
     try{document.execCommand('copy');done()}catch(e){}
     document.body.removeChild(a);
   }
+  var tb=document.querySelector('.task[data-key]');
+  if(tb){
+    var tkey=tb.getAttribute('data-key'),cbs=[].slice.call(tb.querySelectorAll('input[type=checkbox]')),
+        tcnt=tb.querySelector('.task-count'),on=[];
+    try{on=JSON.parse(localStorage.getItem(tkey)||'[]');if(!Array.isArray(on))on=[]}catch(e){on=[]}
+    var tupd=function(){
+      var d=cbs.filter(function(c){return c.checked}).length;
+      tcnt.textContent=d===cbs.length?'הכול מוכן ✓':d+' / '+cbs.length;
+    };
+    cbs.forEach(function(c,k){
+      c.checked=on.indexOf(k)>-1;
+      c.addEventListener('change',function(){
+        on=cbs.map(function(x,j){return x.checked?j:-1}).filter(function(j){return j>-1});
+        try{localStorage.setItem(tkey,JSON.stringify(on))}catch(e){}
+        tupd();
+      });
+    });
+    tupd();
+  }
   var h=parseInt(location.hash.replace('#',''),10);
   show(isNaN(h)?0:h-1);
-})();
-</script>
-<script>
-(function(){
-  /* המשימה לשבוע: הסימונים נשמרים במחשב הזה (מערך של מספרי השורות שסומנו) */
-  var list=document.querySelector('.tasks'); if(!list)return;
-  var key=list.getAttribute('data-key'),count=list.parentNode.querySelector('.tk-count'),
-      boxes=[].slice.call(list.querySelectorAll('input[type=checkbox]')),saved=[];
-  try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
-  function save(){
-    var on=[];boxes.forEach(function(c,k){if(c.checked)on.push(k)});
-    try{localStorage.setItem(key,JSON.stringify(on))}catch(e){}
-  }
-  function upd(){
-    var d=0;boxes.forEach(function(c){c.parentNode.classList.toggle('on',c.checked);if(c.checked)d++});
-    if(count)count.textContent=d===boxes.length?'הכול מוכן ✓':d+' / '+boxes.length;
-  }
-  boxes.forEach(function(c,k){
-    c.checked=saved.indexOf(k)!==-1;
-    c.addEventListener('change',function(){save();upd()});
-    c.addEventListener('keydown',function(e){if(e.key===' ')e.stopPropagation()});
-  });
-  upd();
 })();
 </script>
 </body>

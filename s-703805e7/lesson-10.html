@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעור 10 · תיאוריה: איך Claude מתחבר לעולם | AI Lab</title>
+<title>שיעור 10 · בנייה ראשונה: דף דירה | AI Lab</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,29 +160,30 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* המשימה לשבוע: תיבות סימון שנשמרות במחשב הזה */
-.do>p{margin:0;font-size:clamp(15px,1.9vw,17.5px);color:var(--txt)}
-.do>p b{font-weight:500;color:#fff}
-.task{border:1px solid var(--amber-soft);border-radius:4px;background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9);padding:15px 18px 12px}
-.task-h{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.task{border:1px solid var(--amber-soft);background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9);border-radius:4px;padding:17px 18px 15px}
+.task-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .task-h b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
-.task-count{font-family:var(--mono);font-size:11px;color:var(--txt-faint);margin-inline-start:auto}
-.task label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
-.task label:first-of-type{border-top:0}
-.task input{width:19px;height:19px;margin-top:5px;accent-color:var(--amber);flex:none;cursor:pointer}
-.task label:has(input:checked){color:var(--txt-faint);text-decoration:line-through}
-.task-foot{margin:8px 0 0;font-size:12.5px;color:var(--txt-faint)}
-.pbox>.pcap{min-height:26px;display:flex;align-items:center;padding-inline-start:78px}
-.pbox>.pcap+.copy{top:0}
-.pbox pre[dir=ltr]{direction:ltr;text-align:left;font-family:var(--mono);font-size:13px}
+.task-h span{font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
+.task-h::after{content:"";flex:1;height:1px;background:var(--line);order:1}
+.task-h span{order:2}
+.task-list{display:grid;gap:11px}
+.task-list label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:clamp(15px,1.9vw,17px);color:var(--txt)}
+.task-list input{-webkit-appearance:none;appearance:none;flex:none;width:19px;height:19px;margin:.22em 0 0;border:1px solid var(--amber-soft);border-radius:3px;background:rgba(10,13,18,.88);cursor:pointer;display:grid;place-content:center}
+.task-list input::before{content:"";width:9px;height:5px;border-inline-start:2px solid #12100b;border-bottom:2px solid #12100b;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.task-list input:checked{background:var(--amber);border-color:var(--amber)}
+.task-list input:checked::before{opacity:1}
+.task-list input:checked+span{color:var(--txt-faint)}
+.task-foot{margin:14px 0 0;font-size:13.5px;color:var(--txt-faint)}
+.pbox>.pcap{min-height:30px;display:flex;align-items:center;padding-inline-start:90px;margin:0 0 4px}
 </style>
 </head>
 <body>
 <div class="deck">
   <div class="topbar">
-    <span class="b">AI Lab</span><span>· שיעור 10 מתוך 13</span>
-    <span class="tb-title">תיאוריה: איך Claude מתחבר לעולם</span>
+    <span class="b">AI Lab</span><span>· שיעור 10 מתוך 12</span>
+    <span class="tb-title">חלק ד · בנייה ראשונה: דף דירה</span>
     <a class="tb-back" href="index.html">חזרה לפורטל</a>
-    <span class="mono"><span id="cur">1</span> / <span id="tot">1</span></span>
+    <span class="mono"><span id="cur">1</span> / <span id="tot">21</span></span>
   </div>
   <div class="pbar"><div id="pfill"></div></div>
 
@@ -190,319 +191,326 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
 
     <!-- 1 -->
     <section class="slide title-slide active">
-      <div class="kick">שיעור 10 מתוך 13 · חלק ד · חיבורים, בנייה ואוטומציה</div>
-      <h1 class="big">איך Claude<br>מתחבר לעולם</h1>
-      <p class="sub">עד היום Claude עבד רק על מה שבתוך התיקייה <bdi class="mono">Shemer AI</bdi>. היום מבינים איך הוא מתחבר גם למה שבחוץ: יומן, מייל ותוכנות אחרות. ארבע מילים, כל אחת במשפט אחד ובדוגמה מהעבודה שלך. בסוף מחברים חיבור אחד ושואלים ממנו שאלה ראשונה.</p>
+      <div class="kick">שיעור 10 מתוך 12 · חלק ד</div>
+      <h1 class="big">בנייה ראשונה:<br>דף דירה</h1>
+      <p class="sub">היום Claude בונה, ואתה מנהל את הבנייה. מתוך דף הנתונים של דירה משיעור 5 ומכמה תמונות, הוא בונה דף מצגת שנפתח בדפדפן. לומדים תהליך שחוזר בכל בנייה: תדריך, בנייה, בדיקה, תיקון, שמירה. הדף נשאר אצלך במחשב, ולא עולה לאינטרנט.</p>
       <div class="meta">AI LAB · מאיר לביא · שיעור 10 · חלק ד</div>
     </section>
 
     <!-- 2 -->
     <section class="slide">
-      <div class="kick">היום נלמד</div>
-      <h2>ארבע מילים, ומה מחובר באמת</h2>
+      <div class="kick">מה נעשה היום</div>
+      <h2>מצגת קצרה, ואז בונים ביחד דף אחד</h2>
       <div class="rule"></div>
+      <p class="lead">מתחילים במצגת קצרה, ואז בונים ביחד דף אחד, מההתחלה עד ה-PDF.</p>
       <ul class="num">
-        <li><b>Connector, החיבור</b> <span>חיבור מוכן מראש בין Claude לשירות כמו יומן או מייל. מחברים בלחיצה, בלי קוד.</span></li>
-        <li><b>MCP, התקן הכלים</b> <span>השפה המשותפת שדרכה שירות נותן ל-Claude "כלים" לעבוד איתם. החיבורים בנויים עליה.</span></li>
-        <li><b>API, הצינור</b> <span>צינור קבוע שבו תוכנה אחת מדברת עם תוכנה אחרת, בלי מסך ובלי כפתורים.</span></li>
-        <li><b>סוכן</b> <span>Claude שמקבל משימה וכלים, ומבצע אותה צעד אחרי צעד. לא רק עונה.</span></li>
-        <li><b>מה מחובר אצל מאיר</b> <span>מקליט שיחות שהופך שיחה למשימות ביומן, ו"סשן כספים" חודשי לרואה החשבון.</span></li>
-        <li><b>ממה נזהרים</b> <span>מפתחות, הרשאות מינימליות, עלויות, ומה מאשרים בחלון האישור.</span></li>
+        <li><b>מצגת קצרה</b>: מה זה דף אינטרנט, התהליך, ומה בודקים.</li>
+        <li><b>מכינים חומרים</b>: דף הנתונים של הדירה משיעור 5, ותיקייה עם שלוש עד חמש תמונות.</li>
+        <li><b>Claude קורא ושואל, ואז כותב תדריך</b>. <span>אתה קורא ומאשר את התדריך לפני הבנייה.</span></li>
+        <li><b>Claude בונה, ופותח בדפדפן</b>. <span>אתה רואה את הדף כמו שהלקוח יראה.</span></li>
+        <li><b>בודקים ומתקנים</b>. <span>תיקון אחד בכל פעם.</span></li>
+        <li><b>שומרים כ-PDF</b>, בתיקייה <bdi class="mono">דפים</bdi>.</li>
       </ul>
+      <p class="note"><b>מה בונים היום:</b> דף מצגת לדירה אחת בתיקייה <bdi class="mono">דפים</bdi>, שנפתח בדפדפן, וגרסת PDF שלו שאפשר לשלוח אחרי שקראת ואישרת.</p>
     </section>
 
     <!-- 3 -->
     <section class="slide">
-      <div class="kick">מה נעשה היום</div>
-      <h2>רוב השיעור הבנה, וחיבור אחד שעובד</h2>
+      <div class="kick">היום נלמד</div>
+      <h2>שישה דברים שחוזרים בכל בנייה</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה בונים היום:</b> חיבור אחד שעובד (יומן או מייל) ושאלה ראשונה מתוכו, והקובץ <bdi class="mono">מפת-החיבורים.md</bdi> בתוך <bdi class="mono">Shemer AI</bdi>.</p>
       <ul class="num">
-        <li><b>מצגת קצרה</b> <span>ארבע המילים, עם דוגמאות מהעבודה שלך כיזם.</span></li>
-        <li><b>מאיר מראה לך מה מחובר אצלו</b> <span>על המסך שלו. אתה מסתכל, לא פותחים כלום אצלך.</span></li>
-        <li><b>בודקים מה כבר מחובר אצלך</b> <span>שאלה אחת ל-Claude, רק תיאור.</span></li>
-        <li><b>מחברים חיבור אחד: היומן או המייל</b> <span>ההמלצה: להתחיל ביומן.</span></li>
-        <li><b>שאלה ראשונה מתוך החיבור</b> <span>רק קריאה: "מה יש לי ביומן השבוע?"</span></li>
-        <li><b>כותבים את "מפת החיבורים שלי"</b> <span>קובץ אחד, ליד <bdi class="mono">CLAUDE.md</bdi>.</span></li>
+        <li><b>מה זה דף אינטרנט</b> <span>קובץ מסוג HTML שהדפדפן יודע להציג. הוא יכול לחיות רק במחשב שלך, בלי לעלות לאינטרנט.</span></li>
+        <li><b>תהליך בנייה בחמישה שלבים</b> <span>תדריך, בנייה, בדיקה, תיקון, שמירה. אותו תהליך לכל דבר שנבנה בהמשך.</span></li>
+        <li><b>תדריך טוב</b> <span>למי הדף, מאיזה חומר, מה יש בו, ואיך הוא נראה. ככה Claude לא ממציא.</span></li>
+        <li><b>בדיקה לפני שמשהו יוצא</b> <span>כל מספר מול דף הנתונים, תרגום חזרה לעברית, ובדיקה ברוחב של טלפון.</span></li>
+        <li><b>תיקון חלק אחרי חלק</b> <span>שינוי אחד בכל בקשה. קל לבדוק, וקל להחזיר.</span></li>
+        <li><b>שמירה כ-PDF</b> <span>מה ששולחים ללקוח הוא ה-PDF, ורק אחרי שקראת אותו עד הסוף.</span></li>
       </ul>
     </section>
 
     <!-- 4 -->
     <section class="slide">
-      <div class="kick">שתי דרכים לעבוד עם AI</div>
-      <h2>"לשאול AI" מול "AI שעושה"</h2>
+      <div class="kick">מה זה דף אינטרנט</div>
+      <h2>קובץ שהדפדפן יודע להציג</h2>
       <div class="rule"></div>
-      <p class="lead">ככה עבדת עם ChatGPT בוואטסאפ: שואלים, מקבלים טקסט, ומעתיקים. אצלנו <b>Claude ב-Cursor עושה דברים בעצמו</b>, בתוך התיקייה שלך. היום הוא מקבל גישה לעוד מקום אחד.</p>
+      <p class="lead">דף אינטרנט הוא קובץ עם הסיומת html. בתוכו כתוב מה יש בדף: כותרות, טקסט, תמונות וצבעים. <b>הדפדפן (אצלנו Chrome) קורא את הקובץ, ומציג דף.</b></p>
       <div class="compare">
-        <div class="card bad"><span class="lbl mono">לשאול AI · כמו יועץ בטלפון</span><ul>
-          <li>שואלים, ומקבלים תשובה</li>
-          <li>אתה מעתיק ומדביק</li>
-          <li>הוא לא רואה כלום מהעבודה שלך</li></ul></div>
-        <div class="card good"><span class="lbl mono">AI שעושה · כמו עוזר במשרד</span><ul>
-          <li>קורא את הקבצים שלך</li>
-          <li>כותב ושומר קבצים, באישור שלך</li>
-          <li>ומהיום: יכול להתחבר ליומן או למייל</li></ul></div>
+        <div class="card good"><span class="lbl mono">במחשב שלך · היום</span><ul>
+          <li>הקובץ יושב בתיקייה דפים</li>
+          <li>רק אתה רואה אותו</li>
+          <li>נפתח בלחיצה כפולה, או ב"תפתח בדפדפן"</li>
+          <li>ללקוח שולחים PDF, אחרי שבדקת</li></ul></div>
+        <div class="card"><span class="lbl mono" style="color:var(--txt-dim)">באינטרנט · לא היום</span><ul>
+          <li>הדף עולה לשרת ומקבל כתובת</li>
+          <li>כל מי שיש לו את הכתובת, רואה</li>
+          <li>אפשרות לשלב ב', עם בדיקות נוספות</li></ul></div>
       </div>
-      <p class="note"><b>חיבור = עוד מקום ש-Claude רואה.</b> רק המקום שהרשית, ורק מה שהחיבור מאפשר.</p>
+      <p class="note"><b>למה לא באינטרנט?</b> כי דף באוויר הוא פרסום. קודם לומדים לבנות ולבדוק, במקום שבו טעות לא מזיקה.</p>
     </section>
 
     <!-- 5 -->
     <section class="slide">
-      <div class="kick">החיבור · Connector</div>
-      <h2>חיבור מוכן, בלחיצה</h2>
+      <div class="kick">התהליך</div>
+      <h2>חמישה שלבים, בכל בנייה</h2>
       <div class="rule"></div>
-      <p class="lead">Connector הוא חיבור מוכן מראש בין Claude לשירות מוכר, כמו יומן או תיבת מייל. נכנסים לחשבון, מאשרים, וזהו. <b>בלי פקודות ובלי קוד.</b></p>
-      <div class="grid2">
-        <div class="card hi"><span class="tag mono">ההשוואה</span><h3>גישה לתיקייה המשותפת עם האדריכלית</h3><p>מישהו הגדיר את הגישה מראש. אתה רק מאשר מי נכנס, ואפשר לבטל בכל רגע.</p></div>
-        <div class="card"><span class="tag mono">אצלך</span><h3>מה אפשר לשאול</h3><ul>
-          <li>"מתי יש לי שעה פנויה לפגישה עם לקוח?"</li>
-          <li>"סכם את המייל האחרון מהאדריכלית בשלוש שורות"</li>
-          <li>לפני כל שינוי, כמו אירוע חדש, Claude מבקש אישור</li></ul></div>
-      </div>
+      <ul class="num">
+        <li><b>תדריך</b> <span>מה בונים, למי, מאיזה חומר, ואיך זה נראה. Claude כותב, אתה מאשר.</span></li>
+        <li><b>בנייה</b> <span>Claude כותב את הקובץ ושומר בתיקייה דפים.</span></li>
+        <li><b>בדיקה</b> <span>פותחים בדפדפן, ועוברים לפי רשימה.</span></li>
+        <li><b>תיקון</b> <span>שינוי אחד בכל בקשה. בודקים, וממשיכים.</span></li>
+        <li><b>שמירה</b> <span>PDF לשליחה, והתדריך נשמר לדירה הבאה.</span></li>
+      </ul>
+      <p class="note">זה בדיוק הסבב מול האדריכלית: בריף, תוכנית, הערות, תיקון ואישור. רק שכאן סבב לוקח דקות.</p>
     </section>
 
     <!-- 6 -->
     <section class="slide">
-      <div class="kick">התקן הכלים · MCP</div>
-      <h2>השפה שמאחורי החיבורים</h2>
+      <div class="kick">תדריך טוב</div>
+      <h2>ארבע שאלות לפני שבונים</h2>
       <div class="rule"></div>
-      <p class="lead">MCP הוא תקן, כלומר שפה משותפת. דרכה שירות אומר ל-Claude: <b>"אלה הכלים שיש לי, וככה משתמשים בהם."</b> Connector הוא בעצם חיבור MCP שמישהו כבר הכין.</p>
       <div class="grid2">
-        <div class="card hi"><span class="tag mono">ההשוואה</span><h3>שקע חשמל תקני</h3><p>כל מכשיר נכנס לכל קיר, מכל יצרן. לא צריך חשמלאי לכל מכשיר חדש.</p></div>
-        <div class="card"><span class="tag mono">מה זה נותן</span><h3>כלים מוגדרים, לא גישה חופשית</h3><ul>
-          <li>ביומן, למשל: "הצג אירועים" ו"צור אירוע"</li>
-          <li>Claude משתמש רק בכלים שהשירות נותן</li>
-          <li>לא צריך לדעת להקים MCP. רק לזהות את המילה</li></ul></div>
+        <div class="card"><span class="tag">למי</span><h3>סוג הלקוח, בלי שם</h3><p>לקוח דובר אנגלית. זה קובע את השפה ואת הטון.</p></div>
+        <div class="card hi"><span class="tag">מאיזה חומר</span><h3>רק דף הנתונים והתמונות</h3><p>שום פרט שלא כתוב שם. זה הכלל שמונע המצאות.</p></div>
+        <div class="card"><span class="tag">מה בדף</span><h3>חלקים, בסדר</h3><p>כותרת, תיאור קצר, נתונים, מה מיוחד, תמונות, ומשפט סיום.</p></div>
+        <div class="card"><span class="tag">איך זה נראה</span><h3>שלוש מילים</h3><p>למשל: שקט, יוקרתי, מדויק. כמו הפרויקטים שלך.</p></div>
       </div>
+      <div class="pbox"><p class="pcap">דוגמה לסדר החלקים בדף באנגלית</p><pre dir="ltr" style="direction:ltr;text-align:left">Residence [name]
+Key facts: floor · size · rooms · views
+What makes it special
+Gallery (renders marked "Artist's impression")
+Let's talk</pre></div>
     </section>
 
     <!-- 7 -->
     <section class="slide">
-      <div class="kick">הצינור · API</div>
-      <h2>תוכנה מדברת עם תוכנה</h2>
+      <div class="kick">בזמן הבנייה</div>
+      <h2>מה Claude עושה, ומה אתה מאשר</h2>
       <div class="rule"></div>
-      <p class="lead">API הוא צינור קבוע שבו תוכנה מבקשת משהו מתוכנה אחרת, ומקבלת תשובה. משתמשים בו כשתוכנה עובדת עם Claude <b>גם כשאתה לא ליד המחשב</b>.</p>
-      <div class="grid2">
-        <div class="card hi"><span class="tag mono">ההשוואה</span><h3>הזמנת נסח טאבו באתר</h3><p>ממלאים טופס קבוע, ומקבלים מסמך בפורמט קבוע. לא נכנסים ללשכה. וכל הזמנה מחויבת בנפרד.</p></div>
-        <div class="card"><span class="tag mono">מפתח API</span><h3>הסיסמה של התוכנה</h3><p>שורה ארוכה של אותיות ומספרים. מי שמחזיק אותה משתמש בשירות בשמך, והחשבון מגיע אליך. לא מדביקים אותה בשיחה, ולא שולחים לאף אחד.</p></div>
-      </div>
-      <p class="note"><b>בשלושה-עשר השיעורים אין צורך במפתח API.</b> המנוי שלך מספיק. לומדים את זה כדי שתבין מה מבקשים ממך, אם ספק יבקש פעם "את המפתח".</p>
+      <ul class="b">
+        <li><b>קורא</b><span>את דף הנתונים בתיקייה דירות, ואת התמונות.</span></li>
+        <li><b>כותב קובץ אחד</b><span>בתיקייה דפים. חלון אישור: איזה קובץ, ואיפה.</span></li>
+        <li><b>פותח בדפדפן</b><span>חלון אישור לפקודה שפותחת את הדף. היא לא משנה כלום.</span></li>
+        <li><b>מדווח</b><span>מה עשה, ומה לא היה ברור לו. את זה קוראים.</span></li>
+      </ul>
+      <p class="note"><b>כלל הבנייה:</b> קוראים מהתיקייה דירות, וכותבים רק בתיקייה דפים. בקשה לשנות משהו אחר? "לא".</p>
     </section>
 
     <!-- 8 -->
     <section class="slide">
-      <div class="kick">סוכן · Agent</div>
-      <h2>Claude שמבצע משימה שלמה</h2>
+      <div class="kick">בדיקה</div>
+      <h2>שש בדיקות לפני שמשהו יוצא</h2>
       <div class="rule"></div>
-      <p class="lead">סוכן הוא Claude שקיבל משימה וכלים: <b>מתכנן, עושה, בודק מה יצא, וממשיך</b>, עד שהמשימה גמורה.</p>
-      <div class="compare">
-        <div class="card"><span class="lbl mono" style="color:var(--txt-dim)">שיחה · כמו יועץ</span><ul>
-          <li>שאלה אחת, תשובה אחת</li>
-          <li>אתה מבצע את מה שהוא המליץ</li></ul></div>
-        <div class="card good"><span class="lbl mono">סוכן · כמו מנהל פרויקט עם הוראות</span><ul>
-          <li>מקבל משימה ורשימת הרשאות</li>
-          <li>עושה כמה צעדים לבד, ומדווח</li>
-          <li>שואל לפני כל דבר שמשנה</li></ul></div>
-      </div>
-      <p class="note"><b>Claude ב-Cursor הוא כבר סוכן.</b> והכלל שלך נשאר: סוכן עובד בשבילך, מאחורי הקלעים. אין סוכן שמדבר עם הלקוחות שלך.</p>
+      <ul class="num">
+        <li><b>כל מספר</b> זהה לדף הנתונים: קומה, שטח, חדרים, כיוונים.</li>
+        <li><b>אין תוספות</b> שלא כתובות בדף הנתונים, גם אם הן נשמעות טוב.</li>
+        <li><b>הדמיה מסומנת</b> "Artist's impression", כלומר הדמיה להמחשה.</li>
+        <li><b>האנגלית</b>: Claude מתרגם חזרה לעברית, ואתה קורא.</li>
+        <li><b>בטלפון</b>: מצמצמים את חלון הדפדפן לרוחב צר, והכול נקרא.</li>
+        <li><b>אין שם של לקוח</b>, ואין פרט שלא היית רוצה שיגיע לאדם זר.</li>
+      </ul>
     </section>
 
     <!-- 9 -->
     <section class="slide">
-      <div class="kick">הכול ביחד</div>
-      <h2>ארבע המילים, כל אחת בשורה</h2>
+      <div class="kick">תיקון</div>
+      <h2>חלק אחרי חלק</h2>
       <div class="rule"></div>
-      <div class="scroll"><table class="tbl">
-        <tr><th>המילה</th><th>במשפט</th><th>ממה נזהרים</th></tr>
-        <tr><td><b class="hl">Connector</b></td><td>חיבור מוכן, בלחיצה. אצלך: היומן</td><td>מה הוא רשאי לעשות בלי לשאול</td></tr>
-        <tr><td><b class="hl">MCP</b></td><td>השפה שמאחורי החיבור</td><td>רק שירותים מוכרים</td></tr>
-        <tr><td><b class="hl">API</b></td><td>תוכנה מדברת עם תוכנה</td><td>המפתח, ותקרת הוצאה</td></tr>
-        <tr><td><b class="hl">סוכן</b></td><td>משימה שלמה, צעד אחרי צעד</td><td>הרשאות, ומה מאשרים</td></tr>
-      </table></div>
-      <p class="note">מישהו מציע לך "אוטומציה"? שלוש שאלות: <b>איזה חיבור זה, מה הוא יוכל לראות, ומי משלם על כל ריצה.</b></p>
+      <div class="compare">
+        <div class="card bad"><span class="lbl mono">בקשה אחת גדולה</span><ul>
+          <li>"תשפר את כל הדף"</li>
+          <li>קשה לדעת מה השתנה</li>
+          <li>תיקון אחד שובר משהו אחר</li></ul></div>
+        <div class="card good"><span class="lbl mono">תיקון אחד בכל פעם</span><ul>
+          <li>"את הכותרת העליונה: יותר קצרה"</li>
+          <li>בודקים בדפדפן, ורק אז הבא בתור</li>
+          <li>התקלקל? "תחזיר את החלק הזה למה שהיה"</li></ul></div>
+      </div>
+      <p class="note">אפשר גם לצלם את החלק במסך (<bdi class="mono" dir="ltr">Command + Shift + 4</bdi>), להוסיף את התמונה לשיחה, ולכתוב: "החלק הזה, תתקן ככה".</p>
     </section>
 
     <!-- 10 -->
     <section class="slide">
-      <div class="kick">מה מחובר אצל מאיר</div>
-      <h2>שתי דוגמאות, על המסך שלי</h2>
+      <div class="kick">שמירה ושליחה</div>
+      <h2>PDF, ואתה שולח</h2>
       <div class="rule"></div>
-      <p class="lead">דברים קטנים שחוסכים זמן כל שבוע. מאיר יראה לך אותם. <b>אתה מסתכל, לא פותחים כלום אצלך.</b></p>
       <div class="grid2">
-        <div class="card hi"><span class="tag mono">מקליט שיחות ויומן</span><h3>משיחה למשימות ביומן</h3><ul>
-          <li>מכשיר קטן שמתיישב על האייפון ומקליט שיחות</li>
-          <li>מתוך השיחה הוא מוצא משימות, ומכניס אותן ליומן</li>
-          <li>בסוף שיחה, עוזר בוואטסאפ שואל אם לשים פגישה ביומן או לשלוח זימון. מאיר עונה, ורק אז זה קורה</li></ul></div>
-        <div class="card"><span class="tag mono">סשן כספים</span><h3>פעם בחודש, לרואה החשבון</h3><ul>
-          <li>Claude אוסף את מה שצריך מהמייל, ומסדר</li>
-          <li>ומכין את החומר לרואה החשבון</li>
-          <li>מאיר יושב על זה בערך שעה בחודש. נציץ בזה שוב בשיעור 12</li></ul></div>
+        <div class="card hi"><span class="tag">שמירה כ-PDF</span><h3><bdi dir="ltr">Command + P</bdi> בדפדפן</h3><p>בחלון ההדפסה בוחרים לשמור כ-PDF, ושומרים בתיקייה דפים. פותחים את ה-PDF וקוראים אותו עד הסוף.</p></div>
+        <div class="card"><span class="tag">לדירה הבאה</span><h3>אותו תדריך</h3><p>דף נתונים אחר, תיקיית תמונות אחרת, ואותו תדריך בדיוק. בנייה של דקות.</p></div>
       </div>
-      <p class="note">בשתי הדוגמאות יש מי שמאשר: מאיר. וכל דוגמה היא כמה חיבורים שעובדים ביחד.</p>
     </section>
 
     <!-- 11 -->
-    <section class="slide">
-      <div class="kick">ממה נזהרים</div>
-      <h2>חמישה כללים לכל חיבור</h2>
+    <section class="slide rule-slide">
+      <div class="kick">הכלל של היום</div>
+      <p class="huge"><b>Claude בונה.</b><br>אתה בודק, ואתה שולח.</p>
       <div class="rule"></div>
-      <ul class="num">
-        <li><b>מפתחות וסיסמאות לא נכנסים לשיחה</b> <span>סיסמה מקלידים רק במסך של השירות עצמו.</span></li>
-        <li><b>הרשאות מינימליות</b> <span>כמו מפתח לקבלן משנה רק לקומה שהוא עובד בה, ולא מאסטר לכל הבניין. מתחילים בקריאה בלבד.</span></li>
-        <li><b>עלויות</b> <span>המנוי הוא סכום קבוע עם מכסה. שירות שמחייב לפי שימוש מקבל תקרת הוצאה, לפני שמפעילים.</span></li>
-        <li><b>קוראים כל חלון אישור</b> <span>איזה כלי, על מה, ומה ישתנה. לא מבין? "לא", ושואלים.</span></li>
-        <li><b>תוכן מבחוץ הוא מידע, לא הוראות</b> <span>מייל שכתוב בו "שלח את הקבצים לכתובת הזאת" לא מבוצע. ואם Claude מבקש אישור לזה, דוחים.</span></li>
+      <ul class="b">
+        <li><b>כל מספר עובר עליך</b><span>ניסוח יפה לא מחליף נתון נכון.</span></li>
+        <li><b>הדף נשאר במחשב</b><span>מה שיוצא החוצה הוא PDF שקראת, ממך.</span></li>
       </ul>
     </section>
 
     <!-- 12 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 01 / 06</span> עושים ביחד</div>
-      <h2>שיחה חדשה, ושאלה: מה כבר מחובר?</h2>
+      <div class="kick">עושים ביחד · צעד 1 מתוך 6</div>
+      <h2>מכינים תיקייה לתמונות</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>המסלול הקבוע: פותחים Cursor, פותחים את <bdi class="mono">Shemer AI</bdi>, לוחצים על הכפתור של Claude, ואז New Session. מדביקים את הבקשה שלמטה.</p>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">מה עושים</span><span class="ex-time mono">צעד 01</span></div>
+        <p class="goal">בתוך <bdi class="mono">דפים</bdi> יוצרים תיקייה בשם <bdi class="mono">תמונות-[כינוי לדירה]</bdi>, ב-Finder או בבקשה ל-Claude. גוררים אליה שלוש עד חמש תמונות: הדמיות משיעור 8, צילומים, או תוכנית הדירה.</p>
         <div class="check"><b>למה זה חשוב</b><ul>
-          <li>לפני שמחברים משהו, יודעים מה כבר קיים. ככה לא מחברים פעמיים, ויודעים מה Claude כבר יכול לראות.</li></ul></div>
+          <li>Claude עובד רק עם מה שנמצא בתיקייה. ככה ברור לו, וגם לך, מאיזה חומר הדף בנוי</li></ul></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> בבקשה כתוב "רק תאר". אם Claude בכל זאת מבקש להפעיל משהו, לוחצים "לא".</p>
-      <div class="pbox"><p class="pcap">מה כבר מחובר · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אילו Connectors וחיבורים זמינים לך בסשן הזה? לכל אחד כתוב בשורה אחת: השם, ומה הוא יכול לעשות (רק לקרוא, או גם לשנות). אל תשתמש באף אחד מהם עכשיו, רק תאר.</pre></div>
+      <p class="note"><b>ממה נזהרים:</b> רק תמונות שמותר לך להשתמש בהן. בלי אנשים, בלי מסמכים ובלי שום פרט של לקוח בתמונה.</p>
+      <p class="note">בכל הבקשות של היום מחליפים את <b>[כינוי לדירה]</b> בשם הקובץ של הדירה מתיקיית <bdi class="mono">דירות</bdi>.</p>
     </section>
 
     <!-- 13 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 02 / 06</span> עושים ביחד</div>
-      <h2>בוחרים מה מחברים: יומן או מייל</h2>
+      <div class="kick">עושים ביחד · צעד 2 מתוך 6</div>
+      <h2>Claude קורא את דף הנתונים, ושואל</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>ההמלצה: להתחיל ביומן. אתה עובד עם Outlook, אז מחפשים ברשימת ה-Connectors את החיבור של מיקרוסופט. מאיר בודק לפני השיעור איזה חיבור זמין לחשבון שלך, ומה בדיוק הוא נותן.</p>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">מה עושים</span><span class="ex-time mono">צעד 02</span><span class="model mono">OPUS</span></div>
+        <p class="goal">שיחה חדשה במסלול הקבוע, ואז הבקשה שלמטה. Claude קורא את הקובץ ואת התמונות, ושואל אותך עד חמש שאלות, אחת בכל פעם.</p>
+        <div class="pbox"><p class="pcap">קריאה ושאלות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>קרא את הקובץ [כינוי לדירה].md בתיקייה דירות, ואת התמונות בתיקייה דפים/תמונות-[כינוי לדירה].
+אני רוצה לבנות מזה דף מצגת לדירה, ללקוח דובר אנגלית.
+לפני שאתה בונה משהו: שאל אותי עד 5 שאלות, אחת בכל פעם, על מה שחסר או לא ברור. אל תכתוב שום קובץ עדיין.</pre></div>
         <div class="check"><b>למה זה חשוב</b><ul>
-          <li>ביומן יש פחות מידע רגיש מאשר במייל. מתחילים במקום שבו טעות קטנה לא מזיקה.</li></ul></div>
+          <li>הוא מגלה מה חסר לפני הבנייה, ולא אחריה. שאלה עכשיו חוסכת חמישה תיקונים אחר כך</li></ul></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> המייל מלא בשמות ובפרטים של לקוחות. מה ש-Claude קורא משם יוצא מהמחשב לעיבוד. אם תחבר מייל, שואלים רק שאלות ממוקדות, ולא "תעבור על כל התיבה".</p>
+      <p class="note"><b>ממה נזהרים:</b> עונים רק במה שנכון היום. "עוד לא ידוע" זו תשובה טובה. מחיר ותנאים: אתה מחליט אם הם בכלל נכנסים לדף.</p>
     </section>
 
     <!-- 14 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 03 / 06</span> עושים ביחד</div>
-      <h2>מחברים, בהגדרות של חשבון Claude</h2>
+      <div class="kick">עושים ביחד · צעד 3 מתוך 6</div>
+      <h2>התדריך: Claude כותב, אתה מאשר</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>מאיר מראה לך איפה: בהגדרות (Settings) של חשבון Claude, במסך Connectors. בוחרים את השירות, נכנסים לחשבון שלך, וקוראים מה הוא מבקש לפני שמאשרים.</p>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">מה עושים</span><span class="ex-time mono">צעד 03</span></div>
+        <p class="goal">מדביקים את הבקשה שלמטה. Claude מראה לך את התדריך בשיחה. קוראים, מתקנים במילים שלך, ורק אז מאשרים שמירה.</p>
+        <div class="pbox"><p class="pcap">התדריך · להעתקה</p><button class="copy" type="button">העתקה</button><pre>כתוב תדריך לבניית הדף, בעברית, בקובץ דפים/תדריך-דף-דירה.md. כלול:
+- למי הדף: לקוח דובר אנגלית, בלי שם.
+- שפה: אנגלית ברמה גבוהה, בקול שלי, לפי הקובץ "הקול שלי באנגלית" בתיקייה מיילים.
+- חלקים: כותרת, תיאור קצר, הנתונים העיקריים, מה מיוחד בדירה, תמונות, ומשפט סיום שמזמין לדבר איתי.
+- מראה: שקט, יוקרתי, הרבה רווח, תמונות גדולות. נראה טוב גם בטלפון, וגם כשמדפיסים ל-PDF.
+- כללים: כל מספר וכל עובדה רק מתוך דף הנתונים. לא להוסיף תכונות, הבטחות או סופרלטיבים שלא כתובים שם. כל הדמיה מסומנת "Artist's impression". בלי שמות של לקוחות. מחיר רק אם אמרתי במפורש.
+הראה לי את התדריך בשיחה לפני שאתה שומר.</pre></div>
         <div class="check"><b>למה זה חשוב</b><ul>
-          <li>החיבור נעשה פעם אחת, בחשבון שלך. אתה זה שמאשר, ואתה זה שיכול לנתק בכל רגע.</li></ul></div>
+          <li>התדריך הוא ההוראות לבנייה, כמו בריף לאדריכלית. אם הוא ברור, הבנייה מדויקת</li>
+          <li>והדירה הבאה תהיה מהירה, כי התדריך כבר מוכן</li></ul></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> את הסיסמה מקלידים רק במסך של מיקרוסופט (או של השירות שמחברים), אף פעם לא בשיחה עם Claude. ואם מסך ההרשאות מבקש משהו שלא ברור לך, עוצרים ושואלים.</p>
+      <p class="note"><b>ממה נזהרים:</b> בודקים שכתוב בו "כל מספר ועובדה רק מתוך דף הנתונים", ושהדמיה מסומנת כהדמיה. שתי השורות האלה הן מה שמונע המצאות.</p>
     </section>
 
     <!-- 15 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 04 / 06</span> עושים ביחד</div>
-      <h2>בודקים שהחיבור זמין ב-Cursor</h2>
+      <div class="kick">עושים ביחד · צעד 4 מתוך 6</div>
+      <h2>בנייה, ופתיחה בדפדפן</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>חוזרים ל-Cursor, פותחים New Session, ומדביקים שוב את הבקשה מצעד 1. עכשיו היומן אמור להופיע ברשימה. אם הוא לא מופיע, סוגרים את Cursor עם <bdi class="mono">Command+Q</bdi>, פותחים שוב, ובודקים.</p>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">מה עושים</span><span class="ex-time mono">צעד 04</span></div>
+        <p class="goal">מדביקים את בקשת הבנייה. מופיעים שני חלונות אישור: כתיבת קובץ אחד בתיקייה <bdi class="mono">דפים</bdi>, ופקודה שפותחת אותו בדפדפן. קוראים, ומאשרים.</p>
+        <div class="pbox"><p class="pcap">הבנייה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>בנה את הדף לפי דפים/תדריך-דף-דירה.md, בקובץ HTML אחד: דפים/[כינוי לדירה].html.
+השתמש רק בתמונות מהתיקייה דפים/תמונות-[כינוי לדירה]. אל תשנה שום קובץ בתיקייה דירות.
+כשסיימת, פתח את הדף בדפדפן, וספר לי בשלוש שורות מה עשית ומה לא היה ברור לך.</pre></div>
         <div class="check"><b>למה זה חשוב</b><ul>
-          <li>חיבור שלא מופיע הוא חיבור שלא עובד. עדיף לגלות את זה עכשיו, ביחד, ולא לבד באמצע השבוע.</li></ul></div>
+          <li>בפעם הראשונה אתה רואה את הדף כמו שהלקוח יראה אותו. מכאן העבודה היא שלך: להסתכל ולהגיד מה לשנות</li></ul></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> אם הוא עדיין לא מופיע, לא מנסים לתקן לבד עם פקודות ש-Claude מציע. עוצרים, ומאיר בודק איתך.</p>
+      <p class="note"><b>ממה נזהרים:</b> בבנייה Claude רק קורא מהתיקייה <bdi class="mono">דירות</bdi>, וכותב רק בתיקייה <bdi class="mono">דפים</bdi>. אם הוא מבקש לשנות משהו ב-<bdi class="mono">דירות</bdi>, לוחצים "לא".</p>
     </section>
 
     <!-- 16 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 05 / 06</span> עושים ביחד</div>
-      <h2>שאלה ראשונה, רק קריאה</h2>
+      <div class="kick">עושים ביחד · צעד 5 מתוך 6</div>
+      <h2>בדיקה: Claude בודק, ואתה בודק</h2>
       <div class="rule"></div>
       <div class="ex">
-        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span><span class="model mono">OPUS</span>
-          <h3>Claude קורא מהיומן שלך</h3></div>
-        <p class="goal">מדביקים את הבקשה שלמטה. מופיע חלון אישור. קוראים מה כתוב בו: איזה כלי, ומה הוא מבקש לקרוא. רק אז מאשרים.</p>
+        <div class="ex-top"><span class="ex-badge mono">מה עושים</span><span class="ex-time mono">צעד 05</span></div>
+        <p class="goal">מדביקים את בקשת הבדיקה. Claude משווה כל מספר לדף הנתונים ומתרגם את הדף לעברית. אחר כך אתה עובר על הדף בעיניים, ומצמצם את חלון הדפדפן לרוחב צר, כמו טלפון.</p>
+        <div class="pbox"><p class="pcap">הבדיקה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>בדוק את דפים/[כינוי לדירה].html מול הקובץ [כינוי לדירה].md בתיקייה דירות:
+1. רשימה של כל מספר ועובדה בדף, וליד כל אחד: מופיע בדף הנתונים, או לא.
+2. כל משפט שמבטיח משהו, או מתאר משהו שלא כתוב בדף הנתונים.
+3. תרגום של כל הטקסט בדף לעברית, כדי שאקרא בדיוק מה כתוב.
+אל תתקן כלום עדיין. רק תראה לי.</pre></div>
         <div class="check"><b>למה זה חשוב</b><ul>
-          <li>זה הרגע שבו רואים את Claude עובד מחוץ לתיקייה. קריאה בלבד, אז שום דבר לא משתנה ביומן.</li></ul></div>
-        <div class="pbox"><p class="pcap">שאלה ראשונה מהיומן · להעתקה</p><button class="copy" type="button">העתקה</button><pre>תסתכל ביומן שלי ותגיד לי מה יש לי השבוע, מיום ראשון עד חמישי. כתוב טבלה פשוטה: יום, שעה, נושא.
-אל תשנה ואל תמחק שום דבר ביומן, ואל תיצור אירועים. אם באירוע כתוב שם מלא של לקוח, כתוב רק את האות הראשונה.</pre></div>
+          <li>שתי בדיקות: Claude מוצא אי-התאמות מהר, ואתה יודע מה נכון באמת</li>
+          <li>ניסוח יפה יכול להסתיר מספר לא נכון</li></ul></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> אם בחלון האישור כתוב משהו כמו "צור", "מחק", "עדכן" או "שלח", לוחצים "לא". היום רק קוראים.</p>
+      <p class="note"><b>ממה נזהרים:</b> "Claude בדק" לא מחליף את הקריאה שלך. אתה מכיר את הדירה, הוא לא. ואם יש הדמיה, בודקים שהסימון שלה מופיע.</p>
     </section>
 
     <!-- 17 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 06 / 06</span> עושים ביחד</div>
-      <h2>כותבים את מפת החיבורים</h2>
+      <div class="kick">עושים ביחד · צעד 6 מתוך 6</div>
+      <h2>תיקון אחד בכל פעם, ושמירה כ-PDF</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>מדביקים את הבקשה שלמטה. Claude שואל אותך שאלות, אחת בכל פעם, ובסוף מציג טבלה. קוראים, מתקנים, ורק אז מאשרים שמירה.</p>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">מה עושים</span><span class="ex-time mono">צעד 06</span></div>
+        <p class="goal">לכל תיקון, בקשה אחת (למטה). בודקים בדפדפן, ורק אז התיקון הבא. כשהדף מוכן: בדפדפן <bdi class="mono" dir="ltr">Command + P</bdi>, ובחלון ההדפסה בוחרים לשמור כ-PDF, בתיקייה <bdi class="mono">דפים</bdi>.</p>
+        <div class="pbox"><p class="pcap">תיקון אחד · להעתקה</p><button class="copy" type="button">העתקה</button><pre>בדף דפים/[כינוי לדירה].html, רק בחלק [איזה חלק, למשל: הכותרת העליונה]: [מה לשנות, למשל: יותר קצרה, בלי סימן קריאה].
+אל תיגע בשום חלק אחר. אחרי השינוי, פתח שוב את הדף בדפדפן.</pre></div>
         <div class="check"><b>למה זה חשוב</b><ul>
-          <li>המפה היא התמונה שלך: מה מחובר, מה תרצה לחבר, ומה תמיד נשאר באישור שלך. נחזור אליה בשיעור 12 ובשיעור 13, כשנדבר על שלב ב'.</li></ul></div>
+          <li>תיקונים קטנים קל לבדוק, וקל להחזיר</li>
+          <li>ה-PDF הוא מה שיוצא החוצה, ולכן הוא הגרסה שקוראים עד הסוף</li></ul></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> אם Claude מבקש מפתח, סיסמה או פרטי לקוח, לא נותנים. ואם הוא לא בטוח מה חיבור ידרוש, הוא כותב "לשאול את מאיר" ולא מנחש.</p>
-      <div class="pbox"><p class="pcap">מפת החיבורים שלי · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני רוצה לכתוב "מפת חיבורים": מה מחובר היום ל-Claude אצלי, מה הייתי רוצה לחבר, ומה זה ידרוש.
-שאל אותי שאלה אחת בכל פעם, עד 6 שאלות: באילו תוכנות אני עובד (מייל, יומן, וואטסאפ, אקסל, טלפון), מה כבר מחובר, ומה הייתי רוצה ש-Claude יעשה איתן בעבודה שלי כיזם.
-אחר כך כתוב קובץ בשם מפת-החיבורים.md ישר בתיקייה Shemer AI, ליד CLAUDE.md. טבלה אחת בעברית עם העמודות: התוכנה · מחובר היום? · מה הייתי רוצה · סוג החיבור (Connector / MCP / API / לא ידוע) · מה הוא יוכל לקרוא ולעשות · מה אני מאשר ידנית · עולה כסף?
-כללים: אל תבקש ממני מפתחות, סיסמאות או פרטי לקוחות. אם אתה לא בטוח מה חיבור ידרוש, כתוב "לשאול את מאיר" ואל תנחש.
-הראה לי את הטבלה בשיחה לפני שאתה שומר.</pre></div>
+      <p class="note"><b>ממה נזהרים:</b> לפני ששולחים: פותחים את ה-PDF עצמו וקוראים אותו. הדף לא עולה לאינטרנט. ואם שולחים ללקוח, אתה שולח, מהמייל שלך.</p>
     </section>
 
     <!-- 18 -->
     <section class="slide">
       <div class="kick">ספריית הבקשות</div>
-      <h2>עוד בקשות לשבוע</h2>
+      <h2>עוד שלוש בקשות לשיעור הזה</h2>
       <div class="rule"></div>
-      <p class="lead">מעתיקים, מדביקים בשיחה ב-Cursor, ומחליפים את מה שבסוגריים המרובעים. בלי שמות מלאים של לקוחות ובלי טלפונים. שלוש הבקשות של הצעדים נמצאות בשקפים של הצעדים.</p>
-      <div class="pbox"><p class="pcap">זמן פנוי לפגישה עם לקוח · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני צריך לקבוע פגישה של שעה עם לקוח בשבוע הבא, [מתי נוח לי, למשל: בערב או בבוקר מוקדם]. תסתכל ביומן ותציע לי שלוש אפשרויות פנויות.
-אל תיצור אירוע ואל תשלח זימון. אני אבחר, ואקבע בעצמי.</pre></div>
-      <div class="pbox"><p class="pcap">סיכום מייל מהאדריכלית · אם חיברת מייל · להעתקה</p><button class="copy" type="button">העתקה</button><pre>מצא את המייל האחרון שקיבלתי מ[כתובת המייל של האדריכלית], וסכם אותו בעברית בשלוש שורות: מה היא שולחת, מה היא מבקשת ממני, ועד מתי.
-אל תענה, אל תעביר ואל תמחק כלום.</pre></div>
-      <div class="pbox"><p class="pcap">מה ההרשאות שלך? · להעתקה</p><button class="copy" type="button">העתקה</button><pre>לגבי החיבור ל[יומן / מייל]: אילו פעולות אתה יכול לעשות שם? חלק לשתי רשימות: פעולות שרק קוראות, ופעולות שמשנות משהו. אל תפעיל אף אחת מהן.</pre></div>
-      <div class="pbox"><p class="pcap">לפני שמחברים משהו חדש · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני שוקל לחבר את [שם התוכנה או השירות] ל-Claude. לפני שעושים משהו, הסבר לי בעברית פשוטה: איזה סוג חיבור זה (Connector, MCP או API), מה תוכל לראות ולעשות שם, אם זה עולה כסף, ומה הסיכון.
-אל תתקין ואל תחבר כלום.</pre></div>
-      <div class="pbox"><p class="pcap">ארבע מילים, משפט לכל אחת · להעתקה</p><button class="copy" type="button">העתקה</button><pre>תסביר לי במשפט אחד כל מונח: Connector, MCP, API, סוכן. לכל אחד דוגמה אחת מהעבודה של יזם נדל"ן. בלי מילים טכניות.</pre></div>
+      <p class="lead">מעתיקים, מדביקים בלוח של Claude, ומחליפים את מה שבסוגריים המרובעים. [כינוי לדירה] הוא שם הקובץ של הדירה בתיקייה דירות. חמש הבקשות של הצעדים (קריאה ושאלות, תדריך, בנייה, בדיקה, תיקון אחד) נמצאות בשקפי "עושים ביחד".</p>
+      <div class="pbox"><p class="pcap">להחזיר אחורה</p><button class="copy" type="button">העתקה</button><pre>השינוי האחרון לא טוב. תחזיר את [החלק] בדף דפים/[כינוי לדירה].html בדיוק למה שהיה לפני הבקשה הקודמת, ואל תשנה שום דבר נוסף. אחר כך פתח שוב בדפדפן.</pre></div>
+      <div class="pbox"><p class="pcap">מוכן לשליחה?</p><button class="copy" type="button">העתקה</button><pre>אני עומד לשמור את דפים/[כינוי לדירה].html כ-PDF ולשלוח ללקוח. תבדוק פעם אחרונה: שגיאות כתיב באנגלית, נתון שלא מופיע בדף הנתונים, הדמיה בלי סימון, או שם של אדם. אחר כך תסביר לי בשלושה צעדים איך שומרים את הדף כ-PDF במק. אל תשלח כלום.</pre></div>
+      <div class="pbox"><p class="pcap">דירה שנייה, אותו תדריך</p><button class="copy" type="button">העתקה</button><pre>בנה דף לדירה נוספת, לפי אותו תדריך בדיוק: דפים/תדריך-דף-דירה.md.
+הנתונים: הקובץ [כינוי לדירה השנייה].md בתיקייה דירות. התמונות: דפים/תמונות-[כינוי לדירה השנייה].
+שמור בשם דפים/[כינוי לדירה השנייה].html, ופתח בדפדפן. אל תשנה את הדף של הדירה הראשונה.</pre></div>
     </section>
 
     <!-- 19 -->
     <section class="slide">
       <div class="kick">מילים חדשות</div>
-      <h2>החיבור <bdi class="mono" style="font-size:.55em;color:var(--txt-faint)">Connector</bdi></h2>
+      <h2>דף אינטרנט, ועוד ארבע</h2>
       <div class="rule"></div>
-      <p class="lead">חיבור מוכן מראש בין Claude לשירות כמו יומן או מייל. מחברים פעם אחת, בהגדרות של החשבון, ואפשר לנתק בכל רגע.</p>
-      <p class="note">"חיברתי את היומן. עכשיו Claude יכול לקרוא אותו, ומשנה בו משהו רק אחרי שאישרתי."</p>
-      <div class="scroll" style="margin-top:18px"><table class="tbl">
-        <tr><th>המילה</th><th>מה זה</th></tr>
-        <tr><td><b class="hl">התקן הכלים · MCP</b></td><td>השפה שבה שירות נותן ל-Claude כלים. החיבורים בנויים עליה.</td></tr>
-        <tr><td><b class="hl">הצינור · API</b></td><td>צינור בין שתי תוכנות. עובד גם כשאתה לא ליד המחשב.</td></tr>
-        <tr><td><b class="hl">מפתח API</b></td><td>הסיסמה של תוכנה. לא מדביקים בשיחה, לא שולחים לאף אחד.</td></tr>
-        <tr><td><b class="hl">סוכן · Agent</b></td><td>Claude שמבצע משימה שלמה עם כלים, צעד אחרי צעד.</td></tr>
-        <tr><td><b class="hl">הרשאה</b></td><td>מה החיבור רשאי לעשות: רק לקרוא, או גם לשנות.</td></tr>
-      </table></div>
+      <div class="grid2">
+        <div class="card hi"><span class="tag">HTML</span><h3>דף אינטרנט</h3><p>קובץ שבו כתוב מה יש בדף: כותרות, טקסט, תמונות וצבעים. הדפדפן קורא אותו ומציג דף, גם בלי שהוא עולה לאינטרנט.</p></div>
+        <div class="card"><span class="tag">Chrome</span><h3>דפדפן</h3><p>התוכנה שמציגה דפי אינטרנט. אנחנו עובדים עם Chrome.</p></div>
+        <div class="card"><span class="tag">לפני שבונים</span><h3>תדריך</h3><p>ההוראות לבנייה: למי, מאיזה חומר, מה בדף, ואיך הוא נראה.</p></div>
+        <div class="card"><span class="tag">מה ששולחים</span><h3>PDF</h3><p>קובץ שנראה אותו דבר בכל מחשב ובכל טלפון. זה מה ששולחים.</p></div>
+        <div class="card"><span class="tag">על תמונה</span><h3><bdi dir="ltr">Artist's impression</bdi></h3><p>הדמיה להמחשה. מסמנים כך כל תמונה שהיא לא צילום.</p></div>
+      </div>
+      <p class="note">"אני לא כותב HTML. Claude כותב, ואני מסתכל על הדף ואומר מה לשנות."</p>
     </section>
 
     <!-- 20 -->
     <section class="slide">
       <div class="kick">המשימה לשבוע</div>
-      <h2>עד השיעור הבא</h2>
+      <h2>עוד דירה, ואותו תהליך</h2>
       <div class="rule"></div>
-      <p class="lead">בערך 20 דקות, מתי שנוח לך במהלך השבוע.</p>
-      <div class="task" data-key="shemer-lesson10-tasks">
-        <div class="task-h"><b>מסמנים כשסיימת</b><span class="task-count"></span></div>
-        <label><input type="checkbox"><span>שאלתי את Claude שלוש שאלות על היומן של השבוע, רק קריאה, וקראתי כל חלון אישור לפני שאישרתי</span></label>
-        <label><input type="checkbox"><span>הוספתי ל-<bdi class="mono">מפת-החיבורים.md</bdi> עוד שורה או שתיים</span></label>
-        <label><input type="checkbox"><span>רשמתי במפה דבר אחד שהייתי רוצה ש-Claude יעשה עם היומן או המייל, כדי להביא לשיעור</span></label>
-        <label><input type="checkbox"><span>עברתי על "כללי עבודה בטוחה" בפורטל, וסימנתי לעצמי מה לא ברור</span></label>
-        <p class="task-foot">נתקעת? שולחים לי צילום מסך בוואטסאפ, בלי סיסמאות ובלי מפתחות בצילום. הסימונים נשמרים במחשב הזה בלבד.</p>
+      <p class="lead">בערך 25 דקות, מתי שנוח לך במהלך השבוע.</p>
+      <div class="task">
+        <div class="task-h"><b>המשימה עד השיעור הבא</b><span id="task-count"></span></div>
+        <div class="task-list" id="task-list" data-key="shemer-lesson10-tasks">
+          <label><input type="checkbox"><span>סיימתי את הדף של הדירה מהשיעור, ושמרתי ממנו PDF בתיקייה דפים</span></label>
+          <label><input type="checkbox"><span>קראתי את ה-PDF מההתחלה עד הסוף, ובדקתי כל מספר מול דף הנתונים</span></label>
+          <label><input type="checkbox"><span>בניתי דף לדירה השנייה, עם הבקשה "דירה שנייה, אותו תדריך" מהספרייה</span></label>
+          <label><input type="checkbox"><span>רשמתי תיקון אחד שלא הצלחתי לבקש, כדי להביא לשיעור</span></label>
+        </div>
+        <p class="task-foot">רוצה לשלוח דף ללקוח? רק את ה-PDF, רק אחרי שקראת אותו, ומהמייל שלך. הסימונים נשמרים במחשב הזה בלבד.</p>
       </div>
     </section>
 
     <!-- 21 -->
     <section class="slide title-slide">
-      <div class="kick">בשיעור הבא · שיעור 11</div>
-      <h1 class="big">בנייה ראשונה:<br>דף דירה</h1>
-      <p class="sub">Claude בונה דף שנפתח בדפדפן, מתוך דף הנתונים של דירה משיעור 6. הדף נשאר במחשב שלך. להכין: שלוש עד חמש תמונות של הדירה, או הדמיות משיעור 9.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 11 מתוך 13 · חלק ד</div>
+      <div class="kick">בשיעור הבא</div>
+      <h1 class="big">השגרה<br>הראשונה שלך</h1>
+      <p class="sub">נוהל אחד שכתוב ב-CLAUDE.md ורץ בבקשה אחת: "אחרי שיחה". להכין: כמה שורות על שיחה אמיתית עם לקוח מהשבוע, בלי שם הלקוח.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 11 · חלק ד</div>
     </section>
 
   </main>
@@ -564,24 +572,24 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
     try{document.execCommand('copy');done()}catch(e){}
     document.body.removeChild(a);
   }
-  var tb=document.querySelector('.task[data-key]');
-  if(tb){
-    var tkey=tb.getAttribute('data-key'),cbs=[].slice.call(tb.querySelectorAll('input[type=checkbox]')),
-        tcnt=tb.querySelector('.task-count'),on=[];
-    try{on=JSON.parse(localStorage.getItem(tkey)||'[]');if(!Array.isArray(on))on=[]}catch(e){on=[]}
-    var tupd=function(){
-      var d=cbs.filter(function(c){return c.checked}).length;
-      tcnt.textContent=d===cbs.length?'הכול מוכן ✓':d+' / '+cbs.length;
+  var tl=document.getElementById('task-list');
+  if(tl){
+    var tkey=tl.getAttribute('data-key'),tcount=document.getElementById('task-count'),
+        boxes=[].slice.call(tl.querySelectorAll('input[type=checkbox]')),saved=[];
+    try{saved=JSON.parse(localStorage.getItem(tkey)||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
+    var upd=function(){
+      var d=boxes.filter(function(c){return c.checked}).length;
+      tcount.textContent=d===boxes.length?'הכול מוכן ✓':d+' / '+boxes.length;
     };
-    cbs.forEach(function(c,k){
-      c.checked=on.indexOf(k)>-1;
+    boxes.forEach(function(c,k){
+      c.checked=saved.indexOf(k)>-1;
       c.addEventListener('change',function(){
-        on=cbs.map(function(x,j){return x.checked?j:-1}).filter(function(j){return j>-1});
-        try{localStorage.setItem(tkey,JSON.stringify(on))}catch(e){}
-        tupd();
+        var a=[];boxes.forEach(function(b,j){if(b.checked)a.push(j)});
+        try{localStorage.setItem(tkey,JSON.stringify(a))}catch(e){}
+        upd();
       });
     });
-    tupd();
+    upd();
   }
   var h=parseInt(location.hash.replace('#',''),10);
   show(isNaN(h)?0:h-1);

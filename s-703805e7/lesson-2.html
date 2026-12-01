@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעור 02 מתוך 13 · המק שלך ובית המלאכה | AI Lab</title>
+<title>שיעור 02 מתוך 12 · איך מבקשים מ-Claude | AI Lab</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -174,10 +174,10 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
 <body>
 <div class="deck">
   <div class="topbar">
-    <span class="b">AI Lab</span><span>· שיעור 02 מתוך 13</span>
-    <span class="tb-title">המק שלך ובית המלאכה</span>
+    <span class="b">AI Lab</span><span>· שיעור 02 מתוך 12</span>
+    <span class="tb-title">איך מבקשים מ-Claude</span>
     <a class="tb-back" href="index.html">חזרה לפורטל</a>
-    <span class="mono"><span id="cur">1</span> / <span id="tot">20</span></span>
+    <span class="mono"><span id="cur">1</span> / <span id="tot">19</span></span>
   </div>
   <div class="pbar"><div id="pfill"></div></div>
 
@@ -185,292 +185,280 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
 
     <!-- 1 -->
     <section class="slide title-slide active">
-      <div class="kick">שיעור 02 מתוך 13 · חלק א: הבסיס</div>
-      <h1 class="big">המק שלך<br>ובית המלאכה</h1>
-      <p class="sub">היום מתרגלים את המק, בקצב שלך, ונכנסים ל-Cursor באותה דרך בכל פעם. בסוף השיעור יש לך קובץ ראשון שנוצר מבקשה שלך, ואתה יודע לפתוח אותו לבד.</p>
-      <p class="note"><b>מה בונים היום:</b> מסלול הכניסה בעל פה, וקובץ ראשון בשם <bdi>על-עצמי.md</bdi> בתוך <bdi class="mono">Shemer AI</bdi>, שנוצר ונפתח.</p>
+      <div class="kick">שיעור 02 מתוך 12 · חלק א: הבסיס</div>
+      <h1 class="big">איך מבקשים<br>מ-Claude</h1>
+      <p class="sub">פרומפט, הקשר ופורמט. שלושה דברים שקובעים מה תקבל. היום מתרגלים אותם על נושא אמיתי שלך.</p>
+      <p class="note"><b>מה בונים היום:</b> מצגת אינטראקטיבית על נושא מהעבודה שלך, שנפתחת בדפדפן. אתה כותב את הבקשות, ו-Claude בונה.</p>
       <div class="meta">AI LAB · מאיר לביא · שיעור 02 · חלק א</div>
     </section>
 
     <!-- 2 -->
     <section class="slide">
       <div class="kick">היום נלמד</div>
-      <h2>שבעה דברים שתשתמש בהם כל יום</h2>
+      <h2>ארבעה דברים</h2>
       <div class="rule"></div>
       <ul class="num">
-        <li><b>המק, למי שבא מווינדוס</b> <span>Finder הוא החלון של התיקיות והקבצים, כמו "סייר הקבצים". Dock היא שורת הסמלים בתחתית המסך, כמו שורת המשימות. Spotlight הוא החיפוש של המק.</span></li>
-        <li><b>Cmd במקום Ctrl</b> <span>Cmd (Command) הוא המקש שליד מקש הרווח. ברוב הקיצורים הוא עושה את מה ש-Ctrl עשה בווינדוס.</span></li>
-        <li><b>החלפת שפה וצילום מסך</b> <span>שני דברים קטנים שתשתמש בהם כל יום.</span></li>
-        <li><b>מסלול הכניסה ל-Cursor</b> <span>Cursor היא התוכנה שבה אנחנו עובדים. נכנסים אליה באותה דרך בכל פעם, בארבעה צעדים.</span></li>
-        <li><b>ארבעת האזורים במסך, ואיפה כותבים ל-Claude</b> <span>המסך נראה עמוס. בפועל צריך רק שניים מהם.</span></li>
-        <li><b>קובץ ראשון</b> <span>Claude יוצר קובץ במחשב שלך, ואתה פותח אותו בעצמך.</span></li>
-        <li><b>לצרף קובץ למייל</b> <span>איך מוצאים קובץ ב-Finder ומצרפים אותו למייל ב-Outlook, בשתי דרכים.</span></li>
+        <li><b>מה זה פרומפט</b> <span>הבקשה שאתה כותב ל-Claude. לא טקסט סתם, אלא הוראה עם הקשר.</span></li>
+        <li><b>הקשר</b> <span>מה Claude צריך לדעת כדי להבין אותך. בלי הקשר, הוא מנחש.</span></li>
+        <li><b>כל השיחה היא פרומפט אחד מתמשך</b> <span>Claude מבין דבר מתוך דבר. כל הודעה נשענת על כל מה שנאמר לפניה.</span></li>
+        <li><b>פורמט</b> <span>מה בדיוק אתה רוצה לקבל: תשובה בשיחה, קובץ Word, PDF או דף HTML.</span></li>
       </ul>
     </section>
 
     <!-- 3 -->
     <section class="slide">
-      <div class="kick">מה נעשה היום</div>
-      <h2>שישה דברים, בסדר הזה</h2>
+      <div class="kick">הבסיס</div>
+      <h2>שלושה חלקים בכל פרומפט</h2>
       <div class="rule"></div>
-      <p class="lead">אין לחץ של זמן. מה שלא נספיק, נמשיך בשיעור הבא.</p>
-      <ul class="num">
-        <li><b>סיור קצר במק</b> <span>Finder, Dock ו-Spotlight, והתיקייה <bdi class="mono">Shemer AI</bdi> בתוך "מסמכים".</span></li>
-        <li><b>קיצורי מקלדת</b> <span>העתקה, הדבקה, ביטול, סגירה אמיתית, החלפת שפה וצילום מסך.</span></li>
-        <li><b>נכנסים ל-Cursor במסלול הקבוע</b> <span>ומכירים את ארבעת האזורים במסך.</span></li>
-        <li><b>בקשה ראשונה</b> <span>Claude יוצר את הקובץ <bdi>על-עצמי.md</bdi>, ואתה פותח אותו.</span></li>
-        <li><b>מצרפים קובץ למייל</b> <span>מייל לעצמך ב-Outlook, עם הקובץ שיצרנו.</span></li>
-        <li><b>סוגרים, ונכנסים שוב לבד</b> <span>בפעם השנייה בלי עזרה שלי.</span></li>
-      </ul>
-      <p class="note">בשיעור הקודם עבדנו עם Claude בדפדפן, ב-<bdi class="mono">claude.ai</bdi>. היום עוברים לבית המלאכה: Cursor, עם Claude Code בתוכו.</p>
+      <div class="grid2">
+        <div class="card"><span class="tag">01 · הקשר</span><h3>מה הוא צריך לדעת</h3><p>"אני יזם נדל"ן. זה פרויקט מגורים יוקרתי, וחצי ממנו כבר נמכר."</p></div>
+        <div class="card"><span class="tag">02 · מטרה</span><h3>מה אתה רוצה שיקרה</h3><p>"אני רוצה לחשוב איך להגיע לקונים חדשים, בלי לפגוע ביוקרה."</p></div>
+        <div class="card"><span class="tag">03 · פורמט</span><h3>מה מקבלים ביד</h3><p>"מצגת של שישה שקפים, בקובץ HTML, בעברית."</p></div>
+      </div>
+      <p class="note">לא צריך לכתוב יפה. צריך לכתוב ברור. גם נקודות מבולגנות עובדות.</p>
     </section>
 
     <!-- 4 -->
     <section class="slide">
-      <div class="kick">מווינדוס למק</div>
-      <h2>מה משתנה, ומה נשאר</h2>
+      <div class="kick">חלק 1 · הקשר</div>
+      <h2>בלי הקשר, הוא מנחש</h2>
       <div class="rule"></div>
-      <div class="scroll"><table class="tbl">
-        <tr><th>בווינדוס</th><th>במק</th></tr>
-        <tr><td>סייר הקבצים</td><td>Finder</td></tr>
-        <tr><td>שורת המשימות</td><td>Dock</td></tr>
-        <tr><td>חיפוש בתפריט התחל</td><td>Spotlight · <bdi dir="ltr">Cmd + רווח</bdi></td></tr>
-        <tr><td><bdi dir="ltr">Ctrl + C</bdi></td><td><bdi dir="ltr">Cmd + C</bdi></td></tr>
-        <tr><td>X למעלה מימין</td><td>נקודה אדומה למעלה משמאל (סוגרת רק את החלון)</td></tr>
-        <tr><td><bdi dir="ltr">Alt + F4</bdi></td><td><bdi dir="ltr">Cmd + Q</bdi></td></tr>
-      </table></div>
+      <p class="lead">זוכר את "מה הרכב הכי מהיר בעולם"? חשמלי, פורמולה 1 או מכונית קונספט? שאלה בלי הקשר מקבלת תשובה כללית. Claude לא יודע מה יש לך בראש.</p>
+      <div class="compare">
+        <div class="card bad"><span class="lbl mono">בלי הקשר</span><ul>
+          <li>"תכתוב לי תוכנית שיווק"</li>
+          <li>הוא לא יודע מה מוכרים, למי, ובאיזה שלב</li>
+          <li>מקבלים תוכנית כללית, שמתאימה לכל אחד</li></ul></div>
+        <div class="card good"><span class="lbl mono">עם הקשר</span><ul>
+          <li>"פרויקט מגורים יוקרתי, חצי נמכר דרך קשרים אישיים, נשארה שנה וחצי לסיום"</li>
+          <li>הוא יודע מאיפה מתחילים ומה כבר נוסה</li>
+          <li>מקבלים תוכנית שמדברת על המצב שלך</li></ul></div>
+      </div>
     </section>
 
     <!-- 5 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 01 מתוך 08</div>
-      <h2>Finder, Dock ו-Spotlight</h2>
+      <div class="kick">חלק 1 · הקשר</div>
+      <h2>מה נחשב הקשר</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> פותחים את <b>Finder</b> מהסמל הראשון ב-Dock (הפרצוף הכחול). בצד יש "מסמכים", "הורדות" ו"שולחן העבודה". נכנסים ל"מסמכים" ורואים שם את <bdi class="mono">Shemer AI</bdi>. אחר כך לוחצים <bdi dir="ltr">Cmd + רווח</bdi>, מקלידים Cursor, ו-Enter.</p>
-      <div class="compare">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>אלה שלושת הדברים שתשתמש בהם כל יום. Spotlight הוא הדרך הכי מהירה לפתוח כל תוכנה או קובץ, בלי לחפש סמלים.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>לא מזיזים את <bdi class="mono">Shemer AI</bdi> ולא משנים לה את השם. Cursor ו-Claude מכירים אותה בשם הזה ובמקום הזה.</p></div>
+      <div class="grid2">
+        <div class="card"><h3>מי אתה</h3><p>התפקיד שלך, התחום, ואיך אתה עובד.</p></div>
+        <div class="card"><h3>מה המצב</h3><p>מה קרה עד עכשיו, מה כבר ניסית, ומה השתנה.</p></div>
+        <div class="card"><h3>למי זה מיועד</h3><p>מי יקרא את התוצאה: אתה, שותף, לקוח או ספק.</p></div>
+        <div class="card"><h3>חומר</h3><p>מייל, מסמך, קישור לאתר או קובץ. מה שנתת לו, הוא יודע. מה שלא, לא.</p></div>
       </div>
+      <p class="note"><b>ממה נזהרים:</b> בלי שמות מלאים של לקוחות ובלי טלפונים. כותבים "הלקוח" או "הספק".</p>
     </section>
 
     <!-- 6 -->
-    <section class="slide">
-      <div class="kick">עושים ביחד · צעד 02 מתוך 08</div>
-      <h2>Cmd במקום Ctrl, וסגירה אמיתית</h2>
+    <section class="slide rule-slide">
+      <div class="kick">חלק 2 · הרעיון הכי חשוב היום</div>
+      <p class="huge"><b>כל השיחה</b><br>היא פרומפט אחד מתמשך.</p>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> מתרגלים: <bdi dir="ltr">Cmd + C</bdi> מעתיק, <bdi dir="ltr">Cmd + V</bdi> מדביק, <bdi dir="ltr">Cmd + Z</bdi> מבטל. לחיצה ימנית: נוגעים בשתי אצבעות על משטח המגע. סגירה של תוכנה עד הסוף: <bdi dir="ltr">Cmd + Q</bdi>.</p>
-      <div class="compare">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>הכפתורים של החלון נמצאים במק למעלה משמאל, לא מימין. הנקודה האדומה סוגרת רק את החלון, והתוכנה ממשיכה לרוץ ברקע. נקודה קטנה מתחת לסמל ב-Dock אומרת שהתוכנה עדיין פתוחה.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p><bdi dir="ltr">Cmd + Q</bdi> סוגר את כל התוכנה שפתוחה מולך. בזמן השיעור בודקים קודם שאתה לא בתוך Zoom, אחרת השיחה שלנו נסגרת.</p></div>
-      </div>
+      <ul class="b">
+        <li><b>Claude קורא כל פעם את כל השיחה</b><span>לא רק את ההודעה האחרונה שלך. כל מה שנאמר עד עכשיו הוא חלק מהבקשה.</span></li>
+        <li><b>לכן הוא מבין דבר מתוך דבר</b><span>ההקשר נבנה תוך כדי שיחה, ולא צריך לחזור עליו.</span></li>
+      </ul>
     </section>
 
     <!-- 7 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 03 מתוך 08</div>
-      <h2>החלפת שפה וצילום מסך</h2>
+      <div class="kick">חלק 2 · דבר מתוך דבר</div>
+      <h2>שיחה אחת, שלוש הודעות</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> מחליפים עברית ואנגלית במקש <b>fn</b> עם סמל הגלובוס (בפינה השמאלית התחתונה של המקלדת), או ב-<bdi dir="ltr">Control + רווח</bdi>. צילום מסך: <bdi dir="ltr">Cmd + Shift + 3</bdi> מצלם את כל המסך. <bdi dir="ltr">Cmd + Shift + 4</bdi> ואז גוררים, מצלם רק חלק. הצילום נשמר בשולחן העבודה.</p>
+      <ul class="num">
+        <li><b>"זה פרויקט מגורים יוקרתי, וחצי ממנו נמכר דרך קשרים אישיים"</b> <span>נתת הקשר. עוד לא ביקשת כלום.</span></li>
+        <li><b>"תציע שלוש דרכים להגיע לקונים חדשים"</b> <span>לא הסברת שוב מה הפרויקט. הוא כבר יודע.</span></li>
+        <li><b>"את השנייה תפרט. את השאר תשאיר"</b> <span>"השנייה" מובנת לו רק בגלל מה שנאמר קודם.</span></li>
+      </ul>
       <div class="compare">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>צילום מסך הוא הדרך הכי מהירה להראות לי בוואטסאפ איפה נתקעת. בהמשך נראה ש-Claude יודע לקרוא גם תמונות.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>אם מקש הגלובוס לא מחליף שפה, מגדירים את זה ביחד ב"הגדרות המערכת", בחלק של המקלדת. לא משנים לבד הגדרות מקלדת באמצע עבודה. ואם Zoom מבקש הרשאה לשתף מסך, מאשרים ב"הגדרות המערכת" ופותחים את Zoom מחדש.</p></div>
+        <div class="card good"><span class="lbl mono">מה זה נותן</span><p>מתקנים באותה שיחה במקום להתחיל מחדש. תיקון קצר וממוקד מספיק, כי כל ההקשר כבר שם.</p></div>
+        <div class="card bad"><span class="lbl mono">מתי פותחים שיחה חדשה</span><p>נושא חדש, או שיחה ארוכה מאוד שהתשובות בה מתחילות להתבלבל. אז פותחים New Session ונותנים הקשר מחדש.</p></div>
       </div>
     </section>
 
     <!-- 8 -->
     <section class="slide">
-      <div class="kick">קיצורים</div>
-      <h2>שישה קיצורים שמספיקים להתחלה</h2>
+      <div class="kick">חלק 3 · פורמט</div>
+      <h2>מה אתה רוצה לקבל ביד?</h2>
       <div class="rule"></div>
-      <div class="grid2">
-        <div class="card"><span class="tag"><bdi dir="ltr">Cmd + C</bdi> · <bdi dir="ltr">Cmd + V</bdi></span><h3>העתקה והדבקה</h3><p>בדיוק כמו Ctrl בווינדוס.</p></div>
-        <div class="card"><span class="tag"><bdi dir="ltr">Cmd + Z</bdi></span><h3>ביטול</h3><p>טעית? חוזרים צעד אחורה.</p></div>
-        <div class="card hi"><span class="tag"><bdi dir="ltr">Cmd + רווח</bdi></span><h3>Spotlight</h3><p>פותח כל תוכנה או קובץ. מקלידים שם, ו-Enter.</p></div>
-        <div class="card"><span class="tag">fn · גלובוס</span><h3>החלפת שפה</h3><p>עברית ואנגלית. או <bdi dir="ltr">Control + רווח</bdi>.</p></div>
-        <div class="card"><span class="tag"><bdi dir="ltr">Cmd + Shift + 4</bdi></span><h3>צילום של חלק מהמסך</h3><p>נשמר בשולחן העבודה. שולחים לי בוואטסאפ.</p></div>
-        <div class="card"><span class="tag"><bdi dir="ltr">Cmd + Q</bdi></span><h3>סגירה אמיתית</h3><p>סוגר את כל התוכנה. לא בזמן Zoom.</p></div>
-      </div>
+      <p class="lead">אותו תוכן יכול לצאת בהרבה צורות. אם לא אמרת באיזו, Claude בוחר לבד. לכן אומרים במפורש.</p>
+      <div class="scroll"><table class="tbl">
+        <tr><th>הפורמט</th><th>מה זה</th><th>מתי מבקשים</th></tr>
+        <tr><td>תשובה בשיחה</td><td>טקסט שנשאר בתוך השיחה</td><td>שאלה מהירה, סיכום, רעיונות</td></tr>
+        <tr><td>Word</td><td>מסמך שאפשר לערוך</td><td>מסמך שעוד יעבור תיקונים, אצלך או אצל מישהו אחר</td></tr>
+        <tr><td>PDF</td><td>מסמך סגור, נראה אותו דבר אצל כולם</td><td>משהו ששולחים החוצה ולא רוצים שישתנה</td></tr>
+        <tr><td>HTML</td><td>דף שנפתח בדפדפן, כמו אתר</td><td>מצגת, דף עם כפתורים, משהו חי ואינטראקטיבי</td></tr>
+        <tr><td>Excel</td><td>טבלה עם שורות ועמודות</td><td>נתונים, רשימות ומעקב</td></tr>
+      </table></div>
     </section>
 
     <!-- 9 -->
     <section class="slide">
-      <div class="kick">שתי דרכים לעבוד עם AI</div>
-      <h2>לשאול, או לתת לו לעשות</h2>
+      <div class="kick">חלק 3 · פורמט</div>
+      <h2>פורמט הוא לא רק סוג הקובץ</h2>
       <div class="rule"></div>
-      <div class="compare">
-        <div class="card bad"><span class="lbl mono">לשאול AI</span><ul>
-          <li>כותבים שאלה, מקבלים טקסט</li>
-          <li>מעתיקים, מדביקים, ומסדרים לבד</li>
-          <li>כל פעם מסבירים מההתחלה</li></ul></div>
-        <div class="card good"><span class="lbl mono">AI שעושה · Claude Code ב-Cursor</span><ul>
-          <li>יוצר קבצים ותיקיות במחשב שלך</li>
-          <li>קורא את מה שכבר יש בתיקייה</li>
-          <li>בונה דברים: מייל, מסמך, טבלה, ובהמשך דף</li></ul></div>
+      <div class="grid2">
+        <div class="card"><h3>סוג הקובץ</h3><p>HTML, PDF, Word או Excel.</p></div>
+        <div class="card"><h3>אורך</h3><p>"עמוד אחד", "שישה שקפים", "עד חמש שורות".</p></div>
+        <div class="card"><h3>שפה וסגנון</h3><p>"בעברית", "באנגלית ברמה גבוהה", "ישיר ולא רשמי".</p></div>
+        <div class="card"><h3>שם ומקום</h3><p>איך קוראים לקובץ, ובאיזו תיקייה הוא נשמר.</p></div>
       </div>
-      <p class="note"><b>מכאן והלאה, רוב העבודה בקורס היא בכלי אחד:</b> Cursor, עם Claude Code בתוכו. את <bdi class="mono">claude.ai</bdi> כבר הכרת בשיעור הקודם, וזה אותו Claude ואותו חשבון.</p>
+      <div class="compare">
+        <div class="card bad"><span class="lbl mono">לא ברור</span><p>"תכין לי מצגת"</p></div>
+        <div class="card good"><span class="lbl mono">ברור</span><p>"מצגת של שישה שקפים, בקובץ HTML אחד, בעברית מימין לשמאל, עם כפתורי הבא והקודם. שמור אותה בתיקייה, ופתח לי אותה בדפדפן."</p></div>
+      </div>
     </section>
 
     <!-- 10 -->
     <section class="slide">
-      <div class="kick">הכי חשוב היום · צעד 04 מתוך 08</div>
-      <h2>מסלול הכניסה, כל פעם אותו דבר</h2>
+      <div class="kick">למה HTML</div>
+      <h2>מצגת שהיא דף חי</h2>
       <div class="rule"></div>
       <ul class="num">
-        <li><b>פותחים את Cursor</b> <span>מה-Dock, או <bdi dir="ltr">Cmd + רווח</bdi> ומקלידים Cursor.</span></li>
-        <li><b>פותחים את התיקייה <bdi class="mono">Shemer AI</bdi></b> <span>מתוך "מסמכים".</span></li>
-        <li><b>לוחצים על הכפתור של Claude</b> <span>לא על ה-AI של Cursor.</span></li>
-        <li><b>לוחצים New Session</b> <span>כלומר שיחה חדשה. המודל Opus כבר מוגדר.</span></li>
+        <li><b>כל אתר אינטרנט בנוי מ-HTML</b> <span>קובץ HTML הוא דף אחד כזה, שנמצא אצלך במחשב ונפתח בדפדפן.</span></li>
+        <li><b>אפשר ללחוץ בו</b> <span>כפתורים, מעבר בין שקפים, חלקים שנפתחים ונסגרים. לכן הוא נקרא אינטראקטיבי.</span></li>
+        <li><b>קל לתקן אותו</b> <span>מבקשים מ-Claude שינוי, מרעננים את הדף, ורואים את התוצאה.</span></li>
+        <li><b>אפשר להפוך אותו ל-PDF</b> <span>כשרוצים לשלוח למישהו גרסה סגורה.</span></li>
       </ul>
-      <p class="note">Claude Code הוא Claude שיושב בתוך Cursor. הוא לא רק עונה, הוא גם יוצר ומשנה קבצים במחשב, באישור שלך.</p>
-      <div class="compare" style="margin-top:16px">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>Claude רואה רק את מה שיש בתיקייה שפתחת. פתחת תיקייה אחרת? הוא לא יראה את הקבצים שלך. בשיעור 4 זה יהיה עוד יותר חשוב.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>אם Cursor נפתח במסך של ה-AI של Cursor עצמו (חלון צ'אט גדול באמצע), זה לא Claude. עוברים למסך העבודה הרגיל ופותחים את Claude מהכפתור שלו. ואם Cursor שואל אם לסמוך על התיקייה (Trust), עונים כן. זו התיקייה שלך.</p></div>
-      </div>
+      <p class="note">גם המצגת שאתה רואה עכשיו היא קובץ HTML.</p>
     </section>
 
     <!-- 11 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 05 מתוך 08</div>
-      <h2>ארבעה אזורים במסך, שניים חשובים</h2>
+      <div class="kick">עושים ביחד · צעד 01 מתוך 05</div>
+      <h2>נכנסים, ופותחים שיחה חדשה</h2>
       <div class="rule"></div>
-      <div class="grid2">
-        <div class="card hi"><span class="tag">01 · בצד</span><h3>רשימת הקבצים</h3><p>מה יש בתוך <bdi class="mono">Shemer AI</bdi>. לוחצים על קובץ כדי לפתוח.</p></div>
-        <div class="card"><span class="tag">02 · באמצע</span><h3>אזור העריכה</h3><p>כאן נפתח קובץ כשלוחצים עליו, ואפשר גם להקליד בו.</p></div>
-        <div class="card hi"><span class="tag">03 · Claude</span><h3>הלוח של Claude</h3><p>כאן כותבים לו, וכאן הוא עונה ומבקש אישור.</p></div>
-        <div class="card"><span class="tag">04 · למטה</span><h3>הטרמינל</h3><p>חלון שבו מקלידים פקודות למחשב. Claude משתמש בו בשבילך, ואתה לא צריך לגעת בו.</p></div>
-      </div>
-      <p class="note"><b>למה זה חשוב:</b> כשאתה יודע מה כל אזור, המסך מפסיק להיראות עמוס. בפועל אתה צריך שניים: הלוח של Claude ורשימת הקבצים.</p>
-      <p class="note"><b>ממה נזהרים:</b> ל-Cursor יש AI משלו, עם חלון צ'אט משלו. אנחנו לא משתמשים בו. כותבים רק בלוח של Claude. קופצת חלונית פרסום? סוגרים ב-X.</p>
+      <p class="lead"><b>מה עושים:</b> אתה משתף מסך, והידיים שלך על המקלדת.</p>
+      <ul class="num">
+        <li><b>פותחים את Cursor</b></li>
+        <li><b>פותחים את התיקייה <bdi>Shemer AI</bdi></b> <span>היא נמצאת בתוך "מסמכים".</span></li>
+        <li><b>לוחצים על הכפתור של Claude</b></li>
+        <li><b>לוחצים New Session</b> <span>שיחה חדשה ונקייה. למטה צריך להיות כתוב Opus.</span></li>
+      </ul>
+      <p class="note">זה המסלול הקבוע. ככה נכנסים בכל פעם.</p>
     </section>
 
     <!-- 12 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 06 מתוך 08</div>
-      <h2>בקשה ראשונה: הקובץ על-עצמי.md</h2>
+      <div class="kick">עושים ביחד · צעד 02 מתוך 05</div>
+      <h2>קודם נותנים הקשר</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> בשיחה החדשה מעתיקים את הבקשה (בשקף הבא), ממלאים את הסוגריים ושולחים. Claude ישאל אם מותר לו ליצור קובץ. קוראים מה הוא כותב, ומאשרים. הקובץ מופיע ברשימת הקבצים. לוחצים עליו, והוא נפתח באמצע. הסיומת md אומרת שזה קובץ טקסט פשוט, ש-Claude קורא וכותב בקלות.</p>
-      <div class="compare">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>זה ההבדל בין "לשאול AI" ל"AI שעושה". לא קיבלת רק תשובה בצ'אט. קיבלת קובץ אמיתי במחשב, שאפשר לפתוח, לתקן ולהשתמש בו שוב.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>בקובץ הזה כותבים רק עליך ועל סוג העבודה. בלי שמות של לקוחות, בלי שמות של שותפים, ובלי מספרים של עסקאות.</p></div>
-      </div>
+      <p class="lead"><b>מה עושים:</b> בוחרים נושא אמיתי מהעבודה, כזה שהיית רוצה להציג למישהו. בהודעה הראשונה רק מסבירים את המצב, ומבקשים מ-Claude לשאול שאלות לפני שהוא בונה.</p>
+      <div class="pbox"><p class="pcap">הודעה ראשונה: הקשר · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני רוצה לבנות איתך מצגת. לפני שאתה בונה משהו, אני נותן לך הקשר.
+
+מי אני: [למשל: יזם נדל&quot;ן, חברה קטנה]
+הנושא: [על מה המצגת]
+המצב היום: [מה קרה עד עכשיו, מה כבר ניסיתי]
+למי המצגת מיועדת: [לי / לשותף / ללקוח / לספק]
+
+אל תבנה עדיין כלום. שאל אותי עד שלוש שאלות על מה שחסר לך כדי להבין.</pre></div>
+      <p class="note"><b>שים לב:</b> עונים לו על השאלות בחופשיות. כל תשובה שלך מוסיפה הקשר לשיחה.</p>
     </section>
 
     <!-- 13 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 06 · הבקשה</div>
-      <h2>מעתיקים, ממלאים את הסוגריים, ושולחים</h2>
+      <div class="kick">עושים ביחד · צעד 03 מתוך 05</div>
+      <h2>עכשיו מבקשים: מטרה ופורמט</h2>
       <div class="rule"></div>
-      <div class="pbox"><p class="pcap">הבקשה הראשונה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>צור בתיקייה הזאת קובץ חדש בשם על-עצמי.md.
-כתוב בו בעברית פשוטה, עד עשר שורות עליי, רק לפי מה שאני כותב כאן:
-- מה אני עושה: [למשל: יזם נדל&quot;ן, פרויקטים למגורים]
-- כמה שנים אני בתחום: [מספר]
-- עם מי אני מדבר הרבה: [למשל: לקוחות דוברי אנגלית, אדריכלית, מנהל פרויקט]
-- מה הייתי רוצה ש-AI יעשה בשבילי: [שניים או שלושה דברים]
-אל תוסיף פרטים שלא כתבתי. כשתסיים, תגיד לי בשורה אחת איפה הקובץ נמצא.</pre></div>
-      <div class="check"><b>מה בודקים</b><ul>
-        <li>Claude שאל לפני שיצר את הקובץ, וקראת מה הוא כותב לפני שאישרת</li>
-        <li>הקובץ <bdi>על-עצמי.md</bdi> מופיע ברשימת הקבצים, ונפתח באמצע כשלוחצים עליו</li></ul></div>
+      <p class="lead"><b>מה עושים:</b> באותה שיחה, בלי להסביר שוב את הנושא. ההקשר כבר שם. עכשיו אומרים מה רוצים ואיך זה צריך להיראות.</p>
+      <div class="pbox"><p class="pcap">הודעה שנייה: מטרה ופורמט · להעתקה</p><button class="copy" type="button">העתקה</button><pre>עכשיו תבנה את המצגת, לפי כל מה שדיברנו.
+
+מטרה: [מה אני רוצה שיקרה אחרי שמישהו רואה אותה]
+
+פורמט:
+- קובץ HTML אחד, מצגת אינטראקטיבית
+- בעברית, מימין לשמאל
+- שישה עד שמונה שקפים, מעט טקסט בכל שקף
+- מעבר בין שקפים בכפתורי הבא והקודם, וגם בחצים במקלדת
+- עיצוב נקי ויוקרתי
+- שמור את הקובץ בתיקייה הזאת בשם מצגת-[הנושא].html, ופתח לי אותו בדפדפן</pre></div>
+      <p class="note"><b>חלון האישור:</b> Claude ישאל אם מותר לו ליצור את הקובץ. קוראים מה הוא מבקש, ורק אז מאשרים.</p>
     </section>
 
     <!-- 14 -->
-    <section class="slide rule-slide">
-      <div class="kick">הכלל של הקורס</div>
-      <p class="huge"><b>AI מכין.</b><br>אתה שולח.</p>
+    <section class="slide">
+      <div class="kick">עושים ביחד · צעד 04 מתוך 05</div>
+      <h2>מתקנים, באותה שיחה</h2>
       <div class="rule"></div>
-      <ul class="b">
-        <li><b>שום דבר לא יוצא ללקוח בלי שקראת ואישרת</b><span>Claude כותב טיוטה. אתה מחליט ושולח.</span></li>
-        <li><b>Claude שואל לפני שהוא יוצר או משנה קובץ</b><span>קוראים מה הוא מבקש, ורק אז מאשרים.</span></li>
-      </ul>
+      <p class="lead"><b>מה עושים:</b> עוברים על המצגת בדפדפן, ובוחרים שני דברים לתקן. כותבים תיקון קצר, ומרעננים את הדף.</p>
+      <div class="compare">
+        <div class="card bad"><span class="lbl mono">לא עובד</span><ul>
+          <li>"תשפר את זה"</li>
+          <li>"זה לא טוב"</li>
+          <li>לפתוח שיחה חדשה ולהסביר הכל שוב</li></ul></div>
+        <div class="card good"><span class="lbl mono">עובד</span><ul>
+          <li>"בשקף 3 יש יותר מדי טקסט. תקצר לשלוש נקודות"</li>
+          <li>"תוסיף שקף אחרון עם הצעדים הבאים"</li>
+          <li>"תשנה רק את הכותרת. את השאר תשאיר"</li></ul></div>
+      </div>
+      <p class="note"><b>שים לב מה קרה:</b> לא הסברת שוב על מה המצגת. הוא הבין את התיקון מתוך כל השיחה. זה הפרומפט המתמשך.</p>
     </section>
 
     <!-- 15 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 07 מתוך 08</div>
-      <h2>מצרפים קובץ למייל</h2>
+      <div class="kick">עושים ביחד · צעד 05 מתוך 05</div>
+      <h2>אותו תוכן, פורמט אחר</h2>
       <div class="rule"></div>
-      <ul class="num">
-        <li><b>פותחים את Outlook וכותבים מייל חדש, לעצמך.</b></li>
-        <li><b>לוחצים על סמל האטב ("צרף קובץ")</b> <span>נפתח חלון של Finder. נכנסים ל"מסמכים", ואז ל-<bdi class="mono">Shemer AI</bdi>, ובוחרים את הקובץ שיצרנו.</span></li>
-        <li><b>דרך שנייה: גוררים</b> <span>פותחים את Finder ליד המייל, וגוררים את הקובץ לתוך המייל.</span></li>
-        <li><b>שולחים, ובודקים שהקובץ הגיע.</b></li>
-      </ul>
-      <div class="compare" style="margin-top:16px">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>זו הפעולה שאתה עושה הכי הרבה ביום. ברגע שהיא זורמת במק, אפשר לעבוד ממנו באמת.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>רוב הקבצים שלך עדיין במחשב השני. עד שנעביר אותם, מתרגלים על קבצים שנמצאים במק. ולפני שליחה ללקוח, פותחים את הקובץ המצורף ומוודאים שזה הקובץ הנכון.</p></div>
+      <p class="lead"><b>מה עושים:</b> מבקשים את אותו תוכן בצורה אחרת, ורואים שרק הפורמט משתנה.</p>
+      <div class="pbox"><p class="pcap">פורמט אחר · להעתקה</p><button class="copy" type="button">העתקה</button><pre>עכשיו קח את התוכן של המצגת, והכן ממנו סיכום של עמוד אחד, בקובץ [Word / PDF].
+בעברית, עם כותרת ועד שש נקודות.
+שמור אותו באותה תיקייה, ותגיד לי בשורה אחת מה שמרת ואיפה.</pre></div>
+      <div class="compare">
+        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>התוכן כבר קיים בשיחה. מספיק לבקש פורמט חדש, ולא צריך להתחיל מהתחלה.</p></div>
+        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>קוראים את התוצאה לפני ששולחים אותה למישהו. Claude מכין, ואתה מחליט.</p></div>
       </div>
     </section>
 
     <!-- 16 -->
-    <section class="slide">
-      <div class="kick">עושים ביחד · צעד 08 מתוך 08</div>
-      <h2>סוגרים, ונכנסים שוב לבד</h2>
+    <section class="slide rule-slide">
+      <div class="kick">כלל לקורס</div>
+      <p class="huge"><b>לא מאשרים</b><br>מה שלא מבינים.</p>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> סוגרים את Cursor עם <bdi dir="ltr">Cmd + Q</bdi>. פותחים שוב, הפעם לבד, במסלול הכניסה. פותחים את <bdi>על-עצמי.md</bdi> מרשימת הקבצים. אחר כך כותבים ל-Claude את הבקשה שלמטה, ורואים שהקובץ נמצא שם באמת.</p>
-      <div class="pbox"><p class="pcap">פתח לי ב-Finder · להעתקה</p><button class="copy" type="button">העתקה</button><pre>פתח לי את התיקייה Shemer AI ב-Finder, כדי שאראה את הקבצים שיש בה.</pre></div>
-      <div class="compare" style="margin-top:16px">
-        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>המטרה של היום היא לא לזכור הכל. היא לדעת להיכנס לבד. מה שעשית פעם אחת לבד, נשאר.</p></div>
-        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>נתקעת? לא לוחצים על כל כפתור שרואים. מצלמים מסך ושולחים לי בוואטסאפ.</p></div>
-      </div>
+      <ul class="b">
+        <li><b>לא ברור מה הוא רוצה לעשות?</b><span>"תסביר לי במילים פשוטות מה אתה רוצה לעשות ולמה."</span></li>
+        <li><b>עדיין לא ברור?</b><span>לוחצים "לא", מצלמים מסך, ושולחים לי.</span></li>
+      </ul>
     </section>
 
     <!-- 17 -->
     <section class="slide">
       <div class="kick">מילים חדשות</div>
-      <h2>בית המלאכה, ועוד שש מילים</h2>
+      <h2>פרומפט, ועוד ארבע מילים</h2>
       <div class="rule"></div>
-      <div class="card hi" style="margin-bottom:14px"><span class="tag">בית המלאכה · Cursor</span><p>התוכנה שבה עובדים עם Claude על תיקיות וקבצים אמיתיים במחשב שלך. Claude Code יושב בתוכה.</p><p style="margin-top:6px">"פותחים את בית המלאכה, פותחים את Shemer AI, ומבקשים מ-Claude."</p></div>
+      <div class="card hi" style="margin-bottom:14px"><span class="tag">פרומפט · Prompt</span><p>מה שאתה כותב ל-Claude. פרומפט טוב כולל הקשר, מטרה ופורמט. וכל השיחה ביחד היא פרומפט אחד מתמשך.</p></div>
       <div class="grid2">
-        <div class="card"><h3>Finder</h3><p>החלון של התיקיות והקבצים במק.</p></div>
-        <div class="card"><h3>Dock</h3><p>שורת הסמלים בתחתית המסך.</p></div>
-        <div class="card"><h3>Spotlight</h3><p>החיפוש של המק. <bdi dir="ltr">Cmd + רווח</bdi>.</p></div>
-        <div class="card"><h3>Claude Code</h3><p>Claude בתוך Cursor. יוצר ומשנה קבצים, באישור שלך.</p></div>
-        <div class="card"><h3>New Session</h3><p>שיחה חדשה עם Claude.</p></div>
-        <div class="card"><h3>טרמינל</h3><p>חלון פקודות למחשב. Claude משתמש בו בשבילך.</p></div>
+        <div class="card"><h3>הקשר</h3><p>מה Claude צריך לדעת כדי להבין את הבקשה: מי, מה המצב, ולמי זה מיועד.</p></div>
+        <div class="card"><h3>פורמט</h3><p>הצורה של התוצאה: סוג הקובץ, האורך, השפה והשם.</p></div>
+        <div class="card"><h3>HTML</h3><p>קובץ שנפתח בדפדפן, כמו דף באתר. מתאים למצגות ולדפים אינטראקטיביים.</p></div>
+        <div class="card"><h3>New Session</h3><p>שיחה חדשה ונקייה, לנושא חדש. ההקשר מתחיל בה מאפס.</p></div>
       </div>
     </section>
 
     <!-- 18 -->
     <section class="slide">
-      <div class="kick">ספריית הבקשות של השיעור</div>
-      <h2>עוד ארבע בקשות, להעתקה</h2>
-      <div class="rule"></div>
-      <p class="lead">מעתיקים, מדביקים בלוח של Claude, ומחליפים את מה שבסוגריים המרובעים. בלי שמות מלאים של לקוחות ובלי טלפונים. הבקשה הראשונה ו"פתח לי ב-Finder" נמצאות בצעדים 06 ו-08.</p>
-      <div class="pbox"><p class="pcap">סידור תתי-התיקיות</p><button class="copy" type="button">העתקה</button><pre>בדוק אם בתוך Shemer AI יש את התיקיות האלה: מיילים, דירות, מסמכים, תוכניות, הדמיות, דפים.
-מה שחסר, צור. אל תמחק, אל תזיז ואל תשנה שום דבר שכבר קיים.
-בסוף כתוב לי רשימה קצרה של מה שיש עכשיו בתיקייה.</pre></div>
-      <div class="pbox"><p class="pcap">תסביר לי מה עשית</p><button class="copy" type="button">העתקה</button><pre>תסביר לי בשלוש שורות פשוטות, בלי מילים טכניות, מה עשית עכשיו ואיפה זה נמצא במחשב.</pre></div>
-      <div class="pbox"><p class="pcap">הוספה לקובץ, בלי לשנות</p><button class="copy" type="button">העתקה</button><pre>פתח את על-עצמי.md והוסף בסוף שתי שורות על איך אני אוהב לעבוד: [למשל: קצר ולעניין, בערבים, הרבה מהבית].
-אל תשנה שום דבר שכבר כתוב בקובץ.</pre></div>
-      <div class="pbox"><p class="pcap">עזרה במק, למי שבא מווינדוס</p><button class="copy" type="button">העתקה</button><pre>אני עובר מווינדוס למק. בווינדוס הייתי עושה [מה, למשל: Alt + Tab כדי לעבור בין חלונות].
-איך עושים את זה במק? תסביר בשלושה צעדים קצרים.
-אל תשנה שום הגדרה במחשב, רק תסביר.</pre></div>
-    </section>
-
-    <!-- 19 -->
-    <section class="slide">
       <div class="kick">המשימה לשבוע</div>
-      <h2>בערך 20 דקות, מתי שנוח לך</h2>
+      <h2>בערך 25 דקות, מתי שנוח לך</h2>
       <div class="rule"></div>
       <div class="do">
         <div class="do-h"><b>המשימה עד השיעור הבא</b><span id="task-count" class="mono"></span></div>
         <div class="tasks" id="task-list" data-key="shemer-lesson2-tasks">
-          <label><input type="checkbox"><span>שלחתי לעצמי מייל מהמק עם קובץ מצורף, ובדקתי שהוא נפתח</span></label>
-          <label><input type="checkbox"><span>נכנסתי ל-Cursor לבד שלוש פעמים השבוע, במסלול הכניסה, בלי להסתכל בדף</span></label>
-          <label><input type="checkbox"><span>פתחתי את על-עצמי.md, הוספתי בעצמי שורה אחת, ושמרתי עם <bdi dir="ltr">Cmd + S</bdi></span></label>
-          <label><input type="checkbox"><span>ביקשתי מ-Claude להוסיף לקובץ שתי שורות על איך אני אוהב לעבוד, ובדקתי שהוא לא הוסיף דברים שלא אמרתי</span></label>
-          <label><input type="checkbox"><span>צילמתי מסך של Cursor עם הקובץ פתוח, ושלחתי למאיר בוואטסאפ</span></label>
-          <label><input type="checkbox"><span>הכנתי לשיעור הבא שלושה טקסטים אמיתיים, בלי שמות וטלפונים: מייל מלקוח, נקודות מפגישה, ורשימת משימות מבולגנת</span></label>
+          <label><input type="checkbox"><span>נכנסתי ל-Cursor לבד, פתחתי את Shemer AI, ופתחתי שיחה חדשה</span></label>
+          <label><input type="checkbox"><span>בניתי לבד מצגת HTML על נושא אחר מהעבודה: קודם הקשר, אחר כך מטרה ופורמט</span></label>
+          <label><input type="checkbox"><span>תיקנתי אותה לפחות פעמיים באותה שיחה, בתיקונים קצרים וממוקדים</span></label>
+          <label><input type="checkbox"><span>ביקשתי את אותו תוכן בפורמט אחר: Word או PDF</span></label>
+          <label><input type="checkbox"><span>כשהופיע חלון אישור, קראתי מה כתוב בו לפני שלחצתי</span></label>
         </div>
       </div>
-      <p class="note">נתקעת באמצע? זה בסדר. שולחים לי הודעה בוואטסאפ, או מביאים לשיעור. הסימונים נשמרים במחשב הזה בלבד.</p>
+      <p class="note">לא הספקת הכל? מביאים לשיעור את מה שיש. הסימונים נשמרים במחשב הזה בלבד.</p>
     </section>
 
-    <!-- 20 -->
+    <!-- 19 -->
     <section class="slide title-slide">
       <div class="kick">בשיעור הבא · שיעור 03</div>
-      <h1 class="big">איך מבקשים<br>מ-Claude</h1>
-      <p class="sub">שלושה חלקים בכל בקשה טובה: הקשר, מטרה וצורה. מתרגלים על חומר אמיתי שלך, ושומרים חמש תוצאות כקבצים.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 02 · המק שלך ובית המלאכה</div>
+      <h1 class="big">Claude שמכיר אותך,<br>ומה לא מכניסים</h1>
+      <p class="sub">Claude מראיין אותך וכותב קובץ CLAUDE.md, כדי שכל שיחה חדשה כבר תדע מי אתה. ורמזור פשוט: מה מותר להכניס לכלי, ומה לא.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 02 · איך מבקשים מ-Claude</div>
     </section>
   </main>
 
