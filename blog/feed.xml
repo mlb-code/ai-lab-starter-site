@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>AI Lab Starter — מאמרים</title>
+    <link>https://starter.ai-lab.co.il/blog/</link>
+    <atom:link href="https://starter.ai-lab.co.il/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>מדריכים מעשיים בעברית על עבודה עם Claude ובינה מלאכותית, למבוגרים בלי רקע טכני.</description>
+    <language>he</language>
+    <lastBuildDate>Thu, 03 Dec 2026 06:00:00 +0000</lastBuildDate>
+    <item>
+      <title>מה זה Claude Code, ולמה הוא לא רק למתכנתים</title>
+      <link>https://starter.ai-lab.co.il/blog/claude-code-what-is-it/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/claude-code-what-is-it/</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>Claude Code הוא Claude שעובד בתוך תיקייה במחשב שלך, על הרבה קבצים בבת אחת. מה זה, במה הוא שונה מהצ&apos;אט, ואיך עובדים איתו בלי לכתוב קוד.</description>
+    </item>
+    <item>
+      <title>קורס AI מוקלט או קורס חי בזום: מה מתאים לך</title>
+      <link>https://starter.ai-lab.co.il/blog/recorded-vs-live-ai-course/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/recorded-vs-live-ai-course/</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>קורס AI מוקלט או קבוצה חיה בזום? השוואה כנה לפי קצב, ליווי, מחיר ואופי הלומד, עם שאלות שיעזרו לך להחליט לפני שאתה משלם על קורס.</description>
+    </item>
+    <item>
+      <title>שיעורים מוקלטים ודיגיטליים: איך לומדים לבד ומסיימים</title>
+      <link>https://starter.ai-lab.co.il/blog/digital-lessons-how-to-finish/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/digital-lessons-how-to-finish/</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>הרבה אנשים קונים קורס דיגיטלי ולא מסיימים. למה זה קורה, איך בונים שגרה שמחזיקה עד השיעור האחרון, ומתי עדיף קורס חי או שיעור פרטי.</description>
+    </item>
+    <item>
+      <title>Claude או ChatGPT לעבודה משרדית ב-2026</title>
+      <link>https://starter.ai-lab.co.il/blog/claude-vs-chatgpt-office-work/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/claude-vs-chatgpt-office-work/</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>Claude או ChatGPT למיילים, מסמכים, אקסל ומצגות? השוואה מעשית בלי הייפ, מבחן של שלוש משימות שתעשה בעצמך, ולמה כדאי ללמוד כלי אחד לעומק.</description>
+    </item>
+    <item>
+      <title>5 משימות שבעל עסק קטן יכול להעביר ל-Claude השבוע</title>
+      <link>https://starter.ai-lab.co.il/blog/ai-small-business-5-tasks/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/ai-small-business-5-tasks/</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>חמש משימות אמיתיות לעסק קטן שאפשר להתחיל להעביר ל-Claude כבר השבוע: תשובות ללקוחות, סיכומי שיחות, הצעות מחיר, נתוני מכירות ודף לעסק.</description>
+    </item>
+    <item>
+      <title>כתיבה עם AI בעברית: מייל, דוח ותקציר שלא נשמעים רובוטיים</title>
+      <link>https://starter.ai-lab.co.il/blog/ai-writing-hebrew-natural/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/ai-writing-hebrew-natural/</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>למה טקסט של AI בעברית נשמע לפעמים מתורגם, ואיך מקבלים מייל, דוח ותקציר שנשמעים כמוך: הקשר, דוגמאות, רשימת מילים אסורות ותיקון במילים.</description>
+    </item>
+    <item>
+      <title>ניתוח אקסל עם AI: טבלאות, גרפים ותשובות בלי נוסחאות</title>
+      <link>https://starter.ai-lab.co.il/blog/excel-data-analysis-with-ai/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/excel-data-analysis-with-ai/</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>איך מעלים קובץ אקסל ל-Claude ושואלים אותו בעברית: ניקוי טבלה, סיכומים, גרף שמסביר משהו, ודרך פשוטה לבדוק שהמספרים באמת נכונים.</description>
+    </item>
+    <item>
+      <title>אתר אישי או דף נחיתה עם Claude, בלי שורת קוד</title>
+      <link>https://starter.ai-lab.co.il/blog/build-website-with-claude-no-code/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/build-website-with-claude-no-code/</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>איך בונים עם Claude דף אישי, תיק עבודות או דף נחיתה לעסק: מה כותבים בדף, איך מבקשים בעברית, איך מתקנים במילים, ומה בודקים לפני שמעלים.</description>
+    </item>
+    <item>
+      <title>מה זה Project ב-Claude, ולמה זה משנה את העבודה</title>
+      <link>https://starter.ai-lab.co.il/blog/claude-projects-explained/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/claude-projects-explained/</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>Project ב-Claude הוא מרחב עבודה עם הוראות קבועות וקבצים, שכל שיחה בו כבר מכירה. מה שמים בו, איך כותבים הוראות טובות, ומה עדיף להשאיר בחוץ.</description>
+    </item>
+    <item>
+      <title>שיעור פרטי ב-AI למבוגרים: מתי זה עדיף, וכמה זה עולה</title>
+      <link>https://starter.ai-lab.co.il/blog/private-ai-lesson-adults/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/private-ai-lesson-adults/</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>מתי שיעור פרטי בבינה מלאכותית עדיף על קורס, מתי לא, איך מתכוננים כדי לצאת עם תוצאה, וכמה זה עולה ב-AI Lab Starter: 390 ₪ ל-60 דקות בזום.</description>
+    </item>
+    <item>
+      <title>כמה עולה ללמוד AI ב-2026: חינם, מוקלט, חי או פרטי</title>
+      <link>https://starter.ai-lab.co.il/blog/ai-course-price-2026/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/ai-course-price-2026/</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>כמה עולה ללמוד בינה מלאכותית ב-2026? השוואה בין לימוד חינמי, קורס מוקלט, קורס חי בזום ושיעור פרטי, כולל העלויות שלא רואים במחיר עצמו.</description>
+    </item>
+    <item>
+      <title>Claude Code לעבודה: 7 דברים שהוא עושה והצ&apos;אט לא</title>
+      <link>https://starter.ai-lab.co.il/blog/claude-code-uses-for-work/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/claude-code-uses-for-work/</guid>
+      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>שבעה שימושים מעשיים ב-Claude Code לעבודה משרדית: עשרות מסמכים בבת אחת, איחוד טבלאות, דוח חודשי חוזר, חיבור ליומן ולמייל, אתר ואוטומציה.</description>
+    </item>
+  </channel>
+</rss>

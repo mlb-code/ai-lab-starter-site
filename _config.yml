@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll) — keep blog sources and tooling off the public site.
+# blog/src/*.md have front matter, so without this Jekyll would publish them as duplicate pages (/blog/src/<slug>.html).
+exclude:
+  - blog/src
+  - blog/README-blog.md
+  - tools

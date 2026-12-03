@@ -42,5 +42,8 @@
 - https://ai-lab.co.il/blog/build-website-with-ai.html
 - https://ai-lab.co.il/blog/how-to-choose-ai-course.html
 
+## בלוג (starter.ai-lab.co.il/blog/)
+מאמרים קצרים בעברית על Claude, Claude Code ועבודה יומיומית עם AI למבוגרים ולעסקים; מאמר חדש כל כמה ימים. רשימה מלאה: https://starter.ai-lab.co.il/blog/ · RSS: https://starter.ai-lab.co.il/blog/feed.xml
+
 ## קשר
 טלפון/וואטסאפ 054-6500795 · laviemb@gmail.com

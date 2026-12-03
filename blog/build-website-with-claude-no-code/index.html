@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <script defer src="/assets/track.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8LHTWZEMN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F8LHTWZEMN');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050605">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="generator" content="ai-lab-blog-build">
+  <link rel="canonical" href="https://starter.ai-lab.co.il/blog/build-website-with-claude-no-code/">
+
+  <title>אתר אישי או דף נחיתה עם Claude, בלי שורת קוד | AI Lab Starter</title>
+  <meta name="description" content="איך בונים עם Claude דף אישי, תיק עבודות או דף נחיתה לעסק: מה כותבים בדף, איך מבקשים בעברית, איך מתקנים במילים, ומה בודקים לפני שמעלים.">
+
+  <meta property="og:title" content="אתר אישי או דף נחיתה עם Claude, בלי שורת קוד | AI Lab Starter">
+  <meta property="og:description" content="איך בונים עם Claude דף אישי, תיק עבודות או דף נחיתה לעסק: מה כותבים בדף, איך מבקשים בעברית, איך מתקנים במילים, ומה בודקים לפני שמעלים.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://starter.ai-lab.co.il/blog/build-website-with-claude-no-code/">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="AI Lab">
+  <meta property="og:image" content="https://starter.ai-lab.co.il/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="אתר אישי או דף נחיתה עם Claude, בלי שורת קוד | AI Lab Starter">
+  <meta name="twitter:description" content="איך בונים עם Claude דף אישי, תיק עבודות או דף נחיתה לעסק: מה כותבים בדף, איך מבקשים בעברית, איך מתקנים במילים, ומה בודקים לפני שמעלים.">
+  <meta name="twitter:image" content="https://starter.ai-lab.co.il/og-image.jpg">
+  <meta name="geo.region" content="IL">
+  <meta name="author" content="מאיר לביא, AI Lab">
+  <meta property="article:published_time" content="2026-12-03T06:00:00Z">
+  <meta property="article:modified_time" content="2026-12-03T06:00:00Z">
+  <meta property="article:author" content="מאיר לביא">
+  <meta name="keywords" content="לבנות אתר עם AI, דף נחיתה עם AI, בניית אתר עם claude, אתר אישי בלי קוד">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="AI Lab Starter — מאמרים" href="https://starter.ai-lab.co.il/blog/feed.xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wdth,wght@62.5..100,100..900&family=Noto+Sans+Hebrew:wdth,wght@62.5..100,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"אתר אישי או דף נחיתה עם Claude, בלי שורת קוד","description":"איך בונים עם Claude דף אישי, תיק עבודות או דף נחיתה לעסק: מה כותבים בדף, איך מבקשים בעברית, איך מתקנים במילים, ומה בודקים לפני שמעלים.","image":["https://starter.ai-lab.co.il/og-image.jpg"],"datePublished":"2026-12-03T06:00:00Z","dateModified":"2026-12-03T06:00:00Z","inLanguage":"he","author":{"@type":"Person","name":"מאיר לביא","alternateName":"Meir Lavi","url":"https://starter.ai-lab.co.il/","jobTitle":"מנחה ומייסד AI Lab"},"publisher":{"@type":"Organization","name":"AI Lab","url":"https://ai-lab.co.il","logo":{"@type":"ImageObject","url":"https://starter.ai-lab.co.il/apple-touch-icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://starter.ai-lab.co.il/blog/build-website-with-claude-no-code/"},"url":"https://starter.ai-lab.co.il/blog/build-website-with-claude-no-code/","isPartOf":{"@type":"Blog","@id":"https://starter.ai-lab.co.il/blog/#blog","name":"AI Lab Starter — מאמרים","url":"https://starter.ai-lab.co.il/blog/"},"keywords":"לבנות אתר עם AI, דף נחיתה עם AI, בניית אתר עם claude, אתר אישי בלי קוד","audience":{"@type":"Audience","audienceType":"עצמאים, בעלי עסקים ושכירים"},"wordCount":945,"timeRequired":"PT6M"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ראשי","item":"https://starter.ai-lab.co.il/"},{"@type":"ListItem","position":2,"name":"מאמרים","item":"https://starter.ai-lab.co.il/blog/"},{"@type":"ListItem","position":3,"name":"אתר אישי או דף נחיתה עם Claude, בלי שורת קוד","item":"https://starter.ai-lab.co.il/blog/build-website-with-claude-no-code/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"אפשר באמת לבנות אתר עם Claude בלי לדעת קוד?","acceptedAnswer":{"@type":"Answer","text":"כן, דף אישי או דף נחיתה. מתארים בעברית מה צריך להיות בדף, Claude בונה אותו, ואתה מתקן במילים עד שהוא נראה כמו שרצית. את הקוד הוא כותב, ואתה לא צריך לקרוא אותו."}},{"@type":"Question","name":"מה ההבדל בין דף אישי לדף נחיתה?","acceptedAnswer":{"@type":"Answer","text":"דף אישי או תיק עבודות מציג אותך: מי אתה, מה עשית ואיך יוצרים קשר. דף נחיתה לעסק מכוון לפעולה אחת, כמו השארת פרטים או פנייה בוואטסאפ."}},{"@type":"Question","name":"האם Claude מתאים לבניית חנות אונליין?","acceptedAnswer":{"@type":"Answer","text":"לחנות עם תשלומים, מלאי וניהול הזמנות, עדיף פלטפורמה ייעודית או איש מקצוע. Claude מצוין לדף אחד או לאתר תדמית קטן, ולכתיבת התוכן לכל אתר."}},{"@type":"Question","name":"איפה לומדים לבנות ולהעלות את הדף לאוויר?","acceptedAnswer":{"@type":"Answer","text":"זה המודול החמישי בקורס Starter: מה בונים, בונים עם Claude, ומעלים לאוויר ומשתפים. מי שרוצה אתר של כמה עמודים ממשיך ל-Starter Pro."}}]}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="/" class="logo">AI Lab <small>STARTER</small></a>
+  <div class="right">
+    <a href="/">הקורס החי בזום</a>
+    <a href="/learn/">הקורסים המוקלטים</a>
+    <a href="/blog/" class="keep">מאמרים</a>
+    <a href="/learn/#price" class="cta">הקורסים והמחיר</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="פירורי לחם"><ol><li><a href="/">ראשי</a></li><li><a href="/blog/">מאמרים</a></li><li><span aria-current="page">אתר אישי או דף נחיתה עם Claude, בלי שורת קוד</span></li></ol></nav>
+
+  <article class="article">
+    <header class="bhero">
+      <span class="k label acc">עצמאים, בעלי עסקים ושכירים · מאמר</span>
+      <h1>אתר אישי או דף נחיתה עם Claude, בלי שורת קוד</h1>
+      <p class="lede">איך בונים עם Claude דף אישי, תיק עבודות או דף נחיתה לעסק: מה כותבים בדף, איך מבקשים בעברית, איך מתקנים במילים, ומה בודקים לפני שמעלים.</p>
+      <div class="meta"><span><b>מאיר לביא</b></span><span>עודכן ב-<time datetime="2026-12-03">3 בדצמבר 2026</time></span><span><span class="num">6</span> דקות קריאה</span></div>
+    </header>
+
+    <div class="prose">
+<p>עד לפני כמה שנים, דף אינטרנט פשוט דרש אחד משלושה דברים: לשלם למישהו, ללמוד לבנות, או להשלים עם תבנית שנראית כמו כל התבניות. היום יש אפשרות רביעית: לתאר בעברית מה אתה רוצה, ולתת ל-Claude לבנות.</p>
+<p>המאמר הזה מסביר איך עושים את זה בפועל, מה כדאי לשים בדף, ואיפה הגבול: מתי Claude מספיק, ומתי עדיף איש מקצוע.</p>
+<h2 id="s1">קודם כול: איזה דף אתה צריך</h2>
+<h3 id="s2">שכירים: דף אישי או תיק עבודות</h3>
+<p>שכיר לא צריך "אתר". הוא צריך דף אחד שמציג אותו טוב יותר מקורות חיים: מי אתה, במה אתה טוב, דוגמאות לעבודות או לפרויקטים, ואיך יוצרים קשר. דף כזה אפשר לשלוח עם מועמדות, לשים בפרופיל המקצועי, או לצרף לחתימה במייל.</p>
+<h3 id="s3">בעלי עסקים: דף נחיתה</h3>
+<p>דף נחיתה הוא דף עם מטרה אחת. לא "כל מה שרציתם לדעת על העסק", אלא דבר אחד שאתה רוצה שהמבקר יעשה: ישאיר פרטים, ישלח וואטסאפ, יקבע תור. כל מה שבדף משרת את הפעולה הזו.</p>
+<h2 id="s4">מה צריך להיות בדף, ומה מיותר</h2>
+<p>לפני שפותחים את Claude, שווה לחשוב על התוכן. הנה מבנה שעובד לרוב העסקים הקטנים:</p>
+<ol><li><strong>כותרת שאומרת מה אתה עושה ולמי.</strong> לא סיסמה. "שיפוצי אמבטיות בירושלים והסביבה" עדיף על "הופכים חלומות למציאות".</li><li><strong>שלוש סיבות לבחור בך.</strong> קונקרטיות. ניסיון, אחריות, זמינות, תחום התמחות.</li><li><strong>מה אתה מציע.</strong> השירותים, בקצרה.</li><li><strong>איך זה עובד.</strong> שלושה או ארבעה שלבים, מהפנייה ועד הסוף.</li><li><strong>שאלות נפוצות.</strong> השאלות שאתה ממילא עונה עליהן בטלפון.</li><li><strong>כפתור יצירת קשר.</strong> ברור, גדול, ומופיע יותר מפעם אחת.</li></ol>
+<p>ומה מיותר? פסקאות ארוכות על החזון, תמונות סטוק שלא קשורות לעסק, והבטחות שאתה לא יכול לעמוד בהן.</p>
+<h3 id="s5">טריק: תן ל-Claude לראיין אותך</h3>
+<p>אם קשה לך לכתוב על עצמך, תבקש: "אני רוצה לבנות דף נחיתה לעסק שלי. תשאל אותי שאלות, אחת בכל פעם, עד שיהיה לך מספיק מידע לכתוב את התוכן". אחרי עשר דקות של תשובות, יש לו את כל מה שצריך, בשפה שלך.</p>
+<h2 id="s6">בונים: הבקשה הראשונה</h2>
+<p>כשהתוכן ברור, מבקשים את הדף. בקשה טובה כוללת:</p>
+<ul><li>מה סוג הדף ומה המטרה שלו.</li><li>התוכן, או הפניה לשיחה שבה כבר עברתם עליו.</li><li>שפה וכיוון: "בעברית, מימין לשמאל".</li><li>סגנון: "נקי, הרבה רווח לבן, צבע עיקרי כחול כהה". או "תסתכל על הלוגו המצורף ותתאים את הצבעים".</li><li>מובייל: "חשוב שייראה טוב בטלפון, רוב המבקרים מגיעים משם".</li><li>פעולה: "כפתור וואטסאפ קבוע בתחתית המסך".</li></ul>
+<p>Claude בונה את הדף ומציג אותו. אתה רואה אותו, לא קוד.</p>
+<h2 id="s7">מתקנים במילים</h2>
+<p>הגרסה הראשונה כמעט אף פעם לא סופית. וזה החלק הכי פשוט, כי מתקנים כמו שמסבירים למעצב:</p>
+<ul><li>"הכותרת גדולה מדי בטלפון".</li><li>"תחליף את הסדר: השאלות הנפוצות לפני הטופס".</li><li>"הצבע הירוק לא מתאים, תנסה משהו יותר רגוע".</li><li>"תוסיף מתחת לכותרת שורה על אזור השירות".</li></ul>
+<p>כל תיקון לוקח רגע. בדרך כלל, אחרי כמה סבבים, הדף כבר נראה כמו משהו שלך.</p>
+<h3 id="s8">מה בודקים לפני שמעלים</h3>
+<ul><li><strong>כל מילה בדף נכונה.</strong> שעות פעילות, אזורי שירות, טלפון. Claude יכול "להשלים" פרטים שלא נתת. תקרא הכול.</li><li><strong>אין הבטחות שלא תעמוד בהן.</strong> "מגיעים תוך שעה" נשמע טוב, אבל רק אם זה נכון.</li><li><strong>הכפתורים עובדים.</strong> לחץ על כפתור הוואטסאפ ותראה שהוא פותח שיחה למספר הנכון.</li><li><strong>זה נראה טוב בטלפון.</strong> פתח מהטלפון שלך, לא רק מהמחשב.</li><li><strong>הטקסט קצר מספיק.</strong> מי שמגיע מהטלפון לא קורא פסקאות ארוכות.</li></ul>
+<h3 id="s9">ומה עם תמונות?</h3>
+<p>תמונות אמיתיות שלך ושל העסק עדיפות כמעט תמיד על תמונות כלליות. אם אין לך, עדיף דף נקי בלי תמונות מאשר תמונות סטוק שלא קשורות לעסק. ואם אתה משתמש בתמונה שצילם מישהו אחר, תוודא שמותר לך.</p>
+<h2 id="s10">דוגמה: מהשיחה לדף</h2>
+<p>נניח שאתה מאמן כושר אישי שעובד בעיקר בבתים של לקוחות. אין לך אתר, ורוב הפניות מגיעות מהמלצות. אתה רוצה דף אחד לשלוח למי ששואל "יש לך משהו שאפשר לראות?".</p>
+<p>אתה מבקש מ-Claude לראיין אותך. הוא שואל: למי אתה מתאים, מה מיוחד בשיטה שלך, איזה אזורים, כמה זמן אימון, מה קורה באימון הראשון. אתה עונה בשפה שלך, כמו בשיחה. הוא מציע כותרת, שלוש סיבות ומבנה, ואתה מתקן: "הסיבה השנייה לא נכונה, אני לא עובד עם ציוד כבד".</p>
+<p>אחר כך הוא בונה את הדף. אתה פותח אותו בטלפון ומגלה שהכפתור קטן מדי, ושהתמונה שהוא הציע לא קשורה. מבקש: "כפתור גדול יותר, ובמקום התמונה, רקע בצבע אחד". עוד סבב, ועוד אחד, עד שזה נראה כמו שרצית.</p>
+<p>שים לב מה לא קרה כאן: לא בחרת תבנית, לא גררת רכיבים, ולא קראת שורת קוד. דיברת על העסק שלך, ובדקת את התוצאה.</p>
+<h2 id="s11">מעלים לאוויר</h2>
+<p>דף שיושב רק במחשב שלך לא עוזר לאף אחד. השלב האחרון הוא להעלות אותו לכתובת אינטרנט שאפשר לשלוח. יש כמה דרכים לעשות את זה, חלקן חינמיות, וזה בדיוק המקום שבו מתחילים נתקעים כשהם לבד: איפה מעלים, מה לוחצים, ואיך מעדכנים אחר כך. ההמלצה שלנו: לעשות את זה פעם אחת עם הדרכה צעד אחר צעד. מהפעם השנייה זה כבר הרגל.</p>
+<h3 id="s12">ואחרי שהדף באוויר</h3>
+<p>דף הוא לא פרויקט שנגמר. מחירים משתנים, שירות חדש נוסף, שאלה חדשה חוזרת אצל לקוחות. היתרון של דף שבנית עם Claude הוא שהעדכון נעשה באותה דרך: מבקשים את השינוי בעברית, בודקים, ומעלים שוב. בלי לחכות למישהו שיתפנה.</p>
+<h2 id="s13">איפה הגבול</h2>
+<p>כדי להיות הוגנים, Claude לא מחליף כל אתר:</p>
+<ul><li><strong>חנות אונליין</strong> עם תשלומים, מלאי ומשלוחים: עדיף פלטפורמה ייעודית או איש מקצוע.</li><li><strong>מערכת עם משתמשים</strong>, הרשמה ואזור אישי: זה כבר פרויקט פיתוח.</li><li><strong>אתר גדול</strong> עם עשרות עמודים שמתעדכנים כל הזמן: אפשר, אבל זה כבר שלב מתקדם יותר, שבו עובדים עם Claude Code בתוך תיקייה.</li></ul>
+<p>אבל לדף אישי, תיק עבודות, דף נחיתה או אתר תדמית של כמה עמודים, Claude הוא כלי מצוין. וגם אם בסוף תעבוד עם איש מקצוע, Claude יעזור לך לכתוב את התוכן ולדעת בדיוק מה לבקש.</p>
+<h2 id="s14">איך לומדים את זה</h2>
+<p>"האתר שלך, באוויר" הוא הנושא החמישי ב-AI Lab Starter. בקורס המוקלט יש לו מודול של שלושה שיעורים קצרים: מה בונים, דף אישי או דף נחיתה לעסק; בונים את הדף עם Claude; ומעלים לאוויר ומשתפים. בסוף המודול יש לך דף בכתובת חיה. כל הפרטים ב<a href="/learn/">עמוד הקורסים המוקלטים</a>.</p>
+<p>מי שרוצה אתר של כמה עמודים, שיושב בתיקייה במחשב ומתעדכן בבקשה אחת, יכול להמשיך לקורס ההמשך על Claude Code. ומי שבעל עסק ורוצה קודם רעיונות למשימות נוספות, ימצא אותם במאמר <a href="/blog/ai-small-business-5-tasks/">5 משימות שבעל עסק קטן יכול להעביר ל-Claude</a>.</p>
+    </div>
+
+  <section class="faqs" id="faq" aria-label="שאלות נפוצות">
+    <h2>שאלות נפוצות</h2>
+    <div class="faq">
+      <details><summary>אפשר באמת לבנות אתר עם Claude בלי לדעת קוד?<i></i></summary><div class="a">כן, דף אישי או דף נחיתה. מתארים בעברית מה צריך להיות בדף, Claude בונה אותו, ואתה מתקן במילים עד שהוא נראה כמו שרצית. את הקוד הוא כותב, ואתה לא צריך לקרוא אותו.</div></details>
+      <details><summary>מה ההבדל בין דף אישי לדף נחיתה?<i></i></summary><div class="a">דף אישי או תיק עבודות מציג אותך: מי אתה, מה עשית ואיך יוצרים קשר. דף נחיתה לעסק מכוון לפעולה אחת, כמו השארת פרטים או פנייה בוואטסאפ.</div></details>
+      <details><summary>האם Claude מתאים לבניית חנות אונליין?<i></i></summary><div class="a">לחנות עם תשלומים, מלאי וניהול הזמנות, עדיף פלטפורמה ייעודית או איש מקצוע. Claude מצוין לדף אחד או לאתר תדמית קטן, ולכתיבת התוכן לכל אתר.</div></details>
+      <details><summary>איפה לומדים לבנות ולהעלות את הדף לאוויר?<i></i></summary><div class="a">זה המודול החמישי בקורס Starter: מה בונים, בונים עם Claude, ומעלים לאוויר ומשתפים. מי שרוצה אתר של כמה עמודים ממשיך ל-Starter Pro.</div></details>
+    </div>
+  </section>
+
+  <aside class="cta-box" id="cta" aria-label="הגרסה המוקלטת">
+    <span class="tag">הגרסה המוקלטת</span>
+    <h2>רוצה לעבור על זה צעד אחר צעד?</h2>
+    <p>ב-<b>Starter המוקלט</b> עוברים על הנושאים האלה בשיעורים קצרים: Claude ו-Projects, מסמכים וכתיבה, אקסל ונתונים, מצגות ואתר משלך. אחרי כל שיעור יש תרגיל על החומר שלך.</p>
+    <ul class="facts"><li><b>21</b> שיעורים קצרים</li><li>כ-<b>130</b> דקות</li><li><b>359 ₪</b></li><li>גישה לתמיד</li></ul>
+    <div class="acts">
+      <a href="/learn/" class="btn acc">לקורס המוקלט <span class="ar">←</span></a>
+      <a href="/" class="btn">או הקורס החי בזום</a>
+    </div>
+    <p class="fine">דרוש מנוי Claude Pro (כ-<bdi dir="ltr">$20</bdi> לחודש), נרכש ישירות מ-Anthropic ולא כלול במחיר.</p>
+  </aside>
+
+  <nav class="pn" aria-label="מאמרים נוספים">
+    <a href="/blog/excel-data-analysis-with-ai/" rel="prev"><span>→ המאמר הקודם</span><b>ניתוח אקסל עם AI: טבלאות, גרפים ותשובות בלי נוסחאות</b></a>
+    <a href="/blog/claude-projects-explained/" rel="next" class="nx"><span>המאמר הבא ←</span><b>מה זה Project ב-Claude, ולמה זה משנה את העבודה</b></a>
+  </nav>
+    <a href="/blog/" class="back">→ לכל המאמרים</a>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="foot">
+    <div>
+      <div class="brand">AI Lab <small>STARTER</small></div>
+      <p>קורסי AI מעשיים למבוגרים, בעברית, בלי רקע טכני. חי בזום או מוקלט ללמידה עצמית. מנחה: מאיר לביא.</p>
+    </div>
+    <div>
+      <h4>יצירת קשר</h4>
+      <a href="tel:054-6500795">054-6500795</a>
+      <a href="mailto:meir@ai-lab.co.il">meir@ai-lab.co.il</a>
+      <a href="https://wa.me/972546500795?text=%D7%94%D7%99%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1" target="_blank" rel="noopener">וואטסאפ</a>
+    </div>
+    <div>
+      <h4>עוד</h4>
+      <a href="/">הקורס החי בזום, 2,100 ₪</a>
+      <a href="/learn/">הקורסים המוקלטים, מ-359 ₪</a>
+      <a href="/blog/">כל המאמרים</a>
+      <a href="https://my.starter.ai-lab.co.il/">כניסה לאזור האישי</a>
+      <a href="https://ai-lab.co.il" target="_blank" rel="noopener">AI Lab לילדים ונוער, <span class="nw">גילאי 9 עד 17</span></a>
+    </div>
+  </div>
+  <div class="foot-b">
+    <div>© <span id="year">2026</span> AI Lab · מאיר לביא</div>
+    <div class="mono">STARTER / BLOG / 2026</div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

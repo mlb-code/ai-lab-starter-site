@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <script defer src="/assets/track.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8LHTWZEMN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F8LHTWZEMN');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050605">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="generator" content="ai-lab-blog-build">
+  <link rel="canonical" href="https://starter.ai-lab.co.il/blog/claude-code-what-is-it/">
+
+  <title>מה זה Claude Code, ולמה הוא לא רק למתכנתים | AI Lab Starter</title>
+  <meta name="description" content="Claude Code הוא Claude שעובד בתוך תיקייה במחשב שלך, על הרבה קבצים בבת אחת. מה זה, במה הוא שונה מהצ'אט, ואיך עובדים איתו בלי לכתוב קוד.">
+
+  <meta property="og:title" content="מה זה Claude Code, ולמה הוא לא רק למתכנתים | AI Lab Starter">
+  <meta property="og:description" content="Claude Code הוא Claude שעובד בתוך תיקייה במחשב שלך, על הרבה קבצים בבת אחת. מה זה, במה הוא שונה מהצ'אט, ואיך עובדים איתו בלי לכתוב קוד.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://starter.ai-lab.co.il/blog/claude-code-what-is-it/">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="AI Lab">
+  <meta property="og:image" content="https://starter.ai-lab.co.il/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="מה זה Claude Code, ולמה הוא לא רק למתכנתים | AI Lab Starter">
+  <meta name="twitter:description" content="Claude Code הוא Claude שעובד בתוך תיקייה במחשב שלך, על הרבה קבצים בבת אחת. מה זה, במה הוא שונה מהצ'אט, ואיך עובדים איתו בלי לכתוב קוד.">
+  <meta name="twitter:image" content="https://starter.ai-lab.co.il/og-image.jpg">
+  <meta name="geo.region" content="IL">
+  <meta name="author" content="מאיר לביא, AI Lab">
+  <meta property="article:published_time" content="2026-12-03T06:00:00Z">
+  <meta property="article:modified_time" content="2026-12-03T06:00:00Z">
+  <meta property="article:author" content="מאיר לביא">
+  <meta name="keywords" content="claude code מה זה, claude code למתחילים, claude code בעברית, claude code בלי קוד">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="AI Lab Starter — מאמרים" href="https://starter.ai-lab.co.il/blog/feed.xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wdth,wght@62.5..100,100..900&family=Noto+Sans+Hebrew:wdth,wght@62.5..100,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"מה זה Claude Code, ולמה הוא לא רק למתכנתים","description":"Claude Code הוא Claude שעובד בתוך תיקייה במחשב שלך, על הרבה קבצים בבת אחת. מה זה, במה הוא שונה מהצ'אט, ואיך עובדים איתו בלי לכתוב קוד.","image":["https://starter.ai-lab.co.il/og-image.jpg"],"datePublished":"2026-12-03T06:00:00Z","dateModified":"2026-12-03T06:00:00Z","inLanguage":"he","author":{"@type":"Person","name":"מאיר לביא","alternateName":"Meir Lavi","url":"https://starter.ai-lab.co.il/","jobTitle":"מנחה ומייסד AI Lab"},"publisher":{"@type":"Organization","name":"AI Lab","url":"https://ai-lab.co.il","logo":{"@type":"ImageObject","url":"https://starter.ai-lab.co.il/apple-touch-icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://starter.ai-lab.co.il/blog/claude-code-what-is-it/"},"url":"https://starter.ai-lab.co.il/blog/claude-code-what-is-it/","isPartOf":{"@type":"Blog","@id":"https://starter.ai-lab.co.il/blog/#blog","name":"AI Lab Starter — מאמרים","url":"https://starter.ai-lab.co.il/blog/"},"keywords":"claude code מה זה, claude code למתחילים, claude code בעברית, claude code בלי קוד","audience":{"@type":"Audience","audienceType":"שכירים ובעלי עסקים"},"wordCount":986,"timeRequired":"PT6M"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ראשי","item":"https://starter.ai-lab.co.il/"},{"@type":"ListItem","position":2,"name":"מאמרים","item":"https://starter.ai-lab.co.il/blog/"},{"@type":"ListItem","position":3,"name":"מה זה Claude Code, ולמה הוא לא רק למתכנתים","item":"https://starter.ai-lab.co.il/blog/claude-code-what-is-it/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"צריך לדעת לתכנת כדי לעבוד עם Claude Code?","acceptedAnswer":{"@type":"Answer","text":"לא. מתארים בעברית מה צריך, בודקים את התוצאה ומתקנים במילים. אפשר לעבוד מתוך אפליקציית Claude Desktop, בלי לכתוב שורת קוד."}},{"@type":"Question","name":"מה ההבדל בין Claude Code לצ'אט ב-claude.ai?","acceptedAnswer":{"@type":"Answer","text":"זה אותו Claude. בצ'אט מעלים קובץ ומקבלים תשובה. ב-Claude Code הוא עובד בתוך תיקייה במחשב, קורא כמה קבצים, יוצר קבצים חדשים ומשנה קיימים, לפי ההרשאות שנתת."}},{"@type":"Question","name":"Claude Code עולה כסף בנפרד?","acceptedAnswer":{"@type":"Answer","text":"הוא דורש מנוי Claude בתשלום. Claude Pro עולה כ-20$ לחודש ונרכש ישירות מ-Anthropic. בתוכנית החינמית אין Claude Code."}},{"@type":"Question","name":"זה בטוח לתת לו גישה לקבצים?","acceptedAnswer":{"@type":"Answer","text":"יש מצבי אישור, כולל מצב שבו הוא מבקש רשות לפני כל שינוי. מתחילים בתיקיית תרגול עם עותקים, ושומרים גיבוי לפני משימה גדולה."}}]}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="/" class="logo">AI Lab <small>STARTER</small></a>
+  <div class="right">
+    <a href="/">הקורס החי בזום</a>
+    <a href="/learn/">הקורסים המוקלטים</a>
+    <a href="/blog/" class="keep">מאמרים</a>
+    <a href="/learn/#price" class="cta">הקורסים והמחיר</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="פירורי לחם"><ol><li><a href="/">ראשי</a></li><li><a href="/blog/">מאמרים</a></li><li><span aria-current="page">מה זה Claude Code, ולמה הוא לא רק למתכנתים</span></li></ol></nav>
+
+  <article class="article">
+    <header class="bhero">
+      <span class="k label acc">שכירים ובעלי עסקים · מאמר</span>
+      <h1>מה זה Claude Code, ולמה הוא לא רק למתכנתים</h1>
+      <p class="lede">Claude Code הוא Claude שעובד בתוך תיקייה במחשב שלך, על הרבה קבצים בבת אחת. מה זה, במה הוא שונה מהצ'אט, ואיך עובדים איתו בלי לכתוב קוד.</p>
+      <div class="meta"><span><b>מאיר לביא</b></span><span>עודכן ב-<time datetime="2026-12-03">3 בדצמבר 2026</time></span><span><span class="num">6</span> דקות קריאה</span></div>
+    </header>
+
+    <div class="prose">
+<p>השם מבלבל. יש בו את המילה "Code", כל הכתבות עליו מדברות על מפתחים, והמסך שלו נראה טכני. אז רוב מי שעובד במשרד, מנהל עסק קטן או מכין דוח כל חודש, מדלג עליו. חבל, כי חלק גדול ממה שהוא עושה הכי טוב הוא בדיוק עבודה משרדית: לעבור על הרבה קבצים, לסדר, לסכם ולבנות משהו חדש.</p>
+<p>המאמר הזה מסביר מה זה Claude Code, במה הוא שונה מהצ'אט שאתה כבר מכיר, ומתי שווה להתחיל איתו.</p>
+<h2 id="s1">מה זה Claude Code, במשפט אחד</h2>
+<p>Claude Code הוא Claude שיושב בתוך תיקייה במחשב שלך. במקום להעלות קובץ אחד לצ'אט, אתה פותח לו תיקייה. הוא יכול לקרוא את הקבצים שבה, ליצור קבצים חדשים, לשנות קבצים קיימים ולבצע פעולות במחשב. הכול לפי מה שביקשת בעברית, ולפי ההרשאות שנתת לו.</p>
+<p>חשוב להבין: זה לא "Claude חכם יותר". זה אותו Claude. ההבדל הוא איפה הוא עובד ועל מה הוא יכול לשים יד.</p>
+<h2 id="s2">הצ'אט מול Claude Code: דוגמה מהמשרד</h2>
+<p>נניח שיש לך תיקייה עם 20 הצעות מחיר מהשנה האחרונה. חלקן Word, חלקן PDF. אתה רוצה טבלה אחת: שם הלקוח, התאריך, הסכום ומה הוצע.</p>
+<h3 id="s3">בצ'אט הרגיל</h3>
+<p>אתה מעלה כמה קבצים, מבקש טבלה, מעתיק את התשובה לאקסל, מעלה את הקבצים הבאים, ושוב מעתיק. זה עובד, אבל אתה הוא זה שמזיז את החומר הלוך ושוב.</p>
+<h3 id="s4">ב-Claude Code</h3>
+<p>אתה פותח את התיקייה וכותב משהו כמו: "תעבור על כל הצעות המחיר בתיקייה הזאת ותבנה קובץ אקסל עם שם לקוח, תאריך, סכום ותיאור קצר". הוא עובר קובץ אחרי קובץ, ובסוף יש קובץ חדש בתיקייה. אתה פותח אותו, בודק כמה שורות מול המקור, ומבקש תיקונים במילים.</p>
+<p>אותו עיקרון עובד על עוד הרבה משימות:</p>
+<ul><li>סיכום של כמה עשרות מסמכים לקובץ אחד.</li><li>איחוד של כמה טבלאות שכל אחת בנויה קצת אחרת.</li><li>דוח חודשי שחוזר על עצמו, עם אותו מבנה כל פעם.</li><li>אתר של כמה עמודים שיושב בתיקייה, ומתעדכן כשמבקשים.</li></ul>
+<h2 id="s5">למה הוא לא רק למתכנתים</h2>
+<p>מתכנתים באמת משתמשים בו כדי לכתוב קוד. אבל בהרבה משימות משרדיות, הקוד הוא רק כלי שהוא משתמש בו מאחורי הקלעים. אתה לא חייב לקרוא אותו, ובטח שלא לכתוב אותו. כמה דברים שהופכים אותו לנגיש:</p>
+<ul><li><strong>הוא מבין עברית.</strong> אתה מתאר את התוצאה שאתה רוצה, לא פקודות.</li><li><strong>אפשר לעבוד מתוך אפליקציית Claude Desktop</strong>, במק ובווינדוס. לא צריך להתחיל מהטרמינל.</li><li><strong>הוא מראה מה הוא מתכוון לעשות.</strong> במצבים הזהירים הוא מבקש אישור לפני שהוא משנה משהו.</li><li><strong>התפקיד שלך הוא לבדוק.</strong> בדיוק כמו שהיית בודק עבודה של עובד חדש ומסביר לו מה לתקן.</li></ul>
+<p>מי שיודע להסביר לאדם אחר מה הוא צריך, יכול לעבוד עם Claude Code. היכולת החשובה כאן היא לנסח בקשה ברורה ולבדוק תוצאה, לא לתכנת.</p>
+<p>דוגמה קטנה: מנהלת משרד שמקבלת כל חודש עשרות חשבוניות ספקים בתיקייה אחת. היא לא צריכה לדעת איך קוראים קובץ PDF בתוכנה. היא צריכה לדעת לבקש: "תעבור על החשבוניות של החודש, תוציא שם ספק, תאריך וסכום, ותסמן לי כל חשבונית שהסכום בה גבוה מהחודש הקודם". את החלק הטכני הוא עושה. את הבדיקה, אם הסכומים נכונים ואם משהו חסר, היא עושה.</p>
+<h2 id="s6">מה צריך כדי להתחיל</h2>
+<ul><li><strong>מנוי Claude בתשלום.</strong> Claude Pro עולה כ-20$ לחודש ונרכש ישירות מ-Anthropic. Claude Code לא זמין בתוכנית החינמית.</li><li><strong>אפליקציית Claude Desktop.</strong> חינם, להורדה מ-claude.ai, למק ולווינדוס.</li><li><strong>תיקיית תרגול.</strong> אל תתחיל מתיקיית המסמכים הראשית של העסק. צור תיקייה חדשה, תעתיק אליה כמה קבצים, ותעבוד על העותקים.</li></ul>
+<h2 id="s7">שליטה: מה הוא עושה לבד ומה רק באישור</h2>
+<p>זה החלק שמפחיד אנשים, ובצדק. כלי שיכול לשנות קבצים במחשב צריך גבולות. החדשות הטובות הן שהגבולות האלה בידיים שלך.</p>
+<h3 id="s8">מצבי אישור</h3>
+<p>יש כמה מצבי עבודה. באחד הוא מבקש אישור לפני כל שינוי. באחר הוא רק מתכנן ומציג לך תוכנית, בלי לגעת בכלום. ויש מצבים שבהם הוא מקבל יותר חופש לפעול לבד. מתחילים תמיד מהמצבים הזהירים, ומרחיבים רק כשמכירים את הכלי.</p>
+<h3 id="s9">הוראות קבועות</h3>
+<p>אפשר לשים בתיקייה קובץ בשם CLAUDE.md עם הוראות שהוא קורא בכל פעם שהוא מתחיל לעבוד שם. למשל: "אל תמחק קבצים", "כל קובץ חדש נשמר בתיקיית 'תוצרים'", "כותבים בעברית, בטון רשמי". זה כמו דף נהלים לעובד חדש.</p>
+<h3 id="s10">לחזור אחורה</h3>
+<p>אפשר לחזור לנקודה קודמת בשיחה עם הפקודה <code>/rewind</code>. ובכל מקרה, לפני משימה גדולה, הרגל טוב הוא להעתיק את התיקייה לגיבוי. ככה גם אם משהו לא יצא כמו שרצית, שום דבר לא אבד.</p>
+<h2 id="s11">מתי הצ'אט מספיק, ומתי עוברים ל-Claude Code</h2>
+<p>לא כל משימה צריכה את Claude Code. הנה כלל אצבע פשוט.</p>
+<p><strong>הצ'אט ב-claude.ai מספיק כש:</strong></p>
+<ul><li>מדובר במייל, במסמך אחד או בטבלה אחת.</li><li>אתה רוצה רעיון, ניסוח או הסבר.</li><li>התוצאה היא טקסט שאתה מעתיק ומשתמש בו.</li></ul>
+<p><strong>Claude Code מתאים כש:</strong></p>
+<ul><li>יש הרבה קבצים, והמשימה זהה על כולם.</li><li>המשימה חוזרת כל שבוע או כל חודש.</li><li>התוצאה צריכה להיות קבצים בתיקייה, לא רק תשובה בצ'אט.</li><li>אתה רוצה לבנות משהו עם כמה חלקים, כמו אתר של כמה עמודים.</li></ul>
+<h3 id="s12">שבוע ראשון אפשרי</h3>
+<p>ביום הראשון: מתקינים, ופותחים תיקיית תרגול עם חמישה מסמכים. מבקשים רשימה של מה יש בכל קובץ, ובודקים. ביום השני: מבקשים טבלה אחת מכל המסמכים, ומשווים כמה שורות למקור. ביום השלישי: כותבים קובץ הוראות קצר, ומבקשים שוב את אותה משימה, כדי לראות מה השתנה. שלושה ערבים קצרים, ואתה כבר מבין איך הוא עובד ואיפה צריך לבדוק אותו.</p>
+<p>מי שעוד לא עבד עם Claude בכלל, עדיף שיתחיל מהצ'אט ומ-Projects, ורק אחר כך יעבור לתיקיות. הסברנו את זה במאמר <a href="/blog/claude-projects-explained/">מה זה Project ב-Claude</a>. מי שכבר מרגיש בנוח בצ'אט, יכול לקרוא על <a href="/blog/claude-code-uses-for-work/">7 דברים ש-Claude Code עושה בעבודה והצ'אט לא</a>.</p>
+<h2 id="s13">איך לומדים את זה בלי לבזבז שבועות</h2>
+<p>אפשר כמובן לנסות לבד. מי שמנסה לבד נתקע בדרך כלל בשלושה מקומות: ההתקנה, הפחד לתת לו לגעת בקבצים, והשאלה "מה בכלל לבקש ממנו". אלה בדיוק הנושאים שכדאי ללמוד מסודר.</p>
+<p>ב-AI Lab Starter יש שני קורסים מוקלטים בעברית. הראשון, Starter, הוא הבסיס: Claude בצ'אט, Projects, מסמכים, אקסל, מצגות ואתר, ובסופו הצצה ל-Claude Code. השני, <strong>Starter Pro: Claude Code לעבודה</strong>, מוקדש כולו לנושא: 20 שיעורים קצרים, כ-135 דקות וידאו. במה נעסוק שם:</p>
+<ul><li>התקנה במק ובווינדוס, והטרמינל בשלוש דקות, רק כדי שלא יפחיד.</li><li>מצבי אישור, גיבויים ו-<code>/rewind</code>: מה הוא עושה לבד ומה רק באישור.</li><li>20 מסמכים בבת אחת, טבלאות בלי לפתוח אקסל, ודוח חודשי שאפשר להריץ שוב.</li><li>חיבור ליומן, לדרייב ולמייל, ואוטומציה שבועית מתוזמנת.</li><li>אתר של כמה עמודים, שעולה לאוויר ומתעדכן.</li></ul>
+<p>אחרי כל שיעור יש תרגיל על התיקייה שלך, פרומפט להעתקה, וסוכן שאלות מתחת לסרטון. כל הפרטים והמחירים ב<a href="/learn/">עמוד הקורסים המוקלטים</a>.</p>
+    </div>
+
+  <section class="faqs" id="faq" aria-label="שאלות נפוצות">
+    <h2>שאלות נפוצות</h2>
+    <div class="faq">
+      <details><summary>צריך לדעת לתכנת כדי לעבוד עם Claude Code?<i></i></summary><div class="a">לא. מתארים בעברית מה צריך, בודקים את התוצאה ומתקנים במילים. אפשר לעבוד מתוך אפליקציית Claude Desktop, בלי לכתוב שורת קוד.</div></details>
+      <details><summary>מה ההבדל בין Claude Code לצ'אט ב-claude.ai?<i></i></summary><div class="a">זה אותו Claude. בצ'אט מעלים קובץ ומקבלים תשובה. ב-Claude Code הוא עובד בתוך תיקייה במחשב, קורא כמה קבצים, יוצר קבצים חדשים ומשנה קיימים, לפי ההרשאות שנתת.</div></details>
+      <details><summary>Claude Code עולה כסף בנפרד?<i></i></summary><div class="a">הוא דורש מנוי Claude בתשלום. Claude Pro עולה כ-20$ לחודש ונרכש ישירות מ-Anthropic. בתוכנית החינמית אין Claude Code.</div></details>
+      <details><summary>זה בטוח לתת לו גישה לקבצים?<i></i></summary><div class="a">יש מצבי אישור, כולל מצב שבו הוא מבקש רשות לפני כל שינוי. מתחילים בתיקיית תרגול עם עותקים, ושומרים גיבוי לפני משימה גדולה.</div></details>
+    </div>
+  </section>
+
+  <aside class="cta-box" id="cta" aria-label="Starter Pro">
+    <span class="tag">Starter Pro</span>
+    <h2>Claude Code לעבודה, בלי לכתוב קוד</h2>
+    <p>קורס מוקלט למתקדמים: Claude Code בתוך תיקייה במחשב שלך, על <b>עשרות מסמכים וטבלאות בבת אחת</b>, עם הרשאות, גיבויים, Connectors ואוטומציה שבועית.</p>
+    <ul class="facts"><li><b>20</b> שיעורים</li><li>כ-<b>135</b> דקות</li><li><b>490 ₪</b></li><li>מק או ווינדוס</li></ul>
+    <div class="acts">
+      <a href="/learn/#c2" class="btn acc">לפרטים ולסילבוס <span class="ar">←</span></a>
+      <a href="/learn/#c1" class="btn">מתחיל מאפס? Starter</a>
+    </div>
+    <p class="fine">מומלץ אחרי Starter. דרוש Claude Pro ואפליקציית Claude Desktop (חינם).</p>
+  </aside>
+
+  <nav class="pn" aria-label="מאמרים נוספים">
+    <span class="ph"></span>
+    <a href="/blog/recorded-vs-live-ai-course/" rel="next" class="nx"><span>המאמר הבא ←</span><b>קורס AI מוקלט או קורס חי בזום: מה מתאים לך</b></a>
+  </nav>
+    <a href="/blog/" class="back">→ לכל המאמרים</a>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="foot">
+    <div>
+      <div class="brand">AI Lab <small>STARTER</small></div>
+      <p>קורסי AI מעשיים למבוגרים, בעברית, בלי רקע טכני. חי בזום או מוקלט ללמידה עצמית. מנחה: מאיר לביא.</p>
+    </div>
+    <div>
+      <h4>יצירת קשר</h4>
+      <a href="tel:054-6500795">054-6500795</a>
+      <a href="mailto:meir@ai-lab.co.il">meir@ai-lab.co.il</a>
+      <a href="https://wa.me/972546500795?text=%D7%94%D7%99%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1" target="_blank" rel="noopener">וואטסאפ</a>
+    </div>
+    <div>
+      <h4>עוד</h4>
+      <a href="/">הקורס החי בזום, 2,100 ₪</a>
+      <a href="/learn/">הקורסים המוקלטים, מ-359 ₪</a>
+      <a href="/blog/">כל המאמרים</a>
+      <a href="https://my.starter.ai-lab.co.il/">כניסה לאזור האישי</a>
+      <a href="https://ai-lab.co.il" target="_blank" rel="noopener">AI Lab לילדים ונוער, <span class="nw">גילאי 9 עד 17</span></a>
+    </div>
+  </div>
+  <div class="foot-b">
+    <div>© <span id="year">2026</span> AI Lab · מאיר לביא</div>
+    <div class="mono">STARTER / BLOG / 2026</div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

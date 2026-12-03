@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <script defer src="/assets/track.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8LHTWZEMN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F8LHTWZEMN');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050605">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="generator" content="ai-lab-blog-build">
+  <link rel="canonical" href="https://starter.ai-lab.co.il/blog/excel-data-analysis-with-ai/">
+
+  <title>ניתוח אקסל עם AI: טבלאות, גרפים ותשובות בלי נוסחאות | AI Lab Starter</title>
+  <meta name="description" content="איך מעלים קובץ אקסל ל-Claude ושואלים אותו בעברית: ניקוי טבלה, סיכומים, גרף שמסביר משהו, ודרך פשוטה לבדוק שהמספרים באמת נכונים.">
+
+  <meta property="og:title" content="ניתוח אקסל עם AI: טבלאות, גרפים ותשובות בלי נוסחאות | AI Lab Starter">
+  <meta property="og:description" content="איך מעלים קובץ אקסל ל-Claude ושואלים אותו בעברית: ניקוי טבלה, סיכומים, גרף שמסביר משהו, ודרך פשוטה לבדוק שהמספרים באמת נכונים.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://starter.ai-lab.co.il/blog/excel-data-analysis-with-ai/">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="AI Lab">
+  <meta property="og:image" content="https://starter.ai-lab.co.il/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ניתוח אקסל עם AI: טבלאות, גרפים ותשובות בלי נוסחאות | AI Lab Starter">
+  <meta name="twitter:description" content="איך מעלים קובץ אקסל ל-Claude ושואלים אותו בעברית: ניקוי טבלה, סיכומים, גרף שמסביר משהו, ודרך פשוטה לבדוק שהמספרים באמת נכונים.">
+  <meta name="twitter:image" content="https://starter.ai-lab.co.il/og-image.jpg">
+  <meta name="geo.region" content="IL">
+  <meta name="author" content="מאיר לביא, AI Lab">
+  <meta property="article:published_time" content="2026-12-03T06:00:00Z">
+  <meta property="article:modified_time" content="2026-12-03T06:00:00Z">
+  <meta property="article:author" content="מאיר לביא">
+  <meta name="keywords" content="ניתוח אקסל עם AI, אקסל עם בינה מלאכותית, claude אקסל, גרפים עם AI">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="AI Lab Starter — מאמרים" href="https://starter.ai-lab.co.il/blog/feed.xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wdth,wght@62.5..100,100..900&family=Noto+Sans+Hebrew:wdth,wght@62.5..100,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ניתוח אקסל עם AI: טבלאות, גרפים ותשובות בלי נוסחאות","description":"איך מעלים קובץ אקסל ל-Claude ושואלים אותו בעברית: ניקוי טבלה, סיכומים, גרף שמסביר משהו, ודרך פשוטה לבדוק שהמספרים באמת נכונים.","image":["https://starter.ai-lab.co.il/og-image.jpg"],"datePublished":"2026-12-03T06:00:00Z","dateModified":"2026-12-03T06:00:00Z","inLanguage":"he","author":{"@type":"Person","name":"מאיר לביא","alternateName":"Meir Lavi","url":"https://starter.ai-lab.co.il/","jobTitle":"מנחה ומייסד AI Lab"},"publisher":{"@type":"Organization","name":"AI Lab","url":"https://ai-lab.co.il","logo":{"@type":"ImageObject","url":"https://starter.ai-lab.co.il/apple-touch-icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://starter.ai-lab.co.il/blog/excel-data-analysis-with-ai/"},"url":"https://starter.ai-lab.co.il/blog/excel-data-analysis-with-ai/","isPartOf":{"@type":"Blog","@id":"https://starter.ai-lab.co.il/blog/#blog","name":"AI Lab Starter — מאמרים","url":"https://starter.ai-lab.co.il/blog/"},"keywords":"ניתוח אקסל עם AI, אקסל עם בינה מלאכותית, claude אקסל, גרפים עם AI","audience":{"@type":"Audience","audienceType":"שכירים ובעלי עסקים"},"wordCount":964,"timeRequired":"PT6M"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ראשי","item":"https://starter.ai-lab.co.il/"},{"@type":"ListItem","position":2,"name":"מאמרים","item":"https://starter.ai-lab.co.il/blog/"},{"@type":"ListItem","position":3,"name":"ניתוח אקסל עם AI: טבלאות, גרפים ותשובות בלי נוסחאות","item":"https://starter.ai-lab.co.il/blog/excel-data-analysis-with-ai/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"צריך לדעת נוסחאות אקסל כדי לנתח נתונים עם Claude?","acceptedAnswer":{"@type":"Answer","text":"לא. שואלים בעברית, ו-Claude מחשב, מסכם ומציג גרף. אם רוצים, אפשר גם לבקש ממנו לכתוב את הנוסחה ולהסביר אותה, כדי להשתמש בה באקסל עצמו."}},{"@type":"Question","name":"איך יודעים שהמספרים ש-Claude נותן נכונים?","acceptedAnswer":{"@type":"Answer","text":"בודקים מדגם: סכום אחד, ממוצע אחד או שורה אחת מול הקובץ המקורי. אם משהו לא מסתדר, שואלים איך הוא חישב, ובודקים איזו עמודה הוא קרא."}},{"@type":"Question","name":"מותר להעלות קובץ עם נתוני לקוחות?","acceptedAnswer":{"@type":"Answer","text":"עדיף להוריד קודם עמודות עם פרטים מזהים, כמו שמות, טלפונים ותעודות זהות. לרוב הניתוחים הן לא נחוצות, ואם צריך להבחין בין לקוחות, מחליפים שמות במספרים."}},{"@type":"Question","name":"מה ההבדל בין ניתוח בצ'אט לבין Claude Code?","acceptedAnswer":{"@type":"Answer","text":"בצ'אט עובדים על קובץ אחד או שניים. Claude Code עובד בתוך תיקייה, ומתאים לאיחוד של הרבה טבלאות או לדוח חודשי שחוזר על עצמו."}}]}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="/" class="logo">AI Lab <small>STARTER</small></a>
+  <div class="right">
+    <a href="/">הקורס החי בזום</a>
+    <a href="/learn/">הקורסים המוקלטים</a>
+    <a href="/blog/" class="keep">מאמרים</a>
+    <a href="/learn/#price" class="cta">הקורסים והמחיר</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="פירורי לחם"><ol><li><a href="/">ראשי</a></li><li><a href="/blog/">מאמרים</a></li><li><span aria-current="page">ניתוח אקסל עם AI: טבלאות, גרפים ותשובות בלי נוסחאות</span></li></ol></nav>
+
+  <article class="article">
+    <header class="bhero">
+      <span class="k label acc">שכירים ובעלי עסקים · מאמר</span>
+      <h1>ניתוח אקסל עם AI: טבלאות, גרפים ותשובות בלי נוסחאות</h1>
+      <p class="lede">איך מעלים קובץ אקסל ל-Claude ושואלים אותו בעברית: ניקוי טבלה, סיכומים, גרף שמסביר משהו, ודרך פשוטה לבדוק שהמספרים באמת נכונים.</p>
+      <div class="meta"><span><b>מאיר לביא</b></span><span>עודכן ב-<time datetime="2026-12-03">3 בדצמבר 2026</time></span><span><span class="num">6</span> דקות קריאה</span></div>
+    </header>
+
+    <div class="prose">
+<p>לכל משרד יש את הקובץ הזה. גיליון אקסל עם מאות שורות, שמישהו התחיל לפני שלוש שנים, ומאז כל אחד הוסיף עמודה. יש בו את כל המידע, אבל כדי לענות על שאלה פשוטה כמו "איזה מוצר מכר הכי פחות ברבעון" צריך לסנן, למיין, לכתוב נוסחה, ולקוות שלא טעית.</p>
+<p>עם Claude אפשר פשוט לשאול. בעברית. המאמר הזה מסביר איך, מה כדאי לבקש, ובעיקר איך לוודא שהתשובה נכונה.</p>
+<h2 id="s1">איך זה עובד, בקצרה</h2>
+<p>מעלים את הקובץ לשיחה, כמו שמצרפים קובץ למייל, וכותבים שאלה. Claude קורא את הטבלה, מבין את העמודות, ומחשב. אפשר לקבל תשובה במילים, טבלה מסוכמת, או גרף. ואפשר להמשיך לשאול שאלות על אותו קובץ, כמו שיחה עם אנליסט שיושב לידך.</p>
+<p>לא צריך לדעת נוסחאות. אבל כן צריך לדעת לשאול טוב, ולבדוק.</p>
+<h2 id="s2">שלב 1: לפני שמעלים</h2>
+<h3 id="s3">להוריד את מה שלא צריך</h3>
+<p>אם יש בקובץ שמות לקוחות, תעודות זהות, טלפונים או מספרי חשבון, תוריד את העמודות האלה לפני שמעלים. לרוב הניתוחים הן לא נחוצות. אם צריך להבחין בין לקוחות, תחליף שמות במספרים: לקוח 1, לקוח 2.</p>
+<h3 id="s4">להסביר מה יש בקובץ</h3>
+<p>עמודה בשם "סט" יכולה להיות סטטוס, סטודיו או סכום ביניים. ההסבר שלך חוסך ניחושים. משפט אחד מספיק: "זה קובץ הזמנות של 2026. כל שורה היא הזמנה. 'סט' זה סטטוס, 1 זה שולם, 0 זה פתוח".</p>
+<h3 id="s5">רק מה שרלוונטי</h3>
+<p>אם הקובץ גדול מאוד, עם הרבה גיליונות ושנים של נתונים, כדאי להעלות רק את הגיליון שמעניין אותך, או לחתוך לתקופה שעליה אתה שואל. פחות רעש בקובץ פירושו פחות סיכוי שהוא יתבלבל בין גיליונות או יקרא עמודה לא נכונה. ואם הנתונים מגיעים מתוכנה, כמו קופה או מערכת הנהלת חשבונות, בדרך כלל אפשר לייצא מהן קובץ אקסל או CSV שמתאים בדיוק לזה.</p>
+<h2 id="s6">שלב 2: לנקות את הטבלה</h2>
+<p>הרבה קבצים אמיתיים מבולגנים. תאריכים בשלושה פורמטים, אותו לקוח כתוב בשתי צורות, שורות ריקות באמצע, סכומים עם ₪ ובלי. לפני שמנתחים, כדאי לבקש:</p>
+<p>"תבדוק את הטבלה ותגיד לי אילו בעיות אתה רואה: כפילויות, ערכים חסרים, פורמטים לא אחידים. אל תתקן עדיין, רק תראה לי".</p>
+<p>ככה אתה רואה מה הבעיות ומחליט מה לעשות עם כל אחת. אחר כך: "תתקן את הפורמט של התאריכים ותאחד את שמות הלקוחות שכתובים אחרת. תן לי את הקובץ המתוקן". את הקובץ החדש אפשר להוריד ולהמשיך איתו.</p>
+<h2 id="s7">שלב 3: לשאול שאלות</h2>
+<p>כאן מתחיל החלק הכיפי. שאלות טובות הן ספציפיות:</p>
+<ul><li>"מה סך המכירות בכל חודש, ובאיזה חודש הייתה הירידה הכי גדולה?"</li><li>"איזה חמישה לקוחות אחראים לרוב ההכנסות?"</li><li>"כמה הזמנות עדיין פתוחות יותר מ-30 יום?"</li><li>"תשווה בין הרבעון הזה לרבעון המקביל אשתקד".</li></ul>
+<p>ויש גם שאלה פתוחה, שהיא לפעמים הכי מעניינת: "מה שלושת הדברים הכי חשובים שאתה רואה בנתונים האלה, שכדאי שאדע?". לא תמיד הוא יצדק, אבל לעיתים קרובות הוא יפנה את תשומת הלב שלך למשהו שלא חיפשת.</p>
+<h3 id="s8">"מה" מול "למה"</h3>
+<p>טעות נפוצה היא לשאול שאלה שהנתונים לא יכולים לענות עליה. אם תשאל "למה המכירות ירדו בפברואר?", הוא עלול להציע הסבר שנשמע הגיוני, כמו עונתיות או מחירים, גם כשאין לו שום מידע על זה בקובץ. הנתונים מראים מה קרה. למה זה קרה, אתה יודע טוב ממנו. בקש ממנו להפריד: "מה רואים בנתונים, ומה רק השערה?".</p>
+<h3 id="s9">נוסחאות, למי שרוצה</h3>
+<p>אם אתה רוצה שהחישוב יישאר באקסל, תבקש: "תכתוב לי את הנוסחה שעושה את זה באקסל, ותסביר מה כל חלק עושה". ככה אתה גם לומד, וגם מקבל קובץ שעובד בלי AI.</p>
+<h2 id="s10">שלב 4: גרף שמסביר משהו</h2>
+<p>גרף טוב עונה על שאלה אחת. גרף רע מציג הכול ולא אומר כלום. לכן, במקום "תעשה לי גרף", תכתוב:</p>
+<p>"תעשה גרף אחד שמראה איך המכירות השתנו לאורך השנה, ותסמן את החודש שבו הייתה ירידה. מתחת לגרף, שתי שורות שמסבירות מה רואים".</p>
+<p>אם הגרף לא ברור, מתקנים במילים: "צבע אחד בלבד", "תוריד את הקווים ברקע", "שמות החודשים בעברית".</p>
+<h3 id="s11">דשבורד</h3>
+<p>השלב הבא הוא לרכז כמה מספרים חשובים במקום אחד: סך מכירות, הזמנות פתוחות, מוצר מוביל, השוואה לחודש קודם. אפשר לבקש מ-Claude לבנות דף אחד שמציג את כל זה, ולהשתמש בו כתמונת מצב בתחילת כל חודש.</p>
+<h3 id="s12">שאלות טובות לפי סוג העבודה</h3>
+<p>אם אתה לא בטוח מה לשאול, הנה כמה כיוונים:</p>
+<ul><li><strong>מכירות:</strong> "איזה לקוחות קנו ברבעון הקודם ולא קנו ברבעון הזה?"</li><li><strong>כספים:</strong> "אילו הוצאות גדלו ביותר מ-20% לעומת השנה שעברה, ומה הסכום?"</li><li><strong>משאבי אנוש:</strong> "כמה ימי חופשה נוצלו בכל מחלקה, ומי עוד לא ניצל בכלל?" (אחרי שהחלפת שמות במספרי עובד.)</li><li><strong>תפעול:</strong> "כמה זמן עובר בממוצע מהזמנה עד אספקה, ובאילו חודשים זה התארך?"</li><li><strong>עסק קטן:</strong> "באיזה יום בשבוע ובאיזו שעה מגיעות רוב ההזמנות?"</li></ul>
+<h2 id="s13">שלב 5: לבדוק, תמיד</h2>
+<p>זה החלק שאסור לדלג עליו. כלי AI יכול לקרוא עמודה לא נכונה, לפספס שורות, או לחשב משהו בדרך שונה ממה שהתכוונת. אז:</p>
+<ul><li><strong>בדוק מדגם.</strong> סכום אחד, ממוצע אחד, שורה אחת. פתח את הקובץ המקורי ותשווה.</li><li><strong>תשאל איך הוא חישב.</strong> "איך הגעת למספר הזה? איזו עמודה סכמת?". אם ההסבר לא מסתדר, כנראה שהוא הבין משהו אחרת.</li><li><strong>שים לב למספרים עגולים מדי.</strong> אם התשובה נראית מושלמת מדי, תבדוק פעמיים.</li></ul>
+<p>הרגל הבדיקה הזה הוא מה שמבדיל בין מי שמשתמש ב-AI לבין מי שסומך עליו בעיניים עצומות. על זה יש לנו מאמר נפרד: <a href="/blog/ai-hallucinations-how-to-check/">הזיות של AI: איך בודקים תשובה</a>.</p>
+<h2 id="s14">דוגמה: עשר דקות בסוף החודש</h2>
+<p>בעלת חנות קטנה מייצאת בסוף החודש את קובץ המכירות מהקופה. היא מעלה אותו ל-Project שבו כבר כתוב מה כל עמודה אומרת, וכותבת: "תשווה לחודש הקודם. מה עלה, מה ירד, ומה כדאי לבדוק?". היא מקבלת טבלה קצרה וגרף אחד. בודקת סכום אחד מול הקופה. ושואלת שאלת המשך על המוצר שירד. זו כל השגרה, ואפשר לחזור עליה בכל חודש.</p>
+<h2 id="s15">ומה כשיש הרבה קבצים</h2>
+<p>בצ'אט עובדים בדרך כלל על קובץ אחד או שניים. כשיש תיקייה עם עשרים קבצים, אחד לכל סניף או לכל חודש, ורוצים לאחד אותם ולסכם, זה המקום של Claude Code. הוא עובד בתוך התיקייה, מאחד ומסכם בלי שתצטרך לפתוח אקסל, ויכול להריץ שוב את אותו דוח בחודש הבא. הסברנו עליו במאמר <a href="/blog/claude-code-what-is-it/">מה זה Claude Code</a>.</p>
+<h2 id="s16">איך לומדים את זה</h2>
+<p>אקסל ונתונים הוא אחד מחמשת הנושאים של AI Lab Starter. בקורס המוקלט יש לו מודול של ארבעה שיעורים קצרים: מעלים קובץ ושואלים, ניקוי וסידור טבלה, נוסחאות וסיכומים בשפה פשוטה, וגרף מהנתונים ומה הוא אומר. בכל שיעור יש תרגיל על הטבלה שלך ופרומפט להעתקה. הפרטים ב<a href="/learn/">עמוד הקורסים המוקלטים</a>.</p>
+    </div>
+
+  <section class="faqs" id="faq" aria-label="שאלות נפוצות">
+    <h2>שאלות נפוצות</h2>
+    <div class="faq">
+      <details><summary>צריך לדעת נוסחאות אקסל כדי לנתח נתונים עם Claude?<i></i></summary><div class="a">לא. שואלים בעברית, ו-Claude מחשב, מסכם ומציג גרף. אם רוצים, אפשר גם לבקש ממנו לכתוב את הנוסחה ולהסביר אותה, כדי להשתמש בה באקסל עצמו.</div></details>
+      <details><summary>איך יודעים שהמספרים ש-Claude נותן נכונים?<i></i></summary><div class="a">בודקים מדגם: סכום אחד, ממוצע אחד או שורה אחת מול הקובץ המקורי. אם משהו לא מסתדר, שואלים איך הוא חישב, ובודקים איזו עמודה הוא קרא.</div></details>
+      <details><summary>מותר להעלות קובץ עם נתוני לקוחות?<i></i></summary><div class="a">עדיף להוריד קודם עמודות עם פרטים מזהים, כמו שמות, טלפונים ותעודות זהות. לרוב הניתוחים הן לא נחוצות, ואם צריך להבחין בין לקוחות, מחליפים שמות במספרים.</div></details>
+      <details><summary>מה ההבדל בין ניתוח בצ'אט לבין Claude Code?<i></i></summary><div class="a">בצ'אט עובדים על קובץ אחד או שניים. Claude Code עובד בתוך תיקייה, ומתאים לאיחוד של הרבה טבלאות או לדוח חודשי שחוזר על עצמו.</div></details>
+    </div>
+  </section>
+
+  <aside class="cta-box" id="cta" aria-label="הגרסה המוקלטת">
+    <span class="tag">הגרסה המוקלטת</span>
+    <h2>רוצה לעבור על זה צעד אחר צעד?</h2>
+    <p>ב-<b>Starter המוקלט</b> עוברים על הנושאים האלה בשיעורים קצרים: Claude ו-Projects, מסמכים וכתיבה, אקסל ונתונים, מצגות ואתר משלך. אחרי כל שיעור יש תרגיל על החומר שלך.</p>
+    <ul class="facts"><li><b>21</b> שיעורים קצרים</li><li>כ-<b>130</b> דקות</li><li><b>359 ₪</b></li><li>גישה לתמיד</li></ul>
+    <div class="acts">
+      <a href="/learn/" class="btn acc">לקורס המוקלט <span class="ar">←</span></a>
+      <a href="/" class="btn">או הקורס החי בזום</a>
+    </div>
+    <p class="fine">דרוש מנוי Claude Pro (כ-<bdi dir="ltr">$20</bdi> לחודש), נרכש ישירות מ-Anthropic ולא כלול במחיר.</p>
+  </aside>
+
+  <nav class="pn" aria-label="מאמרים נוספים">
+    <a href="/blog/ai-writing-hebrew-natural/" rel="prev"><span>→ המאמר הקודם</span><b>כתיבה עם AI בעברית: מייל, דוח ותקציר שלא נשמעים רובוטיים</b></a>
+    <a href="/blog/build-website-with-claude-no-code/" rel="next" class="nx"><span>המאמר הבא ←</span><b>אתר אישי או דף נחיתה עם Claude, בלי שורת קוד</b></a>
+  </nav>
+    <a href="/blog/" class="back">→ לכל המאמרים</a>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="foot">
+    <div>
+      <div class="brand">AI Lab <small>STARTER</small></div>
+      <p>קורסי AI מעשיים למבוגרים, בעברית, בלי רקע טכני. חי בזום או מוקלט ללמידה עצמית. מנחה: מאיר לביא.</p>
+    </div>
+    <div>
+      <h4>יצירת קשר</h4>
+      <a href="tel:054-6500795">054-6500795</a>
+      <a href="mailto:meir@ai-lab.co.il">meir@ai-lab.co.il</a>
+      <a href="https://wa.me/972546500795?text=%D7%94%D7%99%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1" target="_blank" rel="noopener">וואטסאפ</a>
+    </div>
+    <div>
+      <h4>עוד</h4>
+      <a href="/">הקורס החי בזום, 2,100 ₪</a>
+      <a href="/learn/">הקורסים המוקלטים, מ-359 ₪</a>
+      <a href="/blog/">כל המאמרים</a>
+      <a href="https://my.starter.ai-lab.co.il/">כניסה לאזור האישי</a>
+      <a href="https://ai-lab.co.il" target="_blank" rel="noopener">AI Lab לילדים ונוער, <span class="nw">גילאי 9 עד 17</span></a>
+    </div>
+  </div>
+  <div class="foot-b">
+    <div>© <span id="year">2026</span> AI Lab · מאיר לביא</div>
+    <div class="mono">STARTER / BLOG / 2026</div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

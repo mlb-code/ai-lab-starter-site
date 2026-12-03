@@ -1,0 +1,85 @@
+name: blog-publish
+
+# בלוג starter.ai-lab.co.il: כל יום ב-06:00 UTC (08:00/09:00 בישראל) בודק אם הגיע תור המאמר הבא.
+# הכללים ב-tools/blog-publish-next.mjs: השקה = כל הטיוטות עם order <= 12 עולות יחד;
+# אחר כך מאמר אחד, רק אם עברו 5 ימים לפחות מהפרסום האחרון.
+# עצירה זמנית: משתנה ריפו BLOG_PUBLISH_PAUSED=true (Settings → Secrets and variables → Actions → Variables).
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "publish = לפי הכללים · force-next = המאמר הבא עכשיו · inspect = בדיקת אינדוקס בגוגל"
+        type: choice
+        options: [publish, force-next, inspect]
+        default: publish
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: blog-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.BLOG_PUBLISH_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: בדיקת אינדוקס בגוגל (inspect)
+        if: inputs.mode == 'inspect'
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE: ${{ vars.GSC_SITE }}
+        run: node tools/blog-publish-next.mjs --inspect
+
+      - name: פרסום המאמר הבא (אם הגיע הזמן) ובנייה
+        id: pub
+        if: inputs.mode != 'inspect'
+        run: node tools/blog-publish-next.mjs ${{ inputs.mode == 'force-next' && '--force' || '' }}
+
+      - name: commit + push
+        id: push
+        if: inputs.mode != 'inspect'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A blog sitemap.xml
+          if git diff --cached --quiet; then echo "אין שינויים"; echo "pushed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${{ steps.pub.outputs.published }}" != "0" ]; then MSG="blog: publish ${{ steps.pub.outputs.urls }}"; else MSG="blog: sync queue/build"; fi
+          git commit -m "$MSG"
+          git pull --rebase
+          git push
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+
+      - name: בקשת בנייה של GitHub Pages
+        if: steps.push.outputs.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "לא הצלחתי לבקש בנייה (לא קריטי, push מפעיל בנייה בכל מקרה)"
+
+      - name: המתנה עד שהמאמר החדש באוויר
+        if: steps.push.outputs.pushed == '1' && steps.pub.outputs.published != '0'
+        run: |
+          URL=$(echo "${{ steps.pub.outputs.urls }}" | awk '{print $NF}')
+          for i in $(seq 1 40); do
+            if curl -fsS -o /dev/null "$URL"; then echo "באוויר: $URL"; exit 0; fi
+            sleep 15
+          done
+          echo "::warning::$URL עדיין לא באוויר אחרי 10 דקות; ממשיך לשליחה למנועי החיפוש בכל זאת"
+
+      - name: IndexNow + Google (sitemap, Indexing API)
+        if: steps.push.outputs.pushed == '1' && steps.pub.outputs.published != '0'
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE: ${{ vars.GSC_SITE }}
+        run: node tools/blog-publish-next.mjs --notify-only ${{ steps.pub.outputs.urls }}

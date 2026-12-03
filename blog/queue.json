@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "claude-code-what-is-it",
+    "order": 1,
+    "status": "live",
+    "published_at": "2026-12-03"
+  },
+  {
+    "slug": "recorded-vs-live-ai-course",
+    "order": 2,
+    "status": "live",
+    "published_at": "2026-12-03"
+  },
+  {
+    "slug": "digital-lessons-how-to-finish",
+    "order": 3,
+    "status": "live",
+    "published_at": "2026-12-03"
+  },
+  {
+    "slug": "claude-vs-chatgpt-office-work",
+    "order": 4,
+    "status": "live",
+    "published_at": "2026-12-03"
+  },
+  {
+    "slug": "ai-small-business-5-tasks",
+    "order": 5,
+    "status": "live",
+    "published_at": "2026-12-03"
+  },
+  {
+    "slug": "ai-writing-hebrew-natural",
+    "order": 6,
+    "status": "live",
+    "published_at": "2026-12-03"
+  },
+  {
+    "slug": "excel-data-analysis-with-ai",
+    "order": 7,
+    "status": "live",
+    "published_at": "2026-12-03"
+  },
+  {
+    "slug": "build-website-with-claude-no-code",
+    "order": 8,
+    "status": "live",
+    "published_at": "2026-12-03"
+  },
+  {
+    "slug": "claude-projects-explained",
+    "order": 9,
+    "status": "live",
+    "published_at": "2026-12-03"
+  },
+  {
+    "slug": "private-ai-lesson-adults",
+    "order": 10,
+    "status": "live",
+    "published_at": "2026-12-03"
+  },
+  {
+    "slug": "ai-course-price-2026",
+    "order": 11,
+    "status": "live",
+    "published_at": "2026-12-03"
+  },
+  {
+    "slug": "claude-code-uses-for-work",
+    "order": 12,
+    "status": "live",
+    "published_at": "2026-12-03"
+  },
+  {
+    "slug": "what-are-ai-agents",
+    "order": 13,
+    "status": "draft",
+    "published_at": null
+  },
+  {
+    "slug": "claude-desktop-vs-browser",
+    "order": 14,
+    "status": "draft",
+    "published_at": null
+  },
+  {
+    "slug": "ai-hallucinations-how-to-check",
+    "order": 15,
+    "status": "draft",
+    "published_at": null
+  },
+  {
+    "slug": "ai-privacy-business-data",
+    "order": 16,
+    "status": "draft",
+    "published_at": null
+  },
+  {
+    "slug": "presentation-from-existing-content",
+    "order": 17,
+    "status": "draft",
+    "published_at": null
+  },
+  {
+    "slug": "meeting-recording-to-action-items",
+    "order": 18,
+    "status": "draft",
+    "published_at": null
+  },
+  {
+    "slug": "ai-for-accountants-consultants",
+    "order": 19,
+    "status": "draft",
+    "published_at": null
+  },
+  {
+    "slug": "ai-for-real-estate-agents",
+    "order": 20,
+    "status": "draft",
+    "published_at": null
+  },
+  {
+    "slug": "ai-for-therapists-clinics",
+    "order": 21,
+    "status": "draft",
+    "published_at": null
+  },
+  {
+    "slug": "claude-pro-subscription-what-you-get",
+    "order": 22,
+    "status": "draft",
+    "published_at": null
+  },
+  {
+    "slug": "ai-beginner-mistakes",
+    "order": 23,
+    "status": "draft",
+    "published_at": null
+  },
+  {
+    "slug": "starter-pro-lesson-by-lesson",
+    "order": 24,
+    "status": "draft",
+    "published_at": null
+  },
+  {
+    "slug": "learn-ai-after-50",
+    "order": 25,
+    "status": "draft",
+    "published_at": null
+  }
+]
