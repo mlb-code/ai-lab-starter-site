@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 03 · לכתוב מיילים ומסמכים | AI Lab</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d12;--bg-2:#0f131a;--panel:#12171f;--panel-2:#161c25;
+  --line:#232b36;--line-soft:#1b222c;
+  --txt:#dfe4ea;--txt-dim:#98a1ad;--txt-faint:#6d7783;
+  --amber:#d99b3c;--amber-soft:#8a6326;--amber-glow:rgba(217,155,60,.11);
+  --ok:#5f8f6a;--mono:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:"Heebo",-apple-system,"Segoe UI",Arial,sans-serif;font-weight:300;
+  line-height:1.65;-webkit-font-smoothing:antialiased;overflow:hidden;
+  background-image:
+    radial-gradient(1100px 620px at 88% -12%,rgba(217,155,60,.075),transparent 62%),
+    radial-gradient(900px 520px at 6% 108%,rgba(86,116,152,.07),transparent 62%),
+    linear-gradient(180deg,#0d1119 0%,#0a0d12 55%,#080b0f 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M64 0H0v64' fill='none' stroke='%23ffffff' stroke-opacity='.032' stroke-width='1'/%3E%3Cpath d='M0 0h1v1H0z' fill='%23d99b3c' fill-opacity='.10'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-position:center;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);
+}
+h1,h2,h3{font-weight:500;line-height:1.28;margin:0}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+button{font-family:"Heebo",sans-serif;cursor:pointer;border-radius:4px;transition:border-color .15s,color .15s,background .15s}
+
+.deck{position:relative;z-index:1;display:flex;flex-direction:column;height:100dvh}
+.tb-back{color:var(--txt-faint);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:3px 10px;transition:color .15s,border-color .15s;white-space:nowrap}
+.tb-back:hover{color:var(--amber);border-color:var(--amber-soft)}
+.topbar{display:flex;align-items:center;gap:14px;padding:11px 22px;border-bottom:1px solid var(--line);background:rgba(10,13,18,.72);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--txt-faint);flex:none}
+.topbar .b{color:var(--amber)}
+.tb-title{color:var(--txt-dim);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbar{height:2px;background:var(--line-soft);flex:none}
+.pbar div{height:100%;background:var(--amber);width:0;transition:width .25s ease}
+#stage{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;align-items:stretch;justify-content:center}
+.slide{
+  display:none;flex-direction:column;justify-content:center;justify-content:safe center;
+  width:100%;max-width:1150px;
+  padding:clamp(24px,4.5vh,60px) clamp(20px,4.5vw,58px) clamp(24px,4.5vh,54px);
+  animation:fade .22s ease;
+}
+.slide.active{display:flex}
+.slide>*{flex-shrink:0}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.kick .n{border:1px solid var(--amber-soft);border-radius:2px;padding:2px 8px;letter-spacing:.1em}
+.slide h2{font-size:clamp(24px,4vw,36px);margin-bottom:8px}
+.rule{height:1px;background:linear-gradient(to left,var(--amber-soft),transparent 65%);margin:16px 0 22px}
+.lead{color:var(--txt-dim);font-size:clamp(15.5px,2vw,18.5px);max-width:66ch;margin:0 0 22px}
+.lead b,.note b{color:var(--txt);font-weight:500}
+
+ul.b{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.b li{position:relative;padding-inline-start:20px;font-size:clamp(15.5px,2vw,18.5px)}
+ul.b li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:6px;height:6px;background:var(--amber-soft);border-radius:1px}
+ul.b li b{font-weight:500;color:#fff}
+ul.b li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
+ul.num{list-style:none;margin:0;padding:0;display:grid;gap:13px;counter-reset:n}
+ul.num li{position:relative;padding-inline-start:38px;font-size:clamp(15px,1.9vw,17.5px);counter-increment:n}
+ul.num li::before{content:counter(n,decimal-leading-zero);position:absolute;inset-inline-start:0;top:.15em;font-family:var(--mono);font-size:12px;color:var(--amber);border:1px solid var(--amber-soft);border-radius:2px;padding:1px 5px}
+ul.num li b{font-weight:500;color:#fff}
+ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);background:rgba(18,23,31,.86);border-radius:4px;padding:16px 17px;min-width:0}
+.card h3{font-size:15.5px;margin-bottom:6px}
+.card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.11em;color:var(--amber);display:block;margin-bottom:7px}
+.card p{margin:0;color:var(--txt-dim);font-size:14px}
+.card ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.card ul li{font-size:13.5px;color:var(--txt-dim);padding-inline-start:13px;position:relative}
+.card ul li::before{content:"·";position:absolute;inset-inline-start:2px;color:var(--amber)}
+.card.hi{border-color:var(--amber-soft);background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9)}
+
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.compare .bad{border-color:#4a3030}
+.compare .good{border-color:var(--amber-soft)}
+.compare .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;margin-bottom:8px;display:block}
+.bad .lbl{color:#c07a68}.good .lbl{color:var(--amber)}
+
+/* קופסת "מה עושים עכשיו" */
+.do{border:1px solid var(--line);background:rgba(18,23,31,.9);border-radius:4px;padding:17px 18px 16px;margin-top:6px}
+.do-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.do-h b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
+.do-h span{font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
+.do-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.check{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.check b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ok);display:block;margin-bottom:8px}
+.check ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.check li{font-size:13.5px;color:var(--txt-dim);padding-inline-start:19px;position:relative}
+.check li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--ok);font-size:12px}
+
+.ex{border:1px solid var(--amber-soft);background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9);border-radius:4px;padding:20px 20px 18px;margin-top:4px}
+.ex-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:6px}
+.ex-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px}
+.ex-time{font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
+.model{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;padding:3px 9px;border-radius:2px;border:1px solid var(--line);color:var(--txt-faint)}
+.ex h3{font-size:clamp(17px,2.4vw,20px);width:100%}
+.ex .goal{color:var(--txt-dim);font-size:14.5px;margin:0 0 12px}
+
+.pbox{position:relative;margin:13px 0 0}
+.pbox pre{margin:0;background:rgba(10,13,18,.88);border:1px solid var(--line);border-radius:4px;padding:14px 15px;font-family:"Heebo",sans-serif;font-size:13.5px;line-height:1.6;color:var(--txt-dim);white-space:pre-wrap;overflow-wrap:anywhere;direction:rtl;max-height:40vh;overflow:auto}
+.copy{position:absolute;top:8px;inset-inline-start:8px;background:var(--panel);border:1px solid var(--line);color:var(--txt-faint);font-family:var(--mono);font-size:11px;padding:4px 10px;z-index:2}
+.copy:hover{border-color:var(--amber-soft);color:var(--amber)}
+.copy.done{border-color:#3c5a44;color:var(--ok)}
+.pcap{font-family:var(--mono);font-size:11px;color:var(--txt-faint);letter-spacing:.05em;margin:0 0 6px}
+
+.note{border-inline-start:2px solid var(--amber-soft);padding-inline-start:12px;color:var(--txt-dim);font-size:14px;margin-top:18px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 11px;text-align:right;vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--amber);font-weight:400;background:var(--panel)}
+.tbl td{color:var(--txt-dim)}
+.tbl td:first-child{color:var(--txt)}
+.tbl .ui{font-family:var(--mono);font-size:11px;color:var(--txt-faint);display:block}
+.tbl b.hl{color:var(--amber);font-weight:500}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.title-slide .big{font-size:clamp(30px,6vw,54px);line-height:1.18;margin:14px 0 18px}
+.title-slide .sub{color:var(--txt-dim);font-size:clamp(16px,2.2vw,20px);max-width:60ch}
+.title-slide .meta{margin-top:26px;font-family:var(--mono);font-size:11.5px;color:var(--txt-faint);letter-spacing:.1em;border-top:1px solid var(--line);padding-top:14px}
+
+.rule-slide .huge{font-size:clamp(26px,5vw,46px);line-height:1.25;margin:20px 0 14px;color:#fff}
+.rule-slide .huge b{color:var(--amber);font-weight:500}
+
+.navbar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 22px 14px;border-top:1px solid var(--line);background:rgba(10,13,18,.72)}
+.navbar button{background:transparent;border:1px solid var(--line);color:var(--txt-dim);font-size:13.5px;padding:7px 17px}
+.navbar button:hover{border-color:var(--amber-soft);color:var(--amber);background:var(--amber-glow)}
+.navbar button:disabled{opacity:.32;cursor:default}
+.navbar button:disabled:hover{border-color:var(--line);color:var(--txt-dim);background:transparent}
+.navbar .sp{flex:1}
+.navbar .hint{font-family:var(--mono);font-size:10.5px;color:var(--txt-faint);letter-spacing:.06em}
+@media (max-width:640px){
+  .topbar{padding:9px 14px;gap:9px;font-size:10.5px}
+  .tb-title{display:none}
+  .slide{padding:20px 16px 34px}
+  .navbar{padding:9px 14px 12px}
+  .navbar .hint{display:none}
+  .pbox pre{max-height:44vh}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* המשימה לשבוע: תיבות סימון שנשארות במחשב הזה */
+.tasks{display:grid;margin-top:2px}
+.tasks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
+.tasks label:first-child{border-top:0;padding-top:2px}
+.tasks input{width:19px;height:19px;margin-top:4px;accent-color:var(--amber);flex:none;cursor:pointer}
+.tasks label:has(input:checked) span{color:var(--txt-faint);text-decoration:line-through}
+/* כפתור ההעתקה לא מסתיר את הכותרת של התיבה */
+.pbox .pcap{padding-inline-start:100px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;vertical-align:middle}
+.dot.g{background:#5f8f6a}.dot.y{background:#d9b23c}.dot.r{background:#c0584a}
+.pn{margin-top:16px;border:1px dashed var(--line);border-radius:4px;padding:9px 12px;color:var(--txt-faint);font-size:13px;line-height:1.6}
+.pn b{color:var(--txt-dim);font-weight:500}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="topbar">
+    <span class="b">AI Lab</span><span>· שיעור 03 מתוך 4</span>
+    <span class="tb-title">לכתוב מיילים ומסמכים</span>
+    <a class="tb-back" href="index.html">חזרה לפורטל</a>
+    <span class="mono"><span id="cur">1</span> / <span id="tot">18</span></span>
+  </div>
+  <div class="pbar"><div id="pfill"></div></div>
+
+  <main id="stage">
+
+    <!-- 1 -->
+    <section class="slide title-slide active">
+      <div class="kick">שיעור 03 מתוך 4</div>
+      <h1 class="big">לכתוב מיילים<br>ומסמכים</h1>
+      <p class="sub">אתה יודע מה אתה רוצה להגיד. Claude עוזר לנסח את זה מסודר. היום כותבים איתו מיילים אמיתיים שלך, ומסדרים הערות מפגישה למסמך אחד ברור.</p>
+      <p class="note"><b>מה נשאר אצלך בסוף השיעור:</b> שני מיילים אמיתיים שנשלחו, ותבנית "סיכום פגישה" שאפשר לחזור אליה אחרי כל ישיבה.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 03</div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide">
+      <div class="kick">במה נעסוק היום</div>
+      <h2>חמישה דברים, בסדר הזה</h2>
+      <div class="rule"></div>
+      <ul class="num">
+        <li><b>מנקודות למייל</b> <span>כותבים שלוש נקודות, כמו שהן בראש, ומקבלים מייל מנוסח.</span></li>
+        <li><b>תשובה למייל שקיבלת</b> <span>מדביקים את המייל, ומבקשים טיוטת תשובה.</span></li>
+        <li><b>טון</b> <span>טון הוא הנימה של הכתיבה: רשמי, ענייני או חם. אותו תוכן, צליל אחר.</span></li>
+        <li><b>מסמך מסודר</b> <span>סיכום פגישה, רשימת משימות, מכתב לספק או לקבלן משנה.</span></li>
+        <li><b>הוא מנסח, אתה שולח</b> <span>קוראים כל מילה לפני ששולחים. זה הכלל של השיעור.</span></li>
+      </ul>
+      <p class="note"><b>כדאי שיהיו פתוחים מולך:</b> תוכנת המייל שלך, מייל אחד שאתה צריך לכתוב השבוע, מייל אחד שקיבלת ועוד לא ענית עליו, והערות מפגישה אחת.</p>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide">
+      <div class="kick">איך זה עובד</div>
+      <h2>שני חלונות: המייל שלך, ו-Claude</h2>
+      <div class="rule"></div>
+      <div class="grid2">
+        <div class="card"><span class="tag">01 · בחלון של המייל</span><h3>מעתיקים</h3><p>מסמנים את המייל שקיבלת ומעתיקים אותו. אם זה מייל חדש, רק חושבים מה רוצים להגיד.</p></div>
+        <div class="card"><span class="tag">02 · בחלון של Claude</span><h3>מבקשים טיוטה</h3><p>מדביקים, כותבים מה צריך, ומתקנים עד שזה נשמע כמוך. טיוטה היא גרסה ראשונה, לפני ששולחים.</p></div>
+        <div class="card"><span class="tag">03 · חזרה למייל</span><h3>קוראים ושולחים</h3><p>מעתיקים את הטיוטה, מדביקים במייל, קוראים כל מילה, ושולחים בעצמך.</p></div>
+      </div>
+      <p class="note"><b>Claude לא מחובר לתיבת המייל שלך.</b> הוא לא רואה את המיילים שלך ולא שולח שום דבר. הוא יודע רק מה שהדבקת לו.</p>
+      <p class="note"><b>העתקה והדבקה:</b> מסמנים טקסט עם העכבר. <bdi dir="ltr">Ctrl + C</bdi> מעתיק, <bdi dir="ltr">Ctrl + V</bdi> מדביק. במחשב של אפל לוחצים <bdi dir="ltr">Cmd</bdi> במקום <bdi dir="ltr">Ctrl</bdi>.</p>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide">
+      <div class="kick">עושים ביחד · צעד 01 מתוך 06</div>
+      <h2>מנקודות למייל</h2>
+      <div class="rule"></div>
+      <p class="lead"><b>מה עושים:</b> פותחים שיחה חדשה ב-Claude ושולחים את הדוגמה הזו כמו שהיא. זה מייל מומצא, רק כדי לראות איך זה עובד. שים לב לשלושת החלקים משיעור 1: מי אני, מה אני צריך, ובאיזו צורה.</p>
+      <div class="pbox"><p class="pcap">מייל לקבלן משנה על אספקה שמתעכבת · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני עובד בחברת ביצוע בנייה. אני צריך לכתוב מייל לקבלן המשנה של האלומיניום.
+
+הנקודות שלי:
+- החלונות לקומות 3 ו-4 היו אמורים להגיע ביום ראשון, ועדיין לא הגיעו
+- העיכוב עוצר לנו את הטיח החיצוני
+- אני צריך ממנו תאריך אספקה ברור עד מחר בצהריים
+
+מטרה: שיחזיר לי תאריך, בלי להרוס את היחסים.
+צורה: מייל קצר, ענייני ומנומס, עד שמונה שורות, עם שורת נושא.
+אל תוסיף תאריכים, מספרים או הבטחות שלא כתבתי.</pre></div>
+      <p class="note"><b>מה בודקים בתשובה:</b> האם כל שלוש הנקודות בפנים? האם הוא הוסיף משהו שלא כתבת? אם כן, כותבים לו: "תוריד את המשפט על...".</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide">
+      <div class="kick">עושים ביחד · צעד 02 מתוך 06</div>
+      <h2>עכשיו מייל אמיתי שלך</h2>
+      <div class="rule"></div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge">תרגיל</span><span class="ex-time">בערך 8 דקות</span></div>
+        <h3>מייל אחד שאתה באמת צריך לשלוח השבוע</h3>
+        <p class="goal">מעתיקים את הבקשה, ומחליפים את מה שבסוגריים המרובעים בדברים שלך. לא צריך לכתוב יפה. נקודות מבולגנות עובדות מצוין.</p>
+        <div class="pbox"><p class="pcap">מנקודות למייל · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני צריך לכתוב מייל ל[למי, לפי תפקיד: ספק / קבלן משנה / מפקח / מנהל].
+
+הנקודות שלי, כמו שהן בראש:
+- [נקודה]
+- [נקודה]
+- [נקודה]
+
+מטרה: [מה אני רוצה שיקרה אחרי שהוא יקרא].
+צורה: מייל קצר וענייני, עד שמונה שורות, עם שורת נושא.
+אל תוסיף תאריכים, מספרים או הבטחות שלא כתבתי. אם חסר לך פרט, שאל אותי.</pre></div>
+      </div>
+      <p class="note"><b>לא מרוצה מהטיוטה?</b> לא מתחילים מחדש. מתקנים באותה שיחה, כמו בשיעור 1: "קצר יותר", "תפתח ישר בעניין", "תוריד את המשפט האחרון".</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide rule-slide">
+      <div class="kick">הכלל של השיעור</div>
+      <p class="huge"><b>הוא מנסח.</b><br>אתה שולח.</p>
+      <div class="rule"></div>
+      <ul class="b">
+        <li><b>המייל יוצא בשם שלך</b><span>מי שמקבל אותו לא יודע מי ניסח. מבחינתו, אתה כתבת כל מילה.</span></li>
+        <li><b>לכן קוראים כל מילה לפני ששולחים</b><span>לא מרפרפים. קוראים מההתחלה עד הסוף, כמו שהצד השני יקרא.</span></li>
+        <li><b>משהו לא נשמע כמוך?</b><span>משנים. ביד, או בבקשה קצרה ל-Claude.</span></li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <div class="kick">לפני ששולחים</div>
+      <h2>חמש בדיקות קצרות</h2>
+      <div class="rule"></div>
+      <div class="scroll"><table class="tbl">
+        <tr><th>מה בודקים</th><th>למה</th></tr>
+        <tr><td>תאריכים, מספרים וכמויות</td><td>הוא יכול לשנות או להוסיף מספר בלי לשים לב. משווים למה שכתבת.</td></tr>
+        <tr><td>התחייבויות</td><td>"נעביר עד יום חמישי", "נשמח לאשר". אם לא התכוונת להתחייב, מוחקים.</td></tr>
+        <tr><td>שמות ותפקידים</td><td>שהפנייה היא לאדם הנכון, ושלא נשארו סוגריים מרובעים ריקים.</td></tr>
+        <tr><td>הטון</td><td>האם ככה היית מדבר עם האדם הזה? לא חריף מדי ולא מתנצל מדי.</td></tr>
+        <tr><td>הנמען ושורת הנושא</td><td>את אלה ממלאים בתוכנת המייל, בעצמך. Claude לא נוגע בהם.</td></tr>
+      </table></div>
+      <p class="note"><b>אפשר גם לבקש ממנו עזרה בבדיקה:</b> "לפני שאני שולח: יש בטיוטה משהו שלא הופיע בנקודות שלי? תראה לי איפה." ואחרי זה עדיין קוראים בעצמך.</p>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide">
+      <div class="kick">עושים ביחד · צעד 03 מתוך 06</div>
+      <h2>תשובה למייל שקיבלת</h2>
+      <div class="rule"></div>
+      <p class="lead"><b>מה עושים:</b> מעתיקים מתוכנת המייל מייל אחד שמחכה לתשובה, מדביקים ב-Claude, וכותבים מתחתיו מה רוצים לענות. בדוגמה: ספק שלח הצעת מחיר, ואתה רוצה לענות בלי להתחייב.</p>
+      <div class="pbox"><p class="pcap">תשובה להצעה של ספק · להעתקה</p><button class="copy" type="button">העתקה</button><pre>זה מייל שקיבלתי מספק ריצוף. מחקתי ממנו שמות וטלפונים.
+[להדביק כאן את המייל שקיבלת]
+
+תכתוב לי טיוטת תשובה. מה שאני רוצה להגיד:
+- תודה על ההצעה
+- זמן האספקה שכתב ארוך לנו מדי, אנחנו צריכים אספקה מוקדמת יותר
+- לשאול אם אפשר לחלק את האספקה לשני משלוחים
+- אני עדיין לא מאשר הזמנה
+
+צורה: ענייני ומנומס, עד שש שורות.
+אל תתחייב בשמי לשום דבר שלא כתבתי.</pre></div>
+      <div class="compare" style="margin-top:14px">
+        <div class="card good"><span class="lbl mono">למה זה חשוב</span><p>כשהוא רואה את המייל המקורי, התשובה מתייחסת בדיוק למה שנשאל. לא צריך להסביר לו את כל הסיפור.</p></div>
+        <div class="card bad"><span class="lbl mono">ממה נזהרים</span><p>לפני שמדביקים, מוחקים מהמייל טלפונים, מספרי חשבון ופרטים אישיים של אנשים. אותו כלל כמו בשיעור 2.</p></div>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide">
+      <div class="kick">טון</div>
+      <h2>אותו מייל, שלושה צלילים</h2>
+      <div class="rule"></div>
+      <p class="lead">טון הוא הנימה של הכתיבה. התוכן נשאר אותו תוכן, אבל הצד השני מרגיש משהו אחר. אתה בוחר לפי מי שקורא.</p>
+      <div class="grid2">
+        <div class="card"><span class="tag">רשמי</span><h3>למי שלא מכירים, או כשזה צריך להישאר כתוב</h3><p>"בהמשך לסיכום בינינו, טרם התקבלה אספקת החלונות. נבקש לקבל מועד אספקה מעודכן."</p></div>
+        <div class="card hi"><span class="tag">ענייני</span><h3>לרוב המיילים בעבודה</h3><p>"החלונות עוד לא הגיעו, וזה מעכב אותנו. מתי הם מגיעים?"</p></div>
+        <div class="card"><span class="tag">חם</span><h3>למי שעובדים איתו שנים</h3><p>"היי, מה שלומך? רציתי לבדוק איתך מה קורה עם החלונות. נתקענו קצת בלעדיהם."</p></div>
+      </div>
+      <p class="note"><b>ויש גם אורך:</b> קצר (שלוש שורות, רק העיקר) או מפורט (עם הרקע והסיבות). גם את זה מבקשים במילים פשוטות.</p>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide">
+      <div class="kick">עושים ביחד · צעד 04 מתוך 06</div>
+      <h2>מכוונים את הטון</h2>
+      <div class="rule"></div>
+      <p class="lead"><b>מה עושים:</b> לוקחים את אחת הטיוטות שלך, ומבקשים אותה בטון אחר, באותה שיחה. משווים, ובוחרים את הגרסה שנשמעת כמוך.</p>
+      <div class="pbox"><p class="pcap">שלוש גרסאות להשוואה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>תכתוב לי את אותו מייל בשלוש גרסאות: רשמי, ענייני וחם.
+אותו תוכן בדיוק בכל גרסה. רק הטון משתנה.
+תן לכל גרסה כותרת, כדי שאוכל להשוות.</pre></div>
+      <div class="compare" style="margin-top:14px">
+        <div class="card bad"><span class="lbl mono">לא עובד</span><ul>
+          <li>"תשפר את זה"</li>
+          <li>"זה לא נשמע טוב"</li>
+          <li>"תעשה את זה יותר מקצועי"</li></ul></div>
+        <div class="card good"><span class="lbl mono">עובד</span><ul>
+          <li>"יותר תקיף, אבל בלי לאיים"</li>
+          <li>"פחות מתנצל. תוריד את 'מצטער על ההטרדה'"</li>
+          <li>"קצר לשלוש שורות, ותשאיר את התאריך"</li>
+          <li>"כמו שכותבים למישהו שעובדים איתו עשר שנים"</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide">
+      <div class="kick">עושים ביחד · צעד 05 מתוך 06</div>
+      <h2>שולחים את שני המיילים</h2>
+      <div class="rule"></div>
+      <div class="do">
+        <div class="do-h"><b>מה עושים עכשיו</b><span>לכל אחד משני המיילים</span></div>
+        <ul class="num">
+          <li><b>מעתיקים את הטיוטה מ-Claude</b> <span>מסמנים את הטקסט ומעתיקים. אם מופיע ליד התשובה כפתור העתקה קטן, אפשר להשתמש בו.</span></li>
+          <li><b>עוברים לתוכנת המייל ומדביקים</b> <span>במייל חדש, או בתשובה למייל שקיבלת.</span></li>
+          <li><b>קוראים כל מילה</b> <span>תאריכים, מספרים, התחייבויות, טון. מתקנים ביד מה שצריך.</span></li>
+          <li><b>ממלאים נמען ושורת נושא, ולוחצים שלח</b> <span>את זה אתה עושה. Claude לא שלח ולא ישלח שום דבר.</span></li>
+        </ul>
+        <div class="check"><b>איך יודעים שהצלחנו</b><ul>
+          <li>שני מיילים אמיתיים יצאו מתיבת המייל שלך</li>
+          <li>קראת כל אחד מהם עד הסוף לפני ששלחת</li>
+          <li>אין בהם אף פרט שלא התכוונת לכתוב</li>
+        </ul></div>
+      </div>
+      <p class="pn"><b>אם אחד המיילים עוד לא בשל לשליחה:</b> שומרים אותו כטיוטה בתוכנת המייל, ושולחים אחרי השיעור. לא שולחים מייל רק כדי לסמן וי.</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide">
+      <div class="kick">מסמך מסודר</div>
+      <h2>לא רק מיילים</h2>
+      <div class="rule"></div>
+      <p class="lead">אותו רעיון עובד על כל מסמך קצר. אתה מביא את החומר, גם אם הוא מבולגן. Claude מביא את הסדר.</p>
+      <div class="grid2">
+        <div class="card hi"><span class="tag">סיכום פגישה</span><h3>מהערות למסמך</h3><p>מה סוכם, מי עושה מה, ועד מתי. את זה נעשה עכשיו ביחד.</p></div>
+        <div class="card"><span class="tag">רשימת משימות</span><h3>מבלגן לסדר</h3><p>כל מה שיש בראש, מסודר לפי דחיפות: היום, השבוע, יכול לחכות.</p></div>
+        <div class="card"><span class="tag">מכתב</span><h3>לספק או לקבלן משנה</h3><p>מסמך רשמי יותר ממייל: מה קרה, מה אתה מבקש, ועד מתי.</p></div>
+      </div>
+      <p class="note"><b>הגבול:</b> מכתב עם משמעות משפטית או כספית, כמו התראה או דרישה לתשלום, עובר קודם אצל מי שמוסמך לזה אצלכם. Claude עוזר לנסח. הוא לא מחליף עורך דין.</p>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide">
+      <div class="kick">עושים ביחד · צעד 06 מתוך 06</div>
+      <h2>מהערות לסיכום פגישה</h2>
+      <div class="rule"></div>
+      <p class="lead"><b>מה עושים:</b> קודם שולחים את הדוגמה, כדי לראות איך נראית התוצאה. אחר כך מחליפים את ההערות המומצאות בהערות שלך מפגישה אמיתית.</p>
+      <div class="pbox"><p class="pcap">סיכום ישיבת אתר שבועית · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אלה ההערות שרשמתי בישיבת אתר שבועית, כמו שהן:
+- יציקת תקרה בקומה 5 נדחתה ביומיים בגלל גשם
+- החשמלאי מבקש שרטוט מעודכן של לוח החשמל הקומתי
+- הפיגום בחזית הצפונית צריך בדיקה לפני שממשיכים לעבוד עליו
+- אינסטלציה בקומה 2 הסתיימה, מחכים לבדיקת לחץ
+- להזמין משאבת בטון ליום שלישי
+- הישיבה הבאה בעוד שבוע
+
+תסדר את זה כסיכום פגישה:
+1. שורת פתיחה: איזו ישיבה. את התאריך אני אשלים.
+2. מה סוכם, בנקודות קצרות.
+3. טבלת משימות: מה, מי אחראי, עד מתי.
+4. נושאים פתוחים לישיבה הבאה.
+אם לא כתבתי מי אחראי או עד מתי, כתוב "להשלים" ואל תנחש.</pre></div>
+      <p class="note"><b>ממה נזהרים:</b> בטבלת המשימות הוא עלול להמציא אחראי או תאריך כדי שהטבלה תיראה מלאה. לכן המשפט האחרון בבקשה, ולכן עוברים על כל שורה.</p>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide">
+      <div class="kick">התוצר של היום</div>
+      <h2>תבנית "סיכום פגישה"</h2>
+      <div class="rule"></div>
+      <p class="lead">תבנית היא בקשה מוכנה שחוזרים אליה. המבנה קבוע, ורק ההערות מתחלפות. שומרים אותה בדף "הבקשות שלי" משיעור 1, ומדביקים אחרי כל ישיבה.</p>
+      <div class="pbox"><p class="pcap">התבנית שלי · להעתקה ולשמירה</p><button class="copy" type="button">העתקה</button><pre>אלה ההערות שלי מפגישה. תסדר אותן כסיכום פגישה, תמיד באותו מבנה:
+
+1. כותרת: סוג הפגישה. את התאריך אני אשלים.
+2. מי השתתף, לפי תפקיד.
+3. מה סוכם: עד שש נקודות קצרות.
+4. טבלת משימות: מה, מי אחראי, עד מתי.
+5. נושאים פתוחים לפעם הבאה.
+
+כללים:
+- עברית פשוטה, משפטים קצרים.
+- אם חסר פרט, כתוב "להשלים" ואל תנחש.
+- אל תוסיף שום דבר שלא מופיע בהערות.
+
+ההערות:
+[להדביק כאן]</pre></div>
+      <div class="check" style="border-top:0;padding-top:0"><b>איך יודעים שהצלחנו</b><ul>
+        <li>התבנית שמורה בדף "הבקשות שלי", ואתה יודע איפה הוא</li>
+        <li>ניסית אותה על הערות מפגישה אמיתית אחת</li>
+        <li>שינית בה לפחות דבר אחד, כדי שתתאים לאיך שאתה עובד</li>
+      </ul></div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide">
+      <div class="kick">ספריית הבקשות של השיעור</div>
+      <h2>עוד ארבע בקשות, להעתקה</h2>
+      <div class="rule"></div>
+      <p class="lead">מעתיקים, מדביקים ב-Claude, ומחליפים את מה שבסוגריים המרובעים. את הבקשות למייל חדש, לתשובה למייל ולסיכום פגישה תמצא בצעדים 02, 03 ו-06.</p>
+      <div class="pbox"><p class="pcap">מכתב לספק או לקבלן משנה</p><button class="copy" type="button">העתקה</button><pre>אני צריך מכתב מסודר ל[ספק / קבלן משנה], בנושא [הנושא].
+מה קרה: [שתיים או שלוש שורות, כמו שהן בראש].
+מה אני מבקש: [מה צריך לקרות, ועד מתי].
+צורה: מכתב רשמי וקצר, עד חצי עמוד, עם כותרת נושא ושלושה סעיפים: רקע, בקשה, לוח זמנים.
+אל תוסיף סעיפים משפטיים, סכומים או תאריכים שלא כתבתי.</pre></div>
+      <div class="pbox"><p class="pcap">רשימת משימות לפי דחיפות</p><button class="copy" type="button">העתקה</button><pre>אלה הדברים שיש לי בראש השבוע, בלי סדר:
+[להקליד או להדביק כאן]
+
+סדר אותם ברשימה לפי דחיפות: היום, השבוע, יכול לחכות.
+ליד כל משימה, משפט אחד: מה הצעד הבא.</pre></div>
+      <div class="pbox"><p class="pcap">אותו מייל, קצר יותר</p><button class="copy" type="button">העתקה</button><pre>קצר את המייל הזה לארבע שורות, בלי לאבד את הבקשה העיקרית ואת התאריך.
+שמור על המילים שלי איפה שאפשר.
+[להדביק כאן את המייל]</pre></div>
+      <div class="pbox"><p class="pcap">בדיקה לפני שליחה</p><button class="copy" type="button">העתקה</button><pre>לפני שאני שולח את הטיוטה האחרונה:
+1. יש בה תאריך, מספר או התחייבות שלא הופיעו במה שכתבתי לך? תראה לי איפה.
+2. יש משפט שיכול להישמע תוקפני או לא ברור?
+אל תכתוב את המייל מחדש. רק תצביע.</pre></div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide">
+      <div class="kick">סיכום</div>
+      <h2>מה עשינו היום, ושלוש מילים חדשות</h2>
+      <div class="rule"></div>
+      <ul class="b">
+        <li><b>מנקודות למייל</b><span>שלוש נקודות, מטרה וצורה. הוא מנסח.</span></li>
+        <li><b>תשובה למייל</b><span>מדביקים את המייל שהתקבל, וכותבים מה רוצים לענות.</span></li>
+        <li><b>טון ואורך</b><span>רשמי, ענייני או חם. קצר או מפורט. מבקשים במילים פשוטות.</span></li>
+        <li><b>סיכום פגישה</b><span>מהערות מבולגנות למסמך עם טבלת משימות.</span></li>
+      </ul>
+      <div class="grid2" style="margin-top:20px">
+        <div class="card"><h3>טיוטה</h3><p>גרסה ראשונה של טקסט, לפני ששולחים. מותר ורצוי לשנות אותה.</p></div>
+        <div class="card"><h3>טון</h3><p>הנימה של הכתיבה: רשמי, ענייני או חם.</p></div>
+        <div class="card"><h3>תבנית</h3><p>בקשה מוכנה עם מבנה קבוע, שמחליפים בה רק את התוכן.</p></div>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide">
+      <div class="kick">עד השיעור הבא</div>
+      <h2>בערך עשרים דקות, בכמה פעמים קצרות</h2>
+      <div class="rule"></div>
+      <div class="do">
+        <div class="do-h"><b>המשימה עד השיעור הבא</b><span id="task-count" class="mono"></span></div>
+        <div class="tasks" id="task-list" data-key="miki2-lesson3-tasks">
+          <label><input type="checkbox"><span>כתבתי עם Claude עוד מייל אחד מנקודות, וקראתי כל מילה לפני ששלחתי</span></label>
+          <label><input type="checkbox"><span>עניתי על מייל אחד שקיבלתי, בעזרת טיוטה מ-Claude</span></label>
+          <label><input type="checkbox"><span>ביקשתי לפחות פעם אחת לשנות טון או אורך, באותה שיחה</span></label>
+          <label><input type="checkbox"><span>השתמשתי בתבנית "סיכום פגישה" אחרי פגישה אמיתית אחת</span></label>
+          <label><input type="checkbox"><span>בחרתי מסמך או רעיון למצגת קצרה, לשיעור הבא</span></label>
+          <label><input type="checkbox"><span>רשמתי שלושה דברים שאני מסביר ל-Claude כל פעם מחדש</span></label>
+        </div>
+      </div>
+      <p class="note">לא הספקת הכול? מביאים לשיעור את מה שיש. הסימונים נשארים במחשב הזה בלבד.</p>
+    </section>
+
+    <!-- 18 -->
+    <section class="slide title-slide">
+      <div class="kick">בשיעור הבא · שיעור 04</div>
+      <h1 class="big">מצגת, עוזר קבוע,<br>ומה הלאה</h1>
+      <p class="sub">מבקשים מ-Claude מצגת קצרה של חמישה שקפים, ומתקנים אותה שקף אחרי שקף. ופותחים מקום קבוע שבו Claude כבר יודע מי אתה ואיך אתה עובד.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 03 · לכתוב מיילים ומסמכים</div>
+    </section>
+  </main>
+
+  <div class="navbar">
+    <button id="prev" type="button">הקודם</button>
+    <button id="next" type="button">הבא</button>
+    <span class="sp"></span>
+    <span class="hint mono">חצים במקלדת · מקש רווח</span>
+    <button id="fs" type="button">מסך מלא</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  document.getElementById('tot').textContent=slides.length;
+  var cur=document.getElementById('cur'),fill=document.getElementById('pfill'),
+      prev=document.getElementById('prev'),next=document.getElementById('next'),stage=document.getElementById('stage');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    cur.textContent=i+1;
+    fill.style.width=((i+1)/slides.length*100)+'%';
+    prev.disabled=(i===0); next.disabled=(i===slides.length-1);
+    stage.scrollTop=0;
+    if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+  }
+  prev.onclick=function(){show(i-1)}; next.onclick=function(){show(i+1)};
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+    if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
+    else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+    else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(slides.length-1)}
+  });
+  var x0=null;
+  stage.addEventListener('touchstart',function(e){x0=e.changedTouches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(x0===null)return; var d=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(d)>60) show(d<0?i+1:i-1);
+  },{passive:true});
+  document.getElementById('fs').onclick=function(){
+    if(document.fullscreenElement){document.exitFullscreen()}
+    else{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  };
+  [].forEach.call(document.querySelectorAll('.copy'),function(b){
+    b.onclick=function(){
+      var t=b.parentNode.querySelector('pre').textContent, done=function(){
+        b.textContent='הועתק ✓';b.classList.add('done');
+        setTimeout(function(){b.textContent='העתקה';b.classList.remove('done')},1700);
+      };
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){leg(t,done)})}
+      else{leg(t,done)}
+    };
+  });
+  function leg(t,done){
+    var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
+    document.body.appendChild(a);a.focus();a.setSelectionRange(0,t.length);
+    try{document.execCommand('copy');done()}catch(e){}
+    document.body.removeChild(a);
+  }
+  var h=parseInt(location.hash.replace('#',''),10);
+  show(isNaN(h)?0:h-1);
+})();
+</script>
+<script>
+(function(){
+  /* המשימה לשבוע: הסימונים נשארים במחשב הזה, כמערך של מספרי הסעיפים שסומנו */
+  var list=document.getElementById('task-list'); if(!list)return;
+  var key=list.getAttribute('data-key'),count=document.getElementById('task-count'),
+      boxes=[].slice.call(list.querySelectorAll('input[type=checkbox]')),saved=[];
+  try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
+  boxes.forEach(function(c,k){
+    c.checked=saved.indexOf(k)>-1;
+    c.addEventListener('change',function(){
+      saved=[];boxes.forEach(function(b,j){if(b.checked)saved.push(j)});
+      try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
+      upd();
+    });
+  });
+  function upd(){
+    var d=boxes.filter(function(c){return c.checked}).length;
+    if(count)count.textContent=d===boxes.length?'הכל מוכן ✓':d+' / '+boxes.length;
+  }
+  /* רווח או Enter על תיבת סימון מסמנים אותה, ולא מעבירים שקף */
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='INPUT'&&(e.key===' '||e.key==='Enter'))e.stopImmediatePropagation();
+  },true);
+  upd();
+})();
+</script>
+</body>
+</html>

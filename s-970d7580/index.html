@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הפורטל האישי · מיקי | AI Lab</title>
+<meta name="description" content="פורטל לימוד אישי. ארבעה שיעורים פרטיים בעבודה עם Claude. AI Lab.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d12;
+  --bg-2:#0f131a;
+  --panel:#12171f;
+  --panel-2:#161c25;
+  --line:#232b36;
+  --line-soft:#1b222c;
+  --txt:#dfe4ea;
+  --txt-dim:#98a1ad;
+  --txt-faint:#6d7783;
+  --amber:#d99b3c;
+  --amber-soft:#8a6326;
+  --amber-glow:rgba(217,155,60,.12);
+  --ok:#5f8f6a;
+  --radius:4px;
+  --mono:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:"Heebo",-apple-system,"Segoe UI",Arial,sans-serif;
+  font-weight:300;
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1100px 620px at 88% -8%,rgba(217,155,60,.075),transparent 62%),
+    radial-gradient(900px 520px at 6% 104%,rgba(86,116,152,.07),transparent 62%),
+    linear-gradient(180deg,#0d1119 0%,#0a0d12 55%,#080b0f 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M64 0H0v64' fill='none' stroke='%23ffffff' stroke-opacity='.03' stroke-width='1'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);
+}
+#app{position:relative;z-index:1}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+button{
+  font-family:"Heebo",sans-serif;cursor:pointer;
+  border-radius:var(--radius);transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+
+/* ---------- כותרת עליונה ---------- */
+header{
+  border-bottom:1px solid var(--line);
+  background:rgba(10,13,18,.92);
+  backdrop-filter:blur(6px);
+  position:sticky;top:0;z-index:20;
+}
+.hdr{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--txt-dim);white-space:nowrap}
+.brand b{color:var(--amber);font-weight:500}
+.hdr-name{
+  margin-inline-start:auto;
+  font-family:var(--mono);font-size:12px;color:var(--txt-faint);
+  border-inline-start:1px solid var(--line);padding-inline-start:16px;white-space:nowrap;
+}
+.zoom-btn{
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  border:1px solid var(--amber-soft);color:var(--amber);background:var(--amber-glow);
+  padding:7px 14px;font-size:13.5px;border-radius:var(--radius);
+  transition:background .15s ease,border-color .15s ease;
+}
+.zoom-btn:hover{background:rgba(217,155,60,.22);border-color:var(--amber);text-decoration:none}
+.zoom-btn svg{width:16px;height:16px;fill:currentColor;flex:none}
+.hdr-btns{display:flex;gap:8px;flex-wrap:wrap}
+.rec-btn{border-color:var(--line);color:var(--txt);background:var(--panel)}
+.rec-btn:hover{border-color:var(--amber-soft);background:var(--bg-2)}
+
+/* ---------- סקשנים ---------- */
+section{padding:44px 0}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.sec-head h2{font-size:19px;white-space:nowrap}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:.14em}
+.sec-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-sub{color:var(--txt-dim);font-size:14.5px;margin:-14px 0 24px;max-width:64ch}
+
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+kbd{font-family:var(--mono);font-size:12px;color:var(--txt);background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:1px 6px;white-space:nowrap;direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* ---------- טבלאות ---------- */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:9px 12px;text-align:right;vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--amber);font-weight:400;background:var(--panel)}
+.tbl td{color:var(--txt-dim)}
+.tbl td:first-child{color:#fff;font-weight:400;white-space:nowrap}
+.tbl td.ltr-cell{font-family:var(--mono);font-size:12.5px;color:var(--txt);direction:ltr;text-align:right;unicode-bidi:isolate}
+.tbl tr.grp td{background:var(--bg-2);color:var(--amber);font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+
+.m-warn{border:1px solid var(--line);border-inline-start:2px solid var(--amber);background:var(--panel);border-radius:var(--radius);padding:14px 16px;margin:16px 0 0;font-size:14px;color:var(--txt-dim)}
+.m-warn b{color:var(--txt);font-weight:500}
+
+/* ---------- ספריית בקשות ---------- */
+.pfilter{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.pfilter button{background:transparent;border:1px solid var(--line);color:var(--txt-dim);font-family:var(--mono);font-size:11.5px;padding:4px 11px;border-radius:999px}
+.pfilter button:hover{border-color:var(--amber-soft);color:var(--amber)}
+.pfilter button.on{border-color:var(--amber);color:var(--amber);background:var(--amber-glow)}
+.prompts{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.prompt{
+  border:1px solid var(--line);background:var(--panel);
+  border-radius:var(--radius);padding:18px 18px 16px;
+  display:flex;flex-direction:column;min-width:0;
+  transition:border-color .18s ease;
+}
+.prompt:hover{border-color:var(--amber-soft)}
+.prompt[hidden]{display:none}
+.p-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.p-head h3{font-size:15.5px;flex:1;min-width:140px}
+.cat{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--amber);border:1px solid var(--amber-soft);padding:2px 7px;border-radius:2px;white-space:nowrap}
+.p-rule{height:1px;background:var(--line-soft);margin:0 0 12px}
+textarea{
+  width:100%;min-height:132px;resize:vertical;
+  background:var(--bg-2);border:1px solid var(--line-soft);
+  color:var(--txt-dim);border-radius:var(--radius);
+  padding:11px 12px;font-family:"Heebo",sans-serif;font-size:13px;line-height:1.65;
+  direction:rtl;
+}
+textarea:focus{border-color:var(--amber-soft);outline:none;color:var(--txt)}
+.copy{
+  margin-top:11px;align-self:flex-start;
+  background:transparent;border:1px solid var(--line);color:var(--txt-dim);
+  font-family:var(--mono);font-size:12px;padding:6px 15px;
+}
+.copy:hover{border-color:var(--amber-soft);color:var(--amber);background:var(--amber-glow)}
+.copy.done{border-color:#3c5a44;color:var(--ok);background:transparent}
+
+/* ---------- כללי עבודה בטוחה ---------- */
+.safety{
+  border:1px solid var(--amber-soft);
+  background:linear-gradient(180deg,var(--amber-glow),transparent 70%),var(--panel);
+  border-radius:var(--radius);
+  padding:20px 20px 18px;
+}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.rules li{position:relative;padding-inline-start:26px;font-size:14.5px;line-height:1.65}
+.rules li::before{
+  content:"×";position:absolute;inset-inline-start:0;top:-1px;
+  font-family:var(--mono);color:var(--amber);font-size:14px;
+}
+.rules li.pos::before{content:"✓";color:var(--ok)}
+.lights{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0 16px}
+.light{border:1px solid var(--line);border-top-width:3px;background:var(--bg-2);border-radius:var(--radius);padding:13px 15px}
+.light.g{border-top-color:#5f8f6a}.light.y{border-top-color:#c9a53c}.light.r{border-top-color:#b35d4c}
+.light b{display:block;font-size:15px;font-weight:500;color:#fff;margin-bottom:4px}
+.light .lt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;display:block;margin-bottom:6px}
+.light.g .lt{color:#7fb08a}.light.y .lt{color:#d6b452}.light.r .lt{color:#cf7b69}
+.light ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.light li{font-size:13.5px;color:var(--txt-dim);padding-inline-start:12px;position:relative}
+.light li::before{content:"·";position:absolute;inset-inline-start:2px;color:var(--amber)}
+
+/* ---------- כותרת תחתונה ---------- */
+footer{
+  border-top:1px solid var(--line);margin-top:20px;padding:26px 0 40px;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:12px;color:var(--txt-faint);
+}
+
+/* ---------- כניסה ---------- */
+html{scroll-behavior:smooth}
+section,details{scroll-margin-top:72px}
+.welcome{padding:40px 0 8px}
+.kicker{font-size:11px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase}
+.welcome h1{font-size:clamp(27px,4.8vw,36px);margin:8px 0 8px}
+.welcome > p{color:var(--txt-dim);max-width:58ch;margin:0 0 22px;font-size:15.5px}
+.w-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.w-card{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:18px 18px 16px;display:flex;flex-direction:column;gap:3px;color:var(--txt);min-width:0;transition:border-color .18s ease,transform .18s ease,background .18s ease}
+.w-card:hover{border-color:var(--amber-soft);text-decoration:none;transform:translateY(-2px)}
+.w-card.primary{border-color:var(--amber-soft);background:linear-gradient(180deg,var(--amber-glow),transparent 70%),var(--panel)}
+.w-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;color:var(--amber);margin-bottom:4px}
+.w-card b{font-size:19px;font-weight:500;color:#fff;line-height:1.3}
+.w-card .sub{color:var(--txt-dim);font-size:13.5px}
+.w-where{display:inline-block;align-self:flex-start;margin-top:6px;font-size:12px;color:var(--txt);border:1px solid var(--amber-soft);border-radius:999px;padding:2px 10px}
+.w-where[hidden]{display:none}
+.route-steps{margin:8px 0 6px;padding-inline-start:22px;display:grid;gap:7px;font-size:15px}
+.route-steps li::marker{color:var(--amber);font-family:var(--mono);font-size:12px}
+.task{margin-top:14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:16px 18px 12px}
+.task-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.task-h b{font-size:15.5px;font-weight:500;color:#fff}
+.task-h span{margin-inline-start:auto;font-size:11px;color:var(--txt-faint);white-space:nowrap}
+.task label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line-soft);font-size:14.5px;color:var(--txt);cursor:pointer}
+.task label:first-child{border-top:0}
+.task input{width:19px;height:19px;margin-top:3px;accent-color:var(--amber);flex:none;cursor:pointer}
+.task label:has(input:checked){color:var(--txt-faint);text-decoration:line-through}
+.task-foot{margin:8px 0 0;font-size:12.5px;color:var(--txt-faint)}
+.progress{padding:22px 0 6px}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:12px;color:var(--txt-dim);margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.progress-top b{color:var(--txt);font-weight:500}
+.bar2{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar2 div{height:100%;background:var(--amber);width:0;transition:width .3s ease}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px;border-bottom:1px solid var(--line-soft)}
+.quick a{font-family:var(--mono);font-size:12px;border:1px solid var(--line);color:var(--txt-dim);padding:6px 13px;border-radius:999px;transition:border-color .15s ease,color .15s ease}
+.quick a:hover{border-color:var(--amber-soft);color:var(--amber);text-decoration:none}
+
+/* ---------- שיעורים ---------- */
+.chap{margin:20px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chap:first-child{margin-top:4px}
+.chap .cn{font-size:10.5px;color:var(--amber);letter-spacing:.14em;border:1px solid var(--amber-soft);border-radius:2px;padding:2px 8px;white-space:nowrap}
+.chap h3{font-size:17px;flex:1;font-weight:500;min-width:160px}
+.chap .cs{font-size:11px;color:var(--txt-faint)}
+.unit{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px;transition:border-color .18s ease}
+.unit > div{min-width:0}
+.unit .st{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--txt-faint);font-family:var(--mono)}
+.unit.done .st{border-color:#3c5a44;color:var(--ok)}
+.unit.next{border-color:var(--amber-soft);background:linear-gradient(90deg,var(--amber-glow),transparent 60%),var(--panel)}
+.unit.next .st{border-color:var(--amber);color:var(--amber);background:var(--amber-glow)}
+.unit.locked{opacity:.55}
+.unit .ut{font-size:15px;color:#fff;line-height:1.4}
+.unit.done .ut{color:var(--txt-dim)}
+.unit.next .ut{font-weight:500}
+.unit .un{font-size:10.5px;color:var(--txt-faint);margin-inline-end:9px;display:inline-block;unicode-bidi:isolate}
+.unit .ud{font-size:12.5px;color:var(--txt-faint);margin-top:1px}
+.unit .ub{font-size:12.5px;color:var(--txt-dim);margin-top:4px;border-inline-start:2px solid var(--amber-soft);padding-inline-start:8px}
+.unit .ub b{color:var(--txt);font-weight:500}
+.unit .right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.unit .um{font-size:11px;color:var(--txt-faint);white-space:nowrap}
+.unit a.go{font-family:var(--mono);font-size:12px;border:1px solid var(--line);color:var(--txt-dim);padding:6px 13px;border-radius:var(--radius);white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+.unit.next a.go{border-color:var(--amber-soft);color:var(--amber);background:var(--amber-glow)}
+.unit a.go:hover{border-color:var(--amber);color:var(--amber);text-decoration:none}
+
+/* ---------- פאנלים מתקפלים ---------- */
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);margin-bottom:12px;transition:border-color .18s ease}
+.panel[open]{border-color:var(--amber-soft)}
+.panel > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;font-size:16px;color:#fff;font-weight:400}
+.panel > summary::-webkit-details-marker{display:none}
+.panel > summary::before{content:"+";font-family:var(--mono);color:var(--amber);width:24px;height:24px;border:1px solid var(--amber-soft);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none;background:var(--bg)}
+.panel[open] > summary::before{content:"−"}
+.panel > summary .ps{color:var(--txt-faint);font-size:12.5px;margin-inline-start:auto;font-family:var(--mono);letter-spacing:.02em;text-align:left}
+.panel > .pb{padding:6px 18px 20px;border-top:1px solid var(--line-soft)}
+.pb-sub{color:var(--txt-dim);font-size:14px;margin:10px 0 16px}
+
+/* ---------- התוצרים שלי ---------- */
+.deliv{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.deliv li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--line);background:var(--bg-2);border-radius:var(--radius);padding:10px 13px}
+.deliv li > div{min-width:0}
+.deliv .dn{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:.1em;border:1px solid var(--amber-soft);border-radius:2px;padding:2px 7px;white-space:nowrap;margin-top:3px}
+.deliv .dt{font-size:14.5px;color:#fff}
+.deliv .dd{font-size:12.5px;color:var(--txt-faint)}
+.deliv li.pending{opacity:.6}
+
+@media (max-width:600px){
+  body{font-size:15.5px}
+  .hdr{padding-top:12px;padding-bottom:12px;gap:10px}
+  .hdr-btns{width:100%;order:3}
+  .zoom-btn{flex:1;justify-content:center}
+  .hdr-name{margin-inline-start:auto}
+  section{padding:34px 0}
+  .prompts{grid-template-columns:1fr}
+  .unit{grid-template-columns:24px 1fr}
+  .unit .right{grid-column:2;justify-content:flex-start;margin-top:4px}
+  .panel > summary .ps{display:none}
+  .panel > .pb{padding:6px 14px 18px}
+  .safety{padding:16px 14px 14px}
+  .tbl th,.tbl td{padding:8px 9px}
+  .tbl td:first-child{white-space:normal}
+  .tbl.keys td:first-child{min-width:96px}
+  .tbl.keys kbd{font-size:11px;padding:1px 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+
+<header>
+  <div class="wrap hdr">
+    <div class="brand"><b>AI Lab</b> · שיעורים פרטיים</div>
+    <div class="hdr-name">מיקי</div>
+    <div class="hdr-btns">
+    <a class="zoom-btn" href="https://us06web.zoom.us/j/8186142816?pwd=VEtXYVh3Z3IwZWhrZHYvWm5hYWlKQT09" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+      כניסה לשיעור בזום
+    </a>
+    <a class="zoom-btn rec-btn" href="recordings.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 14.5v-9l7 4.5-7 4.5z"/></svg>
+      הקלטות השיעורים
+    </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ====== ברוך הבא ====== -->
+  <section class="welcome" id="top">
+    <div class="kicker mono">הפורטל האישי שלך</div>
+    <h1>שלום מיקי</h1>
+    <p>כל מה שצריך לשיעורים נמצא בדף הזה. מתחילים תמיד מכאן: מה המפגש הבא, ומה להכין לקראתו. קודם דברים קטנים, אחר כך גדולים. הקצב לפיך.</p>
+    <div class="w-grid">
+      <a class="w-card primary" id="w-next" href="#lessons"><span class="w-tag" id="w-next-tag">המפגש הבא</span><b id="w-next-title">…</b><span class="sub" id="w-next-sub">פתח ←</span><span class="w-where" id="w-next-where" hidden></span></a>
+      <a class="w-card" href="questionnaire.html"><span class="w-tag">כעשר דקות</span><b>שאלון היכרות</b><span class="sub">ממלאים לפני או אחרי מפגש 0</span></a>
+      <a class="w-card" href="https://us06web.zoom.us/j/8186142816?pwd=VEtXYVh3Z3IwZWhrZHYvWm5hYWlKQT09" target="_blank" rel="noopener"><span class="w-tag">כל המפגשים</span><b>כניסה לזום</b><span class="sub">אותו חדר, תמיד</span></a>
+      <a class="w-card" href="recordings.html"><span class="w-tag">לצפייה חוזרת</span><b>הקלטות השיעורים</b><span class="sub">כל שיעור בזום, אחרי השיעור</span></a>
+    </div>
+    <div class="task">
+      <div class="task-h"><b id="task-title">המשימה שלך עד השיעור הבא</b><span id="task-count" class="mono"></span></div>
+      <div id="task-list"></div>
+      <p class="task-foot" id="task-foot">כמה דקות, לא יותר. הסימונים נשמרים במחשב הזה.</p>
+    </div>
+  </section>
+
+  <div class="progress">
+    <div class="progress-top">
+      <span><b id="prog-done">0</b> מתוך <b id="prog-total">4</b> שיעורים</span>
+      <span id="prog-label"></span>
+    </div>
+    <div class="bar2" aria-hidden="true"><div id="prog-fill"></div></div>
+  </div>
+
+  <nav class="quick" aria-label="קפיצה מהירה">
+    <a href="#lessons">מהלך השיעורים</a><a href="#mine">התוצרים שלי</a><a href="#words">המילים שלנו</a><a href="#prompts">ספריית הבקשות</a><a href="#safety">כללי עבודה בטוחה</a><a href="#route">איך נכנסים ל-Claude</a><a href="#keys">קיצורי מקלדת</a>
+  </nav>
+
+  <!-- ====== שיעורים ====== -->
+  <section id="lessons">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>מהלך השיעורים</h2></div>
+    <p class="sec-sub">מתחילים במפגש פתיחה בזום: עושים סדר בעולם ה-AI, מי נגד מי, ומכירים את Claude. אחריו ארבעה שיעורים בזום, כשעה כל אחד. בשיעורים אתה משתף מסך ועושה בעצמך, ואני לידך. בכל שיעור יוצא דבר אחד שנשאר אצלך.</p>
+    <div id="units"></div>
+    <p class="m-warn"><b>ומה אחרי ארבעת השיעורים?</b> אפשר להמשיך, לפי מה שיעניין אותך. את זה מחליטים ביחד בשיעור הרביעי. הקורסים המוקלטים של AI Lab יצורפו כתוספת, כשיהיו מוכנים.</p>
+  </section>
+
+  <!-- ====== ארגז הכלים ====== -->
+  <section id="toolbox">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>ארגז הכלים</h2></div>
+    <p class="sec-sub">דברים שחוזרים אליהם. לוחצים על כותרת כדי לפתוח ולסגור.</p>
+
+    <details class="panel" id="mine">
+      <summary>התוצרים שלי<span class="ps">מה נשאר אצלך, שיעור אחרי שיעור</span></summary>
+      <div class="pb">
+        <p class="pb-sub">בכל שיעור יוצא משהו אמיתי שנשאר אצלך: שיחה שמורה ב-Claude, מייל שנשלח, או קובץ שהורדת. מה שעוד לפנינו מופיע כאן בצבע חיוור.</p>
+        <ul class="deliv" id="deliv"></ul>
+      </div>
+    </details>
+
+    <details class="panel" id="words">
+      <summary>המילים שלנו<span class="ps">מילון קצר · מילה אחת לכל דבר</span></summary>
+      <div class="pb">
+        <p class="pb-sub">מילה חדשה מוסברת כאן במשפט אחד. ליד כל מילה כתוב באיזה מפגש היא מגיעה.</p>
+        <div class="scroll"><table class="tbl">
+          <tr><th>אצלנו אומרים</th><th>בממשק כתוב, בערך</th><th>מה זה</th></tr>
+          <tr class="grp"><td colspan="3">הזום</td></tr>
+          <tr><td>חדר הזום</td><td class="ltr-cell">Zoom</td><td>המקום שבו נפגשים. נכנסים מהכפתור "כניסה לשיעור בזום" שבראש הדף הזה (מפגש 0)</td></tr>
+          <tr><td>שיתוף מסך</td><td class="ltr-cell">Share Screen</td><td>אני רואה את המסך שלך, כדי ללוות אותך. אתה מתחיל את השיתוף ואתה מפסיק אותו (מפגש 0)</td></tr>
+          <tr><td>השתקה</td><td class="ltr-cell">Mute</td><td>כפתור המיקרופון בזום. כשיש עליו קו, לא שומעים אותך (מפגש 0)</td></tr>
+          <tr class="grp"><td colspan="3">מי נגד מי</td></tr>
+          <tr><td>מודל שפה</td><td class="ltr-cell">LLM</td><td>הסוג של AI שכותבים לו והוא עונה בכתב. כשאומרים "AI", בדרך כלל מתכוונים לזה (מפגש 0)</td></tr>
+          <tr><td>Claude</td><td class="ltr-cell">Anthropic</td><td>כתיבה, ניתוח מסמכים ארוכים ובנייה. הכלי הראשי שלנו (מפגש 0)</td></tr>
+          <tr><td>Gemini</td><td class="ltr-cell">Google</td><td>מחובר לשירותי גוגל, ולמידע עדכני מהאינטרנט (מפגש 0)</td></tr>
+          <tr><td>Grok</td><td class="ltr-cell">xAI</td><td>מחובר לרשת X, ורואה מה מדברים עליו עכשיו (מפגש 0)</td></tr>
+          <tr><td>ChatGPT</td><td class="ltr-cell">OpenAI</td><td>הכי מוכר. כלי מאותו סוג כמו Claude (מפגש 0)</td></tr>
+          <tr class="grp"><td colspan="3">Claude</td></tr>
+          <tr><td>האתר של Claude</td><td class="ltr-cell">claude.ai</td><td>Claude הוא עוזר שכותבים לו בעברית רגילה. נכנסים אליו מהדפדפן, כמו לכל אתר (מפגש 0)</td></tr>
+          <tr><td>סימנייה</td><td class="ltr-cell">Bookmark</td><td>קיצור דרך לאתר, בשורה העליונה של הדפדפן. לחיצה אחת ואתה ב-Claude (מפגש 0)</td></tr>
+          <tr><td>בקשה</td><td class="ltr-cell">Prompt</td><td>מה שכותבים ל-Claude. בקשה טובה: מי אני, מה אני צריך, באיזו צורה אני רוצה את התשובה (שיעור 1)</td></tr>
+          <tr><td>שיחה</td><td class="ltr-cell">Chat</td><td>רצף של בקשות ותשובות על נושא אחד. אפשר להמשיך אותה, ולחזור אליה גם מחר (שיעור 1)</td></tr>
+          <tr><td>שיחה חדשה</td><td class="ltr-cell">New chat</td><td>דף חדש ונקי. נושא חדש, שיחה חדשה (שיעור 1)</td></tr>
+          <tr><td>לצרף קובץ</td><td class="ltr-cell">+</td><td>הכפתור עם הפלוס ליד שורת הכתיבה. דרכו מעלים PDF, תמונה או צילום מסך (שיעור 2)</td></tr>
+          <tr><td>צילום מסך</td><td class="ltr-cell">Screenshot</td><td>תמונה של מה שרואים עכשיו על המסך. אפשר לצרף אותה לבקשה (שיעור 2)</td></tr>
+          <tr><td>טיוטה</td><td>אצלנו בלבד</td><td>מה ש-Claude ניסח ואתה עוד לא שלחת. קוראים, מתקנים, ורק אז שולחים (שיעור 3)</td></tr>
+          <tr><td>טון</td><td>אצלנו בלבד</td><td>איך המייל נשמע: רשמי, ענייני או חם. קצר או מפורט (שיעור 3)</td></tr>
+          <tr><td>החלון בצד</td><td class="ltr-cell">Artifact</td><td>כש-Claude בונה מצגת או מסמך, הם נפתחים בחלון בצד המסך, ליד השיחה (שיעור 4)</td></tr>
+          <tr><td>פרויקט</td><td class="ltr-cell">Project</td><td>מקום קבוע ב-Claude לנושא אחד, עם הוראות קבועות, כדי שלא תסביר כל פעם מחדש (שיעור 4)</td></tr>
+          <tr><td>הוראות קבועות</td><td class="ltr-cell">Instructions</td><td>כמה שורות על מי אתה ואיך אתה עובד. Claude קורא אותן בכל שיחה בפרויקט (שיעור 4)</td></tr>
+        </table></div>
+        <p class="m-warn"><b>הערה:</b> שמות הכפתורים בממשק משתנים מדי פעם. אם משהו נקרא אחרת ממה שכתוב כאן, זה כנראה אותו דבר. אל תיתקע על זה.</p>
+      </div>
+    </details>
+
+    <details class="panel" id="prompts">
+      <summary>ספריית הבקשות<span class="ps">בקשות לכל שיעור · כפתור העתקה</span></summary>
+      <div class="pb">
+        <p class="pb-sub">מעתיקים, מדביקים בשיחה חדשה ב-Claude, ומחליפים את מה שבסוגריים המרובעים. במקום שם של אדם כותבים תפקיד: "הקבלן", "המפקח", "הספק".</p>
+        <div class="pfilter" id="pfilter" role="group" aria-label="סינון לפי שיעור"></div>
+        <div class="prompts" id="prompt-grid"></div>
+      </div>
+    </details>
+
+    <details class="panel" id="safety">
+      <summary>כללי עבודה בטוחה<span class="ps">מה מעלים ומה לא · הוא מנסח, אתה שולח</span></summary>
+      <div class="pb">
+        <p class="pb-sub">לפני שמדביקים או מעלים משהו לשיחה, שואלים: באיזה צבע זה? על זה נדבר בשיעור 2.</p>
+        <div class="lights">
+          <div class="light g"><span class="lt">ירוק · אפשר</span><b>מה שהיית מראה לכל אחד</b><ul>
+            <li>נקודות שכתבת בעצמך למייל או למסמך</li>
+            <li>שאלה כללית על נושא מקצועי</li>
+            <li>לוח זמנים או רשימת שלבים, בלי שמות של אנשים</li>
+          </ul></div>
+          <div class="light y"><span class="lt">צהוב · רק בלי פרטים מזהים</span><b>חומר עבודה</b><ul>
+            <li>מייל שקיבלת, אחרי שמחקת שם, טלפון וכתובת מייל</li>
+            <li>פרוטוקול ישיבה, עם תפקידים במקום שמות</li>
+            <li>מסמך עם סכומים: רק אם באמת צריך אותם לשאלה</li>
+          </ul></div>
+          <div class="light r"><span class="lt">אדום · לא מעלים</span><b>לא נכנס לשיחה</b><ul>
+            <li>מסמכים עם פרטים אישיים של אנשים</li>
+            <li>סיסמאות וקודי אימות</li>
+            <li>פרטי בנק ואשראי</li>
+          </ul></div>
+        </div>
+        <div class="safety">
+          <ul class="rules">
+            <li class="pos">הוא מנסח, אתה שולח. קוראים כל מילה לפני ששולחים.</li>
+            <li class="pos">בודקים עובדות, מספרים ותאריכים. Claude יכול לטעות, וגם לטעות בביטחון מלא.</li>
+            <li class="pos">שואלים "איפה זה כתוב?", ובודקים בעצמך במסמך.</li>
+            <li>Claude לא מחליף מהנדס, יועץ או עורך דין. הוא עוזר להבין ולנסח, לא מחליט.</li>
+            <li>בתוכניות שרטוט הוא יכול לפספס מידות. מידה שחשובה לך בודקים בתוכנית עצמה.</li>
+            <li>סיסמאות וקודי אימות לא מדביקים בשיחה ולא שולחים לאף אחד. גם לא לי.</li>
+            <li class="pos">בספק? לא מעלים, ושואלים אותי בוואטסאפ או בשיעור.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="panel" id="route">
+      <summary>איך נכנסים ל-Claude<span class="ps">כל פעם אותו דבר</span></summary>
+      <div class="pb">
+        <p class="pb-sub">מהמחשב פתוח ועד בקשה ראשונה. את זה עושים ביחד במפגש 0, וחוזרים על זה בתחילת שיעור 1.</p>
+        <div class="task" style="margin-top:0">
+          <div class="task-h"><b>ככה נכנסים</b><span class="mono">4 צעדים</span></div>
+          <ol class="route-steps">
+            <li>פותחים את <b>הדפדפן</b>, התוכנה שבה אתה גולש באינטרנט</li>
+            <li>לוחצים על <b>הסימנייה של Claude</b> בשורה העליונה. אין סימנייה? מקלידים בשורת הכתובת <b class="ltr">claude.ai</b></li>
+            <li>לוחצים על הכפתור של <b>שיחה חדשה</b>, בראש הרשימה שבצד המסך</li>
+            <li>כותבים את הבקשה ב<b>שורת הכתיבה</b> שבאמצע או בתחתית המסך, ולוחצים <kbd>Enter</kbd></li>
+          </ol>
+          <p class="task-foot">אם האתר מבקש להתחבר מחדש: מקלידים את המייל שאיתו נרשמת, ומקבלים אליו קוד.</p>
+        </div>
+        <p class="m-warn"><b>כלל אצבע:</b> נושא חדש, שיחה חדשה. ממשיכים באותה שיחה רק כשזה אותו נושא.</p>
+        <p class="m-warn"><b>Claude בטלפון:</b> יש גם אפליקציה, עם אותו חשבון ואותן שיחות. בשיעורים עובדים בדפדפן במחשב.</p>
+      </div>
+    </details>
+
+    <details class="panel" id="keys">
+      <summary>קיצורי מקלדת<span class="ps">בווינדוס ובמק</span></summary>
+      <div class="pb">
+        <p class="pb-sub">לא חייבים לזכור. מה שנצטרך נתרגל בשיעור. לוחצים ומחזיקים את המקש הראשון, ואז את השני.</p>
+        <div class="scroll"><table class="tbl keys">
+          <tr><th>מה עושים</th><th>בווינדוס</th><th>במק</th></tr>
+          <tr><td>להעתיק / להדביק</td><td><kbd>Ctrl C</kbd> <kbd>Ctrl V</kbd></td><td><kbd>⌘ C</kbd> <kbd>⌘ V</kbd></td></tr>
+          <tr><td>לסמן הכל</td><td><kbd>Ctrl A</kbd></td><td><kbd>⌘ A</kbd></td></tr>
+          <tr><td>לבטל פעולה</td><td><kbd>Ctrl Z</kbd></td><td><kbd>⌘ Z</kbd></td></tr>
+          <tr><td>לחפש מילה בדף</td><td><kbd>Ctrl F</kbd></td><td><kbd>⌘ F</kbd></td></tr>
+          <tr><td>צילום של חלק מהמסך</td><td><kbd>Win Shift S</kbd></td><td><kbd>⌘ Shift 4</kbd></td></tr>
+          <tr><td>שורה חדשה בלי לשלוח</td><td><kbd>Shift Enter</kbd></td><td><kbd>Shift Enter</kbd></td></tr>
+        </table></div>
+        <p class="m-warn"><b>איזה מחשב יש לי?</b> אם במקלדת יש מקש עם סמל של חלון, זה ווינדוס. אם יש מקש <kbd>⌘</kbd>, זה מק.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <span>AI Lab · מאיר לביא</span>
+    <a href="https://ai-lab.co.il" target="_blank" rel="noopener">ai-lab.co.il</a>
+  </footer>
+
+</main>
+</div>
+
+<script src="recordings.js"></script>
+<script>
+/* ============================================================
+   הגדרות: כאן משנים
+   ============================================================ */
+const CURRENT_LESSON = 0;   // 0 = מפגש הפתיחה. 1 עד 4 = השיעור הבא. כל מה שלפניו נחשב "הושלם". 5 = הכל הושלם.
+/* תאריכי המפגשים. כשנקבע תאריך מוסיפים, למשל: { 0:"שלישי · 19:00", 1:"ראשון · 19:00" } */
+const DATES = {};
+
+const LETTERS = ["", "א", "ב"];
+const PARTS = {
+  1: { t:"מדברים ומבינים",  s:"שיעורים 1 ו-2" },
+  2: { t:"כותבים ובונים",   s:"שיעורים 3 ו-4" },
+};
+/* מפגש 0: שיעור הפתיחה, בזום. */
+const LESSON0 = {
+  t:"מפגש 0: מי נגד מי, ומה זה Claude",
+  d:"בדיקת זום ושיתוף מסך · מפת השחקנים: Claude, Gemini, Grok ו-ChatGPT · איזה כלי לאיזו משימה · מה זה Claude, ומה הוא לא",
+  b:"פותחים חשבון ב-claude.ai, שומרים אותו כסימנייה, ושולחים בקשה ראשונה אחת",
+  where:"בזום",
+  href:"lesson-0.html"
+};
+const LESSONS = [
+  { p:1, t:"מדברים עם Claude",                 d:"עוזר שכותבים לו בעברית רגילה · לא מחפשים, מבקשים · סיור במסך · בקשה טובה · לתקן במקום להתחיל מחדש · מתי הוא טועה", b:"שלוש בקשות על דברים אמיתיים מהשבוע שלך, ודף \"הבקשות שלי\" להדבקה", href:"lesson-1.html" },
+  { p:1, t:"לקרוא ולהבין מסמכים ותוכניות",     d:"מעלים PDF, תמונה או צילום מסך · סיכום בחצי עמוד · שאלות על המסמך · תוכנית עבודה: שלבים, מה תלוי במה, מה חסר · \"איפה זה כתוב?\" · מה לא מעלים", b:"סיכום בעמוד אחד של מסמך אמיתי שלך, ורשימת שאלות פתוחות ממנו", href:"lesson-2.html" },
+  { p:2, t:"לכתוב מיילים ומסמכים",             d:"מנקודות למייל · תשובה למייל שהתקבל · כיוונון טון · סיכום פגישה, רשימת משימות, מכתב לספק · הוא מנסח, אתה שולח", b:"שני מיילים אמיתיים ששלחת, ותבנית \"סיכום פגישה\"", href:"lesson-3.html" },
+  { p:2, t:"מצגת, עוזר קבוע, ומה הלאה",        d:"מצגת של חמישה שקפים מתוך מסמך או רעיון · תיקון שקף אחרי שקף · פרויקט עם הוראות קבועות · מה עשינו, ומה אפשר ללמוד בהמשך", b:"מצגת של חמישה שקפים, ופרויקט קבוע אחד עם ההוראות שלך", href:"lesson-4.html" },
+];
+
+/* מה להכין עד מפגש 0. אותה רשימה ובאותו סדר כמו ב-lesson-0.html, כדי שהסימונים יהיו משותפים. */
+const PREP = [
+  "מחשב עם מצלמה ומיקרופון, מחובר לחשמל",
+  "הטלפון לידך, לקוד אימות",
+  "המייל שאיתו נרשמים ל-Claude, פתוח וזמין"
+];
+/* המשימה עד השיעור הבא, לפי מספר השיעור הנוכחי. למשל: { 2:["...","..."] } */
+const TASKS = {
+  1: [
+    "מילאתי את שאלון ההיכרות ושלחתי למאיר בוואטסאפ",
+    "שלחתי למאיר 2 עד 3 ימים ושעות שנוחים לי לשיעורים",
+    "נכנסתי ל-Claude מהסימנייה, לבד, ושלחתי בקשה אחת",
+    "רשמתי לעצמי שלושה דברים אמיתיים מהשבוע, שנעבוד עליהם בשיעור"
+  ]
+};
+
+/* התוצרים שלי, לפי שיעור */
+const DELIV = [
+  { n:0, t:"מפת השחקנים בראש",              d:"מי נגד מי בעולם ה-AI, ואיזה כלי מתאים לאיזו משימה" },
+  { n:0, t:"חשבון ב-Claude וסימנייה",        d:"נכנסים בלחיצה אחת, והבקשה הראשונה כבר נשלחה" },
+  { n:1, t:"שלוש בקשות אמיתיות",             d:"על דברים מהשבוע שלך, שמורות בשיחות ב-Claude" },
+  { n:1, t:"דף \"הבקשות שלי\"",              d:"בקשות מוכנות להדבקה, בניסוח שלך" },
+  { n:2, t:"סיכום מסמך בעמוד אחד",           d:"ממסמך עבודה אמיתי שלך" },
+  { n:2, t:"רשימת שאלות פתוחות",             d:"מה חסר במסמך, ומה צריך לברר" },
+  { n:3, t:"שני מיילים אמיתיים",             d:"Claude ניסח, אתה קראת, תיקנת ושלחת" },
+  { n:3, t:"תבנית \"סיכום פגישה\"",          d:"מדביקים נקודות, מקבלים סיכום מסודר" },
+  { n:4, t:"מצגת של חמישה שקפים",            d:"מתוך מסמך או רעיון שלך" },
+  { n:4, t:"פרויקט קבוע אחד",                d:"עם ההוראות שלך: מי אתה ואיך אתה עובד" },
+];
+
+(function () {
+  const pad = n => String(n).padStart(2, "0");
+  const REC = window.RECORDINGS || {};
+  const TOTAL = LESSONS.length;
+  const DONE = Math.max(0, Math.min(CURRENT_LESSON - 1, TOTAL));
+  const box = document.getElementById("units");
+
+  /* מפגש 0 */
+  function row0() {
+    const st = CURRENT_LESSON === 0 ? "next" : "done";
+    const r = document.createElement("div"); r.className = "unit " + st;
+    r.innerHTML =
+      `<span class="st">${st === "done" ? "✓" : "◆"}</span>` +
+      `<div><div class="ut"><span class="un mono">00</span>${LESSON0.t}</div><div class="ud">${LESSON0.d}</div><div class="ub"><b>${st === "done" ? "מה עשינו" : "מה עושים"}:</b> ${LESSON0.b}</div></div>` +
+      `<div class="right">${DATES[0] ? `<span class="um mono">${DATES[0]}</span>` : ""}<span class="um">${LESSON0.where}</span>` +
+      (REC[0] ? `<a class="go rec" href="recordings.html#l0">הקלטה</a>` : "") +
+      `<a class="go" href="${LESSON0.href}">${st === "next" ? "פתח את המפגש" : "פתח"}</a>` +
+      `</div>`;
+    return r;
+  }
+
+  let part = 0;
+  LESSONS.forEach((u, i) => {
+    const n = i + 1;
+    if (u.p !== part) {
+      part = u.p;
+      const done = LESSONS.filter((x, k) => x.p === part && k < DONE).length;
+      const total = LESSONS.filter(x => x.p === part).length;
+      const h = document.createElement("div"); h.className = "chap";
+      h.innerHTML = `<span class="cn mono">חלק ${LETTERS[part]}</span><h3>${PARTS[part].t}</h3><span class="cs mono">${PARTS[part].s} · ${done}/${total}</span>`;
+      box.appendChild(h);
+      if (part === 1) box.appendChild(row0());
+    }
+    const st = n <= DONE ? "done" : n === CURRENT_LESSON ? "next" : "locked";
+    const row = document.createElement("div"); row.className = "unit " + st;
+    const date = DATES[n] ? `<span class="um mono">${DATES[n]}</span>` : "";
+    row.innerHTML =
+      `<span class="st">${st === "done" ? "✓" : st === "next" ? "◆" : ""}</span>` +
+      `<div><div class="ut"><span class="un mono">${pad(n)}</span>${u.t}</div><div class="ud">${u.d}</div><div class="ub"><b>מה נשאר אצלך:</b> ${u.b}</div></div>` +
+      `<div class="right">${date}` +
+      (REC[n] ? `<a class="go rec" href="recordings.html#l${n}">הקלטה</a>` : "") +
+      (u.href ? `<a class="go" href="${u.href}">${st === "next" ? "פתח את השיעור" : "פתח"}</a>` : `<span class="um mono">בהכנה</span>`) +
+      `</div>`;
+    box.appendChild(row);
+  });
+
+  /* פס ההתקדמות */
+  document.getElementById("prog-done").textContent = DONE;
+  document.getElementById("prog-total").textContent = TOTAL;
+  document.getElementById("prog-fill").style.width = (DONE / TOTAL * 100) + "%";
+  const label = document.getElementById("prog-label");
+  if (CURRENT_LESSON === 0) label.textContent = "עכשיו: מפגש 0 · שיעור הפתיחה";
+  else if (DONE >= TOTAL) label.textContent = "ארבעת השיעורים הושלמו";
+  else { const cp = LESSONS[CURRENT_LESSON - 1].p; label.textContent = `עכשיו בחלק ${LETTERS[cp]} · ${PARTS[cp].t}`; }
+
+  /* כרטיס "המפגש הבא" */
+  const tag = document.getElementById("w-next-tag"), title = document.getElementById("w-next-title"),
+        sub = document.getElementById("w-next-sub"), card = document.getElementById("w-next"),
+        where = document.getElementById("w-next-where");
+  if (CURRENT_LESSON === 0) {
+    tag.textContent = "המפגש הבא · 00" + (DATES[0] ? ` · ${DATES[0]}` : "");
+    title.textContent = LESSON0.t;
+    sub.textContent = "פתח את דף המפגש ←";
+    where.textContent = LESSON0.where; where.hidden = false;
+    card.href = LESSON0.href;
+  } else if (CURRENT_LESSON <= TOTAL) {
+    const nu = LESSONS[CURRENT_LESSON - 1];
+    tag.textContent = `השיעור הבא · ${pad(CURRENT_LESSON)}` + (DATES[CURRENT_LESSON] ? ` · ${DATES[CURRENT_LESSON]}` : "");
+    title.textContent = nu.t;
+    sub.textContent = nu.href ? "פתח את השיעור ←" : "נפתח ביום השיעור";
+    where.textContent = "בזום, בחדר הקבוע"; where.hidden = false;
+    card.href = nu.href || "#lessons";
+  } else {
+    tag.textContent = "סיימנו";
+    title.textContent = "ארבעת השיעורים הושלמו";
+    sub.textContent = "את ההמשך קובעים ביחד, לפי מה שיעניין אותך";
+    card.href = "#mine";
+  }
+
+  /* מה להכין / המשימה */
+  const list = document.getElementById("task-list"), count = document.getElementById("task-count");
+  const items = CURRENT_LESSON === 0 ? PREP : (TASKS[CURRENT_LESSON] || []);
+  if (CURRENT_LESSON === 0) {
+    document.getElementById("task-title").textContent = "מה להכין עד המפגש";
+    document.getElementById("task-foot").textContent = "לא צריך להכין שום דבר אחר, וגם לא לפתוח חשבון לבד. את זה עושים ביחד, בסוף המפגש. עוד לא שלחת לי ימים ושעות שנוחים לך? אפשר בשאלון או בוואטסאפ. הסימונים נשמרים במחשב הזה.";
+  }
+  const key = "miki2-tasks-l" + CURRENT_LESSON;
+  let saved = []; try { saved = JSON.parse(localStorage.getItem(key) || "[]") || []; } catch (e) { saved = []; }
+  if (!items.length) { list.closest(".task").style.display = "none"; }
+  items.forEach((t, i) => {
+    const l = document.createElement("label"), c = document.createElement("input");
+    c.type = "checkbox"; c.checked = !!saved[i];
+    c.addEventListener("change", () => { saved[i] = c.checked; try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {} upd(); });
+    l.appendChild(c); l.appendChild(document.createTextNode(t)); list.appendChild(l);
+  });
+  function upd(){ const d = items.filter((_, i) => saved[i]).length; count.textContent = d === items.length ? "הכל מוכן ✓" : d + " / " + items.length; }
+  if (items.length) upd();
+
+  /* התוצרים שלי */
+  const dl = document.getElementById("deliv");
+  DELIV.forEach(x => {
+    const li = document.createElement("li");
+    if (x.n >= CURRENT_LESSON) li.className = "pending";
+    li.innerHTML = `<span class="dn">${x.n === 0 ? "מפגש 00" : "שיעור " + pad(x.n)}</span><div><div class="dt">${x.t}</div><div class="dd">${x.d}</div></div>`;
+    dl.appendChild(li);
+  });
+})();
+
+/* קישור לפאנל מקופל פותח אותו */
+function openTarget() {
+  const el = document.getElementById(location.hash.slice(1));
+  if (el && el.tagName === "DETAILS") el.open = true;
+}
+window.addEventListener("hashchange", openTarget); openTarget();
+
+/* ---------- ספריית הבקשות ---------- */
+/* l = מספר השיעור (0 = מפגש הפתיחה). מה שבסוגריים מרובעים מחליפים. */
+const PROMPTS = [
+{ l:0, title:"הבקשה הראשונה שלי",
+  text:`אני מתחיל היום לעבוד איתך. אני עובד בתחום הבנייה, עם תוכניות עבודה, מסמכים, פגישות ומיילים. תסביר לי בחמש שורות, בעברית פשוטה ובלי מונחים טכניים, במה אתה יכול לעזור לי בעבודה.` },
+{ l:0, title:"איזה כלי למה?",
+  text:`אני מתחיל ללמוד לעבוד עם AI. תסביר לי בטבלה קצרה ובעברית פשוטה מה ההבדל בין Claude, Gemini, Grok ו-ChatGPT, ולאיזו משימה כל אחד מתאים. אם אתה לא בטוח במשהו, תגיד.` },
+{ l:0, title:"תן לי דוגמה",
+  text:`תן לי דוגמה אחת קצרה לבקשה שכדאי לי לנסות, ותסביר למה.` },
+
+{ l:1, title:"בקשה טובה: מי אני, מה אני צריך, באיזו צורה",
+  text:`מי אני: [תפקיד ותחום, בשורה אחת].
+מה אני צריך: [מה צריך לצאת בסוף].
+באיזו צורה: [למשל: חמש נקודות קצרות / טבלה / פסקה אחת].
+אם חסר לך משהו כדי לעשות את זה טוב, תשאל אותי לפני שאתה מתחיל.` },
+{ l:1, title:"לתקן במקום להתחיל מחדש",
+  text:`זה טוב, אבל [מה לשנות, למשל: קצר יותר / פשוט יותר / תן דוגמה]. את השאר תשאיר כמו שהוא.` },
+{ l:1, title:"כמה אתה בטוח?",
+  text:`בתשובה האחרונה שלך, מה עובדה שאתה בטוח בה, ומה הערכה שכדאי לי לבדוק? תסמן לי מספרים ותאריכים שצריך לאמת.` },
+{ l:1, title:"דף \"הבקשות שלי\"",
+  text:`מתוך השיחה הזאת, תכין לי דף קצר בשם "הבקשות שלי": שלוש בקשות שעבדו לי טוב, מנוסחות כך שאוכל להעתיק ולהשתמש בהן שוב. מה שמשתנה מפעם לפעם תשים בסוגריים מרובעים.` },
+
+{ l:2, title:"סיכום מסמך בחצי עמוד",
+  text:`צירפתי מסמך. תסכם אותו בחצי עמוד, בעברית פשוטה: מה עיקר הדברים, מה דורש ממני החלטה או פעולה, ואילו תאריכים חשובים מופיעים בו.` },
+{ l:2, title:"תוכנית עבודה: שלבים, תלויות, מה חסר",
+  text:`צירפתי תוכנית עבודה (לוח זמנים). תסדר לי בטבלה: מה השלבים, מה תלוי במה, ומה חסר או לא ברור. אם אתה לא מצליח לקרוא חלק מהמסמך, תגיד את זה במקום לנחש.` },
+{ l:2, title:"איפה זה כתוב?",
+  text:`איפה במסמך כתוב מה שאמרת על [הנושא]? תצטט לי את המשפט המדויק ותגיד באיזה עמוד או סעיף הוא נמצא, כדי שאבדוק בעצמי.` },
+{ l:2, title:"שאלות פתוחות מהמסמך",
+  text:`לפי המסמך שצירפתי, תכין רשימה של שאלות פתוחות: מה לא כתוב בו ושכדאי לי לברר. לכל שאלה תכתוב את מי כדאי לשאול (לפי תפקיד, לא לפי שם).` },
+
+{ l:3, title:"מנקודות למייל",
+  text:`כתוב מייל ל[תפקיד, למשל: קבלן משנה]. הנקודות שלי:
+[נקודה 1]
+[נקודה 2]
+[נקודה 3]
+הטון: [רשמי / ענייני / חם]. קצר, בלי פתיחות ארוכות. במקום שם תכתוב [שם].` },
+{ l:3, title:"תשובה למייל שהתקבל",
+  text:`קיבלתי את המייל הזה (מחקתי שמות ופרטים): [מדביקים את המייל]
+תסכם לי בשתי שורות מה מבקשים ממני, ואז תכתוב טיוטת תשובה. מה אני רוצה לענות: [הנקודות שלי].` },
+{ l:3, title:"לכוון את הטון",
+  text:`אותו מייל, אבל [רשמי יותר / חם יותר / קצר יותר]. את התוכן אל תשנה.` },
+{ l:3, title:"תבנית: סיכום פגישה",
+  text:`אלה הנקודות שרשמתי בפגישה, בלי סדר: [מדביקים את הנקודות]
+תהפוך אותן לסיכום פגישה מסודר: מה סוכם, רשימת משימות (מה, מי לפי תפקיד, עד מתי), ומה נשאר פתוח. אל תוסיף דברים שלא כתבתי.` },
+
+{ l:4, title:"מצגת של חמישה שקפים",
+  text:`בנה לי מצגת של חמישה שקפים על [הנושא], מתוך [המסמך שצירפתי / הרעיון הזה: ...]. בכל שקף כותרת ועד שלוש נקודות קצרות. בעברית, מימין לשמאל. תציג אותה כך שאוכל לראות אותה ליד השיחה.` },
+{ l:4, title:"תיקון שקף אחד",
+  text:`בשקף [מספר], תשנה רק דבר אחד: [מה לשנות]. אל תיגע בשאר השקפים.` },
+{ l:4, title:"ההוראות הקבועות שלי",
+  text:`אני רוצה לכתוב הוראות קבועות לפרויקט, כדי שלא אצטרך להסביר כל פעם מחדש מי אני. תשאל אותי חמש שאלות קצרות, אחת בכל פעם, על התפקיד שלי, על סוג המסמכים שאני עובד איתם, ועל איך אני אוהב לקבל תשובות. בסוף תכתוב מהתשובות הוראות של עד עשר שורות, בלי שם החברה ובלי שמות של אנשים.` },
+];
+
+(function () {
+  const grid = document.getElementById("prompt-grid");
+  const bar = document.getElementById("pfilter");
+  const label = l => l === 0 ? "מפגש 0" : "שיעור " + l;
+  const cards = [];
+  PROMPTS.forEach(function (p, i) {
+    const card = document.createElement("article");
+    card.className = "prompt";
+    card.dataset.l = p.l;
+
+    const head = document.createElement("div");
+    head.className = "p-head";
+    const h = document.createElement("h3");
+    h.textContent = p.title;
+    const cat = document.createElement("span");
+    cat.className = "cat mono";
+    cat.textContent = label(p.l);
+    head.appendChild(h); head.appendChild(cat);
+
+    const rule = document.createElement("div");
+    rule.className = "p-rule";
+
+    const ta = document.createElement("textarea");
+    ta.readOnly = true;
+    ta.id = "p-" + i;
+    ta.value = p.text;
+    ta.setAttribute("aria-label", "טקסט הבקשה: " + p.title);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy";
+    btn.textContent = "העתקה";
+    btn.setAttribute("aria-label", "העתקת הבקשה " + p.title);
+    btn.addEventListener("click", function () { copyPrompt(ta, btn); });
+
+    card.appendChild(head); card.appendChild(rule);
+    card.appendChild(ta); card.appendChild(btn);
+    grid.appendChild(card);
+    cards.push(card);
+  });
+
+  /* סינון לפי שיעור */
+  const KEY = "miki2-prompts-filter";
+  const lessons = Array.from(new Set(PROMPTS.map(p => p.l)));
+  const buttons = [];
+  function apply(v) {
+    cards.forEach(c => { c.hidden = !(v === "all" || c.dataset.l === v); });
+    buttons.forEach(b => { const on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+  }
+  ["all"].concat(lessons.map(String)).forEach(v => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.v = v;
+    b.textContent = v === "all" ? "הכל" : (v === "0" ? "מפגש 0" : "שיעור " + v);
+    b.addEventListener("click", () => apply(v));
+    bar.appendChild(b); buttons.push(b);
+  });
+  let start = "all";
+  try { const s = localStorage.getItem(KEY); if (s && buttons.some(b => b.dataset.v === s)) start = s; } catch (e) {}
+  apply(start);
+})();
+
+/* העתקה ללוח. עובדת גם בטלפון (גיבוי עם execCommand) */
+function copyPrompt(ta, btn) {
+  const text = ta.value;
+  const done = function () {
+    btn.textContent = "הועתק ✓";
+    btn.classList.add("done");
+    setTimeout(function () {
+      btn.textContent = "העתקה";
+      btn.classList.remove("done");
+    }, 1800);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, function () { legacyCopy(ta, done); });
+  } else {
+    legacyCopy(ta, done);
+  }
+}
+function legacyCopy(ta, done) {
+  const ro = ta.readOnly;
+  ta.readOnly = false;              // iOS לא מסמן שדה readOnly
+  ta.focus();
+  ta.setSelectionRange(0, ta.value.length);
+  try { document.execCommand("copy"); done(); } catch (e) {}
+  ta.readOnly = ro;
+  window.getSelection().removeAllRanges();
+  ta.blur();
+}
+</script>
+</body>
+</html>

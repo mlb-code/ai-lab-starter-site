@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 02 · לקרוא ולהבין מסמכים ותוכניות | AI Lab</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d12;--bg-2:#0f131a;--panel:#12171f;--panel-2:#161c25;
+  --line:#232b36;--line-soft:#1b222c;
+  --txt:#dfe4ea;--txt-dim:#98a1ad;--txt-faint:#6d7783;
+  --amber:#d99b3c;--amber-soft:#8a6326;--amber-glow:rgba(217,155,60,.11);
+  --ok:#5f8f6a;--mono:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:"Heebo",-apple-system,"Segoe UI",Arial,sans-serif;font-weight:300;
+  line-height:1.65;-webkit-font-smoothing:antialiased;overflow:hidden;
+  background-image:
+    radial-gradient(1100px 620px at 88% -12%,rgba(217,155,60,.075),transparent 62%),
+    radial-gradient(900px 520px at 6% 108%,rgba(86,116,152,.07),transparent 62%),
+    linear-gradient(180deg,#0d1119 0%,#0a0d12 55%,#080b0f 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M64 0H0v64' fill='none' stroke='%23ffffff' stroke-opacity='.032' stroke-width='1'/%3E%3Cpath d='M0 0h1v1H0z' fill='%23d99b3c' fill-opacity='.10'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-position:center;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);
+}
+h1,h2,h3{font-weight:500;line-height:1.28;margin:0}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+button{font-family:"Heebo",sans-serif;cursor:pointer;border-radius:4px;transition:border-color .15s,color .15s,background .15s}
+
+.deck{position:relative;z-index:1;display:flex;flex-direction:column;height:100dvh}
+.tb-back{color:var(--txt-faint);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:3px 10px;transition:color .15s,border-color .15s;white-space:nowrap}
+.tb-back:hover{color:var(--amber);border-color:var(--amber-soft)}
+.topbar{display:flex;align-items:center;gap:14px;padding:11px 22px;border-bottom:1px solid var(--line);background:rgba(10,13,18,.72);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--txt-faint);flex:none}
+.topbar .b{color:var(--amber)}
+.tb-title{color:var(--txt-dim);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbar{height:2px;background:var(--line-soft);flex:none}
+.pbar div{height:100%;background:var(--amber);width:0;transition:width .25s ease}
+#stage{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;align-items:stretch;justify-content:center}
+.slide{
+  display:none;flex-direction:column;justify-content:center;justify-content:safe center;
+  width:100%;max-width:1150px;
+  padding:clamp(24px,4.5vh,60px) clamp(20px,4.5vw,58px) clamp(24px,4.5vh,54px);
+  animation:fade .22s ease;
+}
+.slide.active{display:flex}
+.slide>*{flex-shrink:0}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.kick .n{border:1px solid var(--amber-soft);border-radius:2px;padding:2px 8px;letter-spacing:.1em}
+.slide h2{font-size:clamp(24px,4vw,36px);margin-bottom:8px}
+.rule{height:1px;background:linear-gradient(to left,var(--amber-soft),transparent 65%);margin:16px 0 22px}
+.lead{color:var(--txt-dim);font-size:clamp(15.5px,2vw,18.5px);max-width:66ch;margin:0 0 22px}
+.lead b,.note b{color:var(--txt);font-weight:500}
+
+ul.b{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.b li{position:relative;padding-inline-start:20px;font-size:clamp(15.5px,2vw,18.5px)}
+ul.b li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:6px;height:6px;background:var(--amber-soft);border-radius:1px}
+ul.b li b{font-weight:500;color:#fff}
+ul.b li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
+ul.num{list-style:none;margin:0;padding:0;display:grid;gap:13px;counter-reset:n}
+ul.num li{position:relative;padding-inline-start:38px;font-size:clamp(15px,1.9vw,17.5px);counter-increment:n}
+ul.num li::before{content:counter(n,decimal-leading-zero);position:absolute;inset-inline-start:0;top:.15em;font-family:var(--mono);font-size:12px;color:var(--amber);border:1px solid var(--amber-soft);border-radius:2px;padding:1px 5px}
+ul.num li b{font-weight:500;color:#fff}
+ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);background:rgba(18,23,31,.86);border-radius:4px;padding:16px 17px;min-width:0}
+.card h3{font-size:15.5px;margin-bottom:6px}
+.card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.11em;color:var(--amber);display:block;margin-bottom:7px}
+.card p{margin:0;color:var(--txt-dim);font-size:14px}
+.card ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.card ul li{font-size:13.5px;color:var(--txt-dim);padding-inline-start:13px;position:relative}
+.card ul li::before{content:"·";position:absolute;inset-inline-start:2px;color:var(--amber)}
+.card.hi{border-color:var(--amber-soft);background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9)}
+
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.compare .bad{border-color:#4a3030}
+.compare .good{border-color:var(--amber-soft)}
+.compare .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;margin-bottom:8px;display:block}
+.bad .lbl{color:#c07a68}.good .lbl{color:var(--amber)}
+
+/* קופסת "מה עושים עכשיו" */
+.do{border:1px solid var(--line);background:rgba(18,23,31,.9);border-radius:4px;padding:17px 18px 16px;margin-top:6px}
+.do-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.do-h b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
+.do-h span{font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
+.do-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.check{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.check b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ok);display:block;margin-bottom:8px}
+.check ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.check li{font-size:13.5px;color:var(--txt-dim);padding-inline-start:19px;position:relative}
+.check li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--ok);font-size:12px}
+
+.ex{border:1px solid var(--amber-soft);background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9);border-radius:4px;padding:20px 20px 18px;margin-top:4px}
+.ex-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:6px}
+.ex-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px}
+.ex-time{font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
+.model{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;padding:3px 9px;border-radius:2px;border:1px solid var(--line);color:var(--txt-faint)}
+.ex h3{font-size:clamp(17px,2.4vw,20px);width:100%}
+.ex .goal{color:var(--txt-dim);font-size:14.5px;margin:0 0 12px}
+
+.pbox{position:relative;margin:13px 0 0}
+.pbox pre{margin:0;background:rgba(10,13,18,.88);border:1px solid var(--line);border-radius:4px;padding:14px 15px;font-family:"Heebo",sans-serif;font-size:13.5px;line-height:1.6;color:var(--txt-dim);white-space:pre-wrap;overflow-wrap:anywhere;direction:rtl;max-height:40vh;overflow:auto}
+.copy{position:absolute;top:8px;inset-inline-start:8px;background:var(--panel);border:1px solid var(--line);color:var(--txt-faint);font-family:var(--mono);font-size:11px;padding:4px 10px;z-index:2}
+.copy:hover{border-color:var(--amber-soft);color:var(--amber)}
+.copy.done{border-color:#3c5a44;color:var(--ok)}
+.pcap{font-family:var(--mono);font-size:11px;color:var(--txt-faint);letter-spacing:.05em;margin:0 0 6px}
+
+.note{border-inline-start:2px solid var(--amber-soft);padding-inline-start:12px;color:var(--txt-dim);font-size:14px;margin-top:18px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 11px;text-align:right;vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--amber);font-weight:400;background:var(--panel)}
+.tbl td{color:var(--txt-dim)}
+.tbl td:first-child{color:var(--txt)}
+.tbl .ui{font-family:var(--mono);font-size:11px;color:var(--txt-faint);display:block}
+.tbl b.hl{color:var(--amber);font-weight:500}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.title-slide .big{font-size:clamp(30px,6vw,54px);line-height:1.18;margin:14px 0 18px}
+.title-slide .sub{color:var(--txt-dim);font-size:clamp(16px,2.2vw,20px);max-width:60ch}
+.title-slide .meta{margin-top:26px;font-family:var(--mono);font-size:11.5px;color:var(--txt-faint);letter-spacing:.1em;border-top:1px solid var(--line);padding-top:14px}
+
+.rule-slide .huge{font-size:clamp(26px,5vw,46px);line-height:1.25;margin:20px 0 14px;color:#fff}
+.rule-slide .huge b{color:var(--amber);font-weight:500}
+
+.navbar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 22px 14px;border-top:1px solid var(--line);background:rgba(10,13,18,.72)}
+.navbar button{background:transparent;border:1px solid var(--line);color:var(--txt-dim);font-size:13.5px;padding:7px 17px}
+.navbar button:hover{border-color:var(--amber-soft);color:var(--amber);background:var(--amber-glow)}
+.navbar button:disabled{opacity:.32;cursor:default}
+.navbar button:disabled:hover{border-color:var(--line);color:var(--txt-dim);background:transparent}
+.navbar .sp{flex:1}
+.navbar .hint{font-family:var(--mono);font-size:10.5px;color:var(--txt-faint);letter-spacing:.06em}
+@media (max-width:640px){
+  .topbar{padding:9px 14px;gap:9px;font-size:10.5px}
+  .tb-title{display:none}
+  .slide{padding:20px 16px 34px}
+  .navbar{padding:9px 14px 12px}
+  .navbar .hint{display:none}
+  .pbox pre{max-height:44vh}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* המשימה לשבוע: תיבות סימון שנשמרות במחשב הזה */
+.tasks{display:grid;margin-top:2px}
+.tasks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
+.tasks label:first-child{border-top:0;padding-top:2px}
+.tasks input{width:19px;height:19px;margin-top:4px;accent-color:var(--amber);flex:none;cursor:pointer}
+.tasks label:has(input:checked) span{color:var(--txt-faint);text-decoration:line-through}
+/* כפתור ההעתקה לא מסתיר את הכותרת של התיבה */
+.pbox .pcap{padding-inline-start:100px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;vertical-align:middle}
+.dot.g{background:#5f8f6a}.dot.y{background:#d9b23c}.dot.r{background:#c0584a}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="topbar">
+    <span class="b">AI Lab</span><span>· שיעור 02 מתוך 4</span>
+    <span class="tb-title">לקרוא ולהבין מסמכים ותוכניות</span>
+    <a class="tb-back" href="index.html">חזרה לפורטל</a>
+    <span class="mono"><span id="cur">1</span> / <span id="tot">18</span></span>
+  </div>
+  <div class="pbar"><div id="pfill"></div></div>
+
+  <main id="stage">
+
+    <!-- 1 -->
+    <section class="slide title-slide active">
+      <div class="kick">שיעור 02 מתוך 4 · Claude בדפדפן</div>
+      <h1 class="big">לקרוא ולהבין<br>מסמכים ותוכניות</h1>
+      <p class="sub">בשיעור הקודם כתבת ל-Claude. היום נותנים לו לקרוא: מעלים מסמך, מבקשים סיכום קצר, שואלים שאלות, ובודקים שהתשובה באמת כתובה במסמך. נעסוק גם במה לא מעלים, ובמה שהוא לא מחליף.</p>
+      <p class="note"><b>מה נשאר אצלך בסוף:</b> סיכום בעמוד אחד של מסמך אמיתי שלך, ורשימת שאלות פתוחות שעולות ממנו.</p>
+      <div class="meta">AI LAB · שיעור 02 · כשעה בזום, אתה משתף מסך</div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide">
+      <div class="kick">במה נעסוק היום</div>
+      <h2>שישה דברים, בסדר הזה</h2>
+      <div class="rule"></div>
+      <ul class="num">
+        <li><b>מה מעלים, ומה לא.</b> <span>קודם הכללים, אחר כך הקובץ.</span></li>
+        <li><b>איך מעלים קובץ</b>: PDF, תמונה מהטלפון, צילום מסך.</li>
+        <li><b>סיכום של מסמך ארוך בחצי עמוד</b>, ואחריו שאלות על המסמך.</li>
+        <li><b>"איפה זה כתוב?"</b> <span>מבקשים שיצביע על המקום, ובודקים בעצמנו.</span></li>
+        <li><b>תוכנית עבודה או לוח זמנים</b>: מה השלבים, מה תלוי במה, מה חסר.</li>
+        <li><b>הגבולות</b>: מה הוא לא מחליף, ואיפה הוא מפספס.</li>
+      </ul>
+      <p class="note"><b>לפני שמתחילים:</b> הזום והדפדפן פתוחים, <bdi class="mono">claude.ai</bdi> מהסימנייה, והמסמך שהכנת נמצא במחשב במקום שאתה יודע למצוא. לא הכנת? לא נורא, יש בשיעור מסמך תרגול מומצא.</p>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide">
+      <div class="kick">חוזרים רגע · מהשבוע שעבר</div>
+      <h2>מה עבד, ומה פחות</h2>
+      <div class="rule"></div>
+      <div class="do">
+        <div class="do-h"><b>אתה מראה, אני מקשיב</b><span>5 דקות</span></div>
+        <ul class="num">
+          <li>פותח מרשימת השיחות בצד שיחה אחת מהשבוע, ומראה לי.</li>
+          <li>מספר: מה ביקשת, מה קיבלת, ואיזה תיקון ביקשת.</li>
+          <li>אם משהו לא עבד, מנסים אותו שוב עכשיו, ביחד.</li>
+        </ul>
+        <div class="check"><b>מזכירים לעצמנו</b><ul>
+          <li>בקשה טובה: מי אני, מה אני צריך, באיזו צורה</li>
+          <li>מתקנים באותה שיחה, ובודקים עובדות, מספרים ותאריכים</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide">
+      <div class="kick">חלק 1 · מה אפשר להעלות</div>
+      <h2>שלושה סוגים של קבצים</h2>
+      <div class="rule"></div>
+      <p class="lead">עד עכשיו הקלדת או הדבקת טקסט. אפשר גם לתת ל-Claude קובץ שלם, והוא קורא אותו ועונה עליו. "להעלות" פירושו לצרף קובץ לבקשה, כמו שמצרפים קובץ למייל.</p>
+      <div class="grid2">
+        <div class="card"><span class="tag">01 · PDF</span><h3>מסמך שלם</h3><p>PDF הוא קובץ של מסמך מוכן לקריאה, כמו שמקבלים במייל: לוח זמנים, נוהל, פרוטוקול, הצעת מחיר.</p></div>
+        <div class="card"><span class="tag">02 · תמונה מהטלפון</span><h3>צילום של דף</h3><p>מצלמים דף מודפס או לוח באתר, ומעבירים למחשב. צילום ישר, מואר וחד נקרא טוב יותר.</p></div>
+        <div class="card"><span class="tag">03 · צילום מסך</span><h3>מה שרואים עכשיו</h3><p>צילום מסך הוא תמונה של מה שמופיע כרגע על המסך. שימושי כשיש טבלה או הודעה שקשה להעתיק.</p></div>
+      </div>
+      <p class="note">בדרך כלל אפשר להעלות גם מסמכים מסוגים אחרים, כמו קובץ כתוב או טבלה. אם קובץ לא עולה או שהוא גדול מדי, Claude יגיד את זה, ונחפש דרך אחרת.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide">
+      <div class="kick">חלק 1 · לפני שמעלים משהו</div>
+      <h2>מה לא מעלים</h2>
+      <div class="rule"></div>
+      <div class="scroll"><table class="tbl">
+        <tr><th>הצבע</th><th>מה זה</th><th>מה עושים</th></tr>
+        <tr><td><span class="dot r"></span>אדום</td><td>מסמכים עם פרטים אישיים של אנשים: תעודת זהות, טלפון, כתובת, תלוש שכר, מסמך רפואי. סיסמאות וקודי כניסה. פרטי בנק וכרטיס אשראי.</td><td><b class="hl">לא מעלים.</b> גם לא "רק לרגע".</td></tr>
+        <tr><td><span class="dot y"></span>צהוב</td><td>מסמך עבודה שמופיעים בו שמות של אנשים או של חברות, חוזה, או מסמך שהחברה רואה בו חסוי.</td><td>קודם מוחקים או מכסים את השמות והפרטים. אם לא בטוח, שואלים בחברה מה מותר.</td></tr>
+        <tr><td><span class="dot g"></span>ירוק</td><td>מסמך כללי בלי פרטים של אנשים: לוח זמנים, נוהל, מפרט טכני, רשימת משימות.</td><td>אפשר להעלות.</td></tr>
+      </table></div>
+      <p class="note"><b>כלל פשוט:</b> אם לא היית שולח את המסמך הזה במייל לאדם מחוץ לחברה, לא מעלים אותו כמו שהוא. ואם יש ספק, עוצרים ושואלים אותי.</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide">
+      <div class="kick">חלק 2 · איך מעלים</div>
+      <h2>מצרפים קובץ, ושואלים שאלה ראשונה</h2>
+      <div class="rule"></div>
+      <div class="do">
+        <div class="do-h"><b>עושים ביחד, אצלך במסך</b><span>8 דקות</span></div>
+        <ul class="num">
+          <li>פותח שיחה חדשה.</li>
+          <li>לוחץ על הכפתור עם הפלוס ליד שורת הכתיבה, ובוחר להעלות קובץ מהמחשב. <span>דרך שנייה: גוררים את הקובץ עם העכבר אל תוך החלון של Claude.</span></li>
+          <li>בוחר את המסמך. הוא מופיע כריבוע קטן מעל שורת הכתיבה או בתוכה. <span>עוד לא נשלח שום דבר.</span></li>
+          <li>כותב את השאלה הראשונה, ושולח.</li>
+        </ul>
+        <div class="pbox"><p class="pcap">שאלה ראשונה על כל קובץ · להעתקה</p><button class="copy" type="button">העתקה</button><pre>מה המסמך הזה? ענה בשניים או שלושה משפטים: איזה סוג מסמך זה, על מה הוא, וכמה עמודים קראת.
+עוד לא לסכם.</pre></div>
+        <div class="check"><b>מה בודקים</b><ul>
+          <li>הוא זיהה נכון איזה מסמך זה, ומספר העמודים מתאים למה שהעלית</li>
+          <li>אם הוא כותב שלא הצליח לקרוא חלק, זה מידע חשוב. לא ממשיכים כאילו כלום</li></ul></div>
+      </div>
+      <p class="note"><b>תמונה מהטלפון:</b> מצלמים, שולחים לעצמך במייל, שומרים במחשב, ומעלים כמו כל קובץ. <b>צילום מסך:</b> אראה לך איך מצלמים במחשב שלך. הכפתור עם הפלוס יכול להיראות אצלך קצת אחרת. מחפשים פלוס או אטב ליד שורת הכתיבה.</p>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <div class="kick">חלק 3 · סיכום</div>
+      <h2>מסמך ארוך, בחצי עמוד</h2>
+      <div class="rule"></div>
+      <p class="lead">"תסכם לי" עובד, אבל כל פעם יוצא משהו אחר. כשמבקשים <b>מבנה קבוע</b>, יודעים איפה להסתכל:</p>
+      <ul class="num">
+        <li><b>מה המסמך</b>, במשפט אחד.</li>
+        <li><b>הנקודות החשובות</b>, עד חמש, כל אחת בשורה.</li>
+        <li><b>תאריכים, כמויות ומספרים</b>, ברשימה, עם העמוד או הסעיף שבו הם מופיעים.</li>
+        <li><b>מה דורש ממני פעולה</b>, ועד מתי.</li>
+        <li><b>מה לא ברור או חסר</b> במסמך.</li>
+      </ul>
+      <p class="note">החלק החמישי הוא ההתחלה של "רשימת השאלות הפתוחות" שתיקח איתך בסוף השיעור.</p>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide">
+      <div class="kick">תרגיל · על המסמך שלך</div>
+      <h2>סיכום ראשון</h2>
+      <div class="rule"></div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span><span class="ex-time mono">8 דקות</span>
+          <h3>חצי עמוד, במבנה קבוע</h3></div>
+        <p class="goal">באותה שיחה שבה העלית את המסמך, שולח את הבקשה. אחר כך קורא את הסיכום לאט, ומשווה למה שאתה כבר יודע על המסמך.</p>
+        <div class="pbox"><p class="pcap">סיכום בחצי עמוד · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני עובד בחברת ביצוע בנייה. סכם לי את המסמך שהעליתי בחצי עמוד, בשפה פשוטה, במבנה הזה:
+1. מה המסמך, במשפט אחד.
+2. הנקודות החשובות, עד חמש, כל אחת בשורה.
+3. תאריכים, כמויות ומספרים שמופיעים במסמך, עם העמוד או הסעיף של כל אחד.
+4. מה דורש ממני פעולה, ועד מתי.
+5. מה לא ברור או חסר במסמך.
+הסתמך רק על מה שכתוב במסמך. אל תשלים מידע שלא מופיע בו.</pre></div>
+        <div class="check"><b>מה בודקים</b><ul>
+          <li>חמשת החלקים מופיעים, והכול נכנס בחצי עמוד בערך</li>
+          <li>בוחר מספר אחד או תאריך אחד מחלק 3, פותח את המסמך, ומוודא שהוא באמת כתוב שם</li>
+          <li>ארוך מדי? מבקש: "קצר יותר". כבר מכירים את זה</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide">
+      <div class="kick">חלק 3 · שאלות על המסמך</div>
+      <h2>"איפה זה כתוב?"</h2>
+      <div class="rule"></div>
+      <p class="lead">אחרי הסיכום אפשר לשאול את המסמך שאלות, כמו ששואלים מישהו שקרא אותו. ולכל תשובה מבקשים דבר אחד נוסף: <b>שיצביע על המקום</b>. ציטוט של המשפט, ובאיזה עמוד או סעיף הוא נמצא.</p>
+      <div class="compare">
+        <div class="card bad"><span class="lbl mono">בלי מקום</span><p>"תוקף ההצעה הוא שלושים יום." נשמע בטוח. אבל אין לך דרך לדעת אם זה כתוב, או שהוא הניח.</p></div>
+        <div class="card good"><span class="lbl mono">עם מקום</span><p>"תוקף ההצעה הוא שלושים יום. כך כתוב בעמוד 2, בסעיף תנאים כלליים." פותחים את עמוד 2, ורואים בעיניים.</p></div>
+      </div>
+      <div class="pbox"><p class="pcap">שאלות עם מקום במסמך · להעתקה</p><button class="copy" type="button">העתקה</button><pre>כמה שאלות על המסמך שהעליתי:
+1. [שאלה ראשונה]
+2. [שאלה שנייה]
+3. [שאלה שלישית]
+לכל תשובה, צטט את המשפט מהמסמך שעליו היא מבוססת, וכתוב באיזה עמוד או סעיף הוא נמצא.
+אם התשובה לא מופיעה במסמך, כתוב "לא מופיע במסמך" ואל תנחש.</pre></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide">
+      <div class="kick">תרגיל · שאלות ובדיקה</div>
+      <h2>שלוש שאלות, ובדיקה אחת בעיניים</h2>
+      <div class="rule"></div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span><span class="ex-time mono">8 דקות</span>
+          <h3>שואל את המסמך, ובודק מול המקור</h3></div>
+        <ul class="num">
+          <li>כותב שלוש שאלות משלך על המסמך, בבקשה מהשקף הקודם. <span>שאלות של עבודה: מי אחראי על מה, עד מתי, מה כלול ומה לא כלול.</span></li>
+          <li>בוחר תשובה אחת, פותח את המסמך המקורי בעמוד שהוא ציין, ומחפש את המשפט.</li>
+          <li>שואל בכוונה שאלה אחת שהתשובה עליה לא נמצאת במסמך, ורואה מה הוא עונה.</li>
+        </ul>
+        <div class="check"><b>מה בודקים</b><ul>
+          <li>המשפט שהוא ציטט באמת נמצא במסמך, במקום שהוא אמר</li>
+          <li>על השאלה שאין לה תשובה, הוא כתב "לא מופיע במסמך" ולא המציא</li></ul></div>
+      </div>
+      <p class="note">אם הציטוט לא נמצא במקום שהוא אמר, כותבים לו: "לא מצאתי את המשפט הזה בעמוד 2. בדוק שוב." וזה בדיוק הרגע שבשבילו שואלים "איפה זה כתוב?".</p>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide rule-slide">
+      <div class="kick">הכלל של היום</div>
+      <p class="huge">Claude <b>מסכם</b>.<br>המסמך המקורי <b>קובע</b>.</p>
+      <div class="rule"></div>
+      <p class="lead">סיכום הוא דרך מהירה להבין מה יש במסמך ואיפה. לפני שמחליטים, חותמים או מעבירים הלאה, חוזרים למקום במסמך עצמו. ו"לא מופיע במסמך" היא תשובה טובה: היא אומרת שהוא לא השלים מהדמיון.</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide">
+      <div class="kick">חלק 4 · תוכנית עבודה ולוח זמנים</div>
+      <h2>שלוש שאלות שמתאימות לכל לוח זמנים</h2>
+      <div class="rule"></div>
+      <div class="grid2">
+        <div class="card"><span class="tag">01 · השלבים</span><h3>מה השלבים?</h3><p>מבקשים טבלה אחת: כל שלב, מתי הוא מתחיל, מתי נגמר, ומי אחראי אם זה כתוב.</p></div>
+        <div class="card"><span class="tag">02 · התלות</span><h3>מה תלוי במה?</h3><p>איזה שלב לא יכול להתחיל לפני ששלב אחר נגמר. ואיפה שני שלבים נופלים על אותם ימים.</p></div>
+        <div class="card hi"><span class="tag">03 · החסר</span><h3>מה חסר?</h3><p>דברים שבדרך כלל מופיעים בלוח זמנים כזה ואין אותם כאן. זו רשימה של שאלות, לא של קביעות.</p></div>
+      </div>
+      <p class="note">הוא לא מכיר את האתר, את הצוות ואת מה שסוכם בעל פה. לכן "מה חסר" הוא רשימה לבדיקה שלך, ואתה מחליט מה ממנה רלוונטי.</p>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide">
+      <div class="kick">תרגיל · לוח זמנים</div>
+      <h2>שלבים, תלות, ומה חסר</h2>
+      <div class="rule"></div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span><span class="ex-time mono">10 דקות</span>
+          <h3>לוח זמנים שלך, או לוח התרגול המומצא</h3></div>
+        <p class="goal">אם הבאת לוח זמנים או תוכנית עבודה בלי פרטים של אנשים, מעלים אותו בשיחה חדשה ושולחים את הבקשה הראשונה. אם לא, מדביקים אחריה את לוח התרגול.</p>
+        <div class="pbox"><p class="pcap">הבקשה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני עובד בחברת ביצוע בנייה. זה לוח זמנים לעבודות שלד. עבור עליו ועשה שלושה דברים:
+1. טבלה של השלבים: שם השלב, התחלה, סיום.
+2. מה תלוי במה: איזה שלב לא יכול להתחיל לפני ששלב אחר הסתיים, ואיפה יש חפיפה בין שלבים.
+3. מה חסר: דברים שבדרך כלל מופיעים בלוח זמנים כזה ולא מופיעים כאן. כתוב אותם כשאלות שכדאי לי לשאול.
+הסתמך רק על מה שכתוב. אם אתה מניח משהו, כתוב שזו הנחה.</pre></div>
+        <div class="pbox"><p class="pcap">לוח תרגול מומצא · להעתקה</p><button class="copy" type="button">העתקה</button><pre>לוח זמנים לעבודות שלד, בניין מגורים בן ארבע קומות (דוגמה לתרגול)
+1. יסודות וקורות קשר: שבועות 1 עד 4
+2. רצפת קומת קרקע: שבועות 5 עד 6
+3. עמודים וקירות בקומת קרקע: שבועות 6 עד 7
+4. תקרת קומת קרקע, כולל טפסנות, ברזל ויציקה: שבועות 8 עד 10
+5. קומה א, עמודים ותקרה: שבועות 10 עד 13
+6. קומה ב, עמודים ותקרה: שבועות 14 עד 17
+7. קומה ג, עמודים ותקרה: שבועות 18 עד 21
+8. גג ומעקות: שבועות 22 עד 24
+הערות: ברזל מזמינים שלושה שבועות מראש. משאבת בטון מתאמים יום לפני היציקה. בדיקת מהנדס לפני כל יציקה.</pre></div>
+        <div class="check"><b>מה בודקים</b><ul>
+          <li>הטבלה תואמת את המקור, שורה מול שורה. בודקים לפחות שתי שורות</li>
+          <li>ברשימת "מה חסר": מה באמת חסר, ומה סתם לא רלוונטי? אתה מכיר את העבודה, הוא לא</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide">
+      <div class="kick">חלק 5 · הגבולות</div>
+      <h2>מה הוא לא מחליף, ואיפה הוא מפספס</h2>
+      <div class="rule"></div>
+      <div class="grid2">
+        <div class="card hi"><span class="tag">01 · אנשי מקצוע</span><h3>לא מחליף מהנדס, יועץ או עורך דין</h3><p>הוא עוזר להבין מה כתוב ולהכין שאלות. קביעה הנדסית, בטיחותית או משפטית נשארת אצל מי שמוסמך וחתום עליה.</p></div>
+        <div class="card hi"><span class="tag">02 · שרטוטים</span><h3>בתוכנית שרטוט הוא יכול לפספס מידות</h3><p>מספרים קטנים, קווים צפופים, קנה מידה: הוא עלול לקרוא מידה לא נכון, או לדלג עליה. מידה לוקחים רק מהתוכנית עצמה.</p></div>
+        <div class="card"><span class="tag">03 · איכות הקובץ</span><h3>צילום עקום או מטושטש</h3><p>מה שקשה לך לקרוא בעיניים, קשה גם לו. והוא לא תמיד אומר שהתקשה.</p></div>
+        <div class="card"><span class="tag">04 · מסמך ארוך מאוד</span><h3>פרט קטן יכול ללכת לאיבוד</h3><p>במסמך של עשרות עמודים, סעיף אחד יכול לא להיכנס לסיכום. על מה שחשוב לך, שואלים שאלה נפרדת.</p></div>
+      </div>
+      <p class="note"><b>ולכן, תמיד:</b> בודקים מול המקור. מספר, מידה, תאריך או סעיף שאתה עומד להסתמך עליו, רואים בעיניים במסמך עצמו.</p>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide">
+      <div class="kick">תרגיל · התוצר של היום</div>
+      <h2>עמוד אחד, ורשימת שאלות פתוחות</h2>
+      <div class="rule"></div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span><span class="ex-time mono">10 דקות</span>
+          <h3>סיכום שלם של המסמך האמיתי שלך</h3></div>
+        <p class="goal">חוזר לשיחה על המסמך שלך, זו עם הסיכום והשאלות. עכשיו מבקשים גרסה אחת מסודרת, שאפשר לשמור.</p>
+        <div class="pbox"><p class="pcap">עמוד אחד ושאלות פתוחות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>על בסיס כל מה שעברנו בשיחה הזאת, כתוב לי שני חלקים:
+
+חלק א: סיכום של המסמך בעמוד אחד. מה המסמך, הנקודות החשובות, תאריכים וכמויות עם העמוד או הסעיף, ומה דורש ממני פעולה ועד מתי.
+
+חלק ב: רשימת שאלות פתוחות. כל דבר שלא ברור, חסר או סותר במסמך, כתוב כשאלה. ליד כל שאלה כתוב למי כדאי להפנות אותה, לפי תפקיד ולא לפי שם.
+
+הסתמך רק על המסמך ועל מה שאמרתי בשיחה. אל תשלים מידע שלא מופיע.</pre></div>
+        <ul class="num">
+          <li>קורא את שני החלקים, ומתקן באותה שיחה מה שלא מדויק.</li>
+          <li>מעתיק את התשובה בכפתור ההעתקה הקטן שמתחתיה, ומדביק במסמך חדש במחשב או במייל לעצמך. <span>באותו מקום שבו שמרת את "הבקשות שלי".</span></li>
+        </ul>
+        <div class="check"><b>מה בודקים</b><ul>
+          <li>הסיכום נכנס בעמוד אחד, ואתה מסכים עם מה שכתוב בו</li>
+          <li>ברשימת השאלות יש לפחות שאלה אחת שבאמת תשאל מישהו השבוע</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide">
+      <div class="kick">סיכום</div>
+      <h2>מה עשינו היום</h2>
+      <div class="rule"></div>
+      <ul class="b">
+        <li><b>לפני שמעלים, עוצרים שנייה.</b> <span>פרטים אישיים של אנשים, סיסמאות ופרטי בנק לא מעלים.</span></li>
+        <li><b>מעלים קובץ עם הפלוס</b>, ושואלים קודם "מה המסמך הזה?".</li>
+        <li><b>סיכום במבנה קבוע</b>: מה זה, מה חשוב, מספרים ותאריכים, מה דורש פעולה, מה חסר.</li>
+        <li><b>"איפה זה כתוב?"</b> <span>ציטוט ועמוד, ובדיקה בעיניים.</span></li>
+        <li><b>לוח זמנים</b>: שלבים, מה תלוי במה, מה חסר.</li>
+        <li><b>הוא לא מחליף איש מקצוע</b>, ובשרטוטים הוא יכול לפספס מידות.</li>
+      </ul>
+      <p class="note">שלוש הבקשות של היום שוות מקום בדף "הבקשות שלי": סיכום בחצי עמוד, שאלות עם מקום במסמך, ולוח זמנים.</p>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide">
+      <div class="kick">עד השיעור הבא</div>
+      <h2>עוד מסמך אחד, לבד</h2>
+      <div class="rule"></div>
+      <div class="do">
+        <div class="do-h"><b>המשימה עד השיעור הבא</b><span id="task-count" class="mono"></span></div>
+        <div class="tasks" id="task-list" data-key="miki2-lesson2-tasks">
+          <label><input type="checkbox"><span>העליתי מסמך אמיתי נוסף, אחרי שבדקתי שאין בו פרטים אישיים של אנשים, וביקשתי סיכום בחצי עמוד</span></label>
+          <label><input type="checkbox"><span>שאלתי שתי שאלות על המסמך, וביקשתי לכל תשובה ציטוט ועמוד</span></label>
+          <label><input type="checkbox"><span>בדקתי בעיניים, במסמך המקורי, מספר אחד או תאריך אחד מהסיכום</span></label>
+          <label><input type="checkbox"><span>הוספתי לדף "הבקשות שלי" את שלוש הבקשות של היום</span></label>
+          <label><input type="checkbox"><span>הכנתי לשיעור הבא מייל אחד שאני צריך לכתוב, ומייל אחד שקיבלתי וצריך לענות עליו. בלי שמות ובלי טלפונים</span></label>
+        </div>
+      </div>
+      <p class="note">נתקעת באמצע? זה בסדר. צילום מסך אליי בוואטסאפ, או מביאים לשיעור. הסימונים נשמרים במחשב הזה בלבד.</p>
+    </section>
+
+    <!-- 18 -->
+    <section class="slide title-slide">
+      <div class="kick">בשיעור הבא · שיעור 03</div>
+      <h1 class="big">לכתוב מיילים<br>ומסמכים</h1>
+      <p class="sub">כותבים שלוש נקודות ומקבלים מייל מנוסח. מדביקים מייל שהתקבל ומבקשים טיוטת תשובה. מכוונים את הטון, וקוראים כל מילה לפני ששולחים.</p>
+      <div class="meta">AI LAB · שיעור 02 · לקרוא ולהבין מסמכים ותוכניות</div>
+    </section>
+
+  </main>
+
+  <div class="navbar">
+    <button id="prev" type="button">הקודם</button>
+    <button id="next" type="button">הבא</button>
+    <span class="sp"></span>
+    <span class="hint mono">חצים במקלדת · מקש רווח</span>
+    <button id="fs" type="button">מסך מלא</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  document.getElementById('tot').textContent=slides.length;
+  var cur=document.getElementById('cur'),fill=document.getElementById('pfill'),
+      prev=document.getElementById('prev'),next=document.getElementById('next'),stage=document.getElementById('stage');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    cur.textContent=i+1;
+    fill.style.width=((i+1)/slides.length*100)+'%';
+    prev.disabled=(i===0); next.disabled=(i===slides.length-1);
+    stage.scrollTop=0;
+    if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+  }
+  prev.onclick=function(){show(i-1)}; next.onclick=function(){show(i+1)};
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+    if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
+    else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+    else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(slides.length-1)}
+  });
+  var x0=null;
+  stage.addEventListener('touchstart',function(e){x0=e.changedTouches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(x0===null)return; var d=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(d)>60) show(d<0?i+1:i-1);
+  },{passive:true});
+  document.getElementById('fs').onclick=function(){
+    if(document.fullscreenElement){document.exitFullscreen()}
+    else{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  };
+  [].forEach.call(document.querySelectorAll('.copy'),function(b){
+    b.onclick=function(){
+      var t=b.parentNode.querySelector('pre').textContent, done=function(){
+        b.textContent='הועתק ✓';b.classList.add('done');
+        setTimeout(function(){b.textContent='העתקה';b.classList.remove('done')},1700);
+      };
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){leg(t,done)})}
+      else{leg(t,done)}
+    };
+  });
+  function leg(t,done){
+    var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
+    document.body.appendChild(a);a.focus();a.setSelectionRange(0,t.length);
+    try{document.execCommand('copy');done()}catch(e){}
+    document.body.removeChild(a);
+  }
+  var h=parseInt(location.hash.replace('#',''),10);
+  show(isNaN(h)?0:h-1);
+})();
+</script>
+<script>
+(function(){
+  /* המשימה לשבוע: הסימונים נשמרים במחשב הזה, כמערך של מספרי הסעיפים שסומנו */
+  var list=document.getElementById('task-list'); if(!list)return;
+  var key=list.getAttribute('data-key'),count=document.getElementById('task-count'),
+      boxes=[].slice.call(list.querySelectorAll('input[type=checkbox]')),saved=[];
+  try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
+  boxes.forEach(function(c,k){
+    c.checked=saved.indexOf(k)>-1;
+    c.addEventListener('change',function(){
+      saved=[];boxes.forEach(function(b,j){if(b.checked)saved.push(j)});
+      try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
+      upd();
+    });
+  });
+  function upd(){
+    var d=boxes.filter(function(c){return c.checked}).length;
+    if(count)count.textContent=d===boxes.length?'הכל מוכן ✓':d+' / '+boxes.length;
+  }
+  /* רווח או Enter על תיבת סימון מסמנים אותה, ולא מעבירים שקף */
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='INPUT'&&(e.key===' '||e.key==='Enter'))e.stopImmediatePropagation();
+  },true);
+  upd();
+})();
+</script>
+</body>
+</html>
