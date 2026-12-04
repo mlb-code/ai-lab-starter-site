@@ -123,20 +123,20 @@ button{background:none;border:0;cursor:pointer}
 .nav.cta-on .btn--nav{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 
 /* ---------- הירו במרכז ---------- */
-.hero{position:relative;overflow-x:clip;padding-top:clamp(56px,9vh,96px);text-align:center}
+.hero{position:relative;overflow-x:clip;padding-top:clamp(20px,4.5vh,96px);text-align:center}
 .hero::before{content:"";position:absolute;inset:-72px 0 0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 50% 40% at 50% 0%,rgba(16,229,147,.09),transparent 70%),
   linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px) 0 0/64px 64px;
   -webkit-mask-image:linear-gradient(#000 0,#000 40%,transparent 75%);mask-image:linear-gradient(#000 0,#000 40%,transparent 75%)}
-.hero__txt{display:flex;flex-direction:column;align-items:center;gap:24px}
+.hero__txt{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.4vh,24px)}
 .pill{display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);font-size:.8125rem;color:var(--fg-2);box-shadow:var(--hl)}
 .pill i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(16,229,147,.18)}
 .pill bdi{font-family:var(--num);font-weight:600;letter-spacing:.04em;color:var(--fg)}
 .pill .sep{width:1px;height:12px;background:var(--line-2)}
-h1{font-family:var(--he);font-weight:700;font-size:clamp(2.6rem,5.4vw,4.5rem);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+h1{font-family:var(--he);font-weight:700;font-size:clamp(2.2rem,min(5.4vw,7.6vh),4.5rem);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
 h1 .en{font-family:var(--num);font-weight:600;letter-spacing:-.04em}
 h1 .acc{color:var(--acc)}
-.lead{font-size:1.2rem;line-height:1.6;color:var(--fg-2);max-width:46ch;text-wrap:balance}
+.lead{font-size:clamp(1.02rem,2.15vh,1.2rem);line-height:1.6;color:var(--fg-2);max-width:46ch;text-wrap:balance}
 .ctas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 24px}
 /* שורת המחירים השקטה מתחת לכפתור */
 .prices{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 2px;margin-top:-10px;font-size:.875rem;color:var(--fg-3)}
@@ -152,7 +152,8 @@ h1 .acc{color:var(--acc)}
 .by .sep{width:3px;height:3px;border-radius:50%;background:var(--fg-3)}
 
 /* ---------- המסך ---------- */
-.stage{position:relative;margin-top:clamp(48px,7vh,72px);text-align:start}
+/* המסך מתכווץ לגובה שנשאר במסך הראשון (סקריפט "fitDemo" למטה קובע zoom ו-max-width) */
+.stage{position:relative;margin-top:clamp(20px,3.6vh,72px);margin-inline:auto;text-align:start}
 .stage::before{content:"";position:absolute;inset:8% 6% -10%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(16,229,147,.15),rgba(16,229,147,.04) 50%,transparent 75%);filter:blur(10px)}
 .screen{position:relative;border-radius:20px;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02));box-shadow:0 50px 100px -40px rgba(0,0,0,.95)}
 .screen__in{border-radius:19px;background:linear-gradient(180deg,#101310,#0B0D0B);overflow:hidden}
@@ -464,9 +465,9 @@ details[open]>summary .plus::after{transform:rotate(0)}
   .nav__in{height:64px;gap:12px}
   .nav .btn--sec{display:none}
   [id]{scroll-margin-top:76px}
-  .hero{padding-top:40px}
-  .hero__txt{gap:20px}
-  h1{font-size:clamp(2.3rem,10.5vw,2.75rem)}
+  .hero{padding-top:clamp(12px,2.4vh,40px)}
+  .hero__txt{gap:clamp(10px,1.8vh,20px)}
+  h1{font-size:clamp(2rem,min(10.5vw,5.2vh),2.75rem)}
   .lead{font-size:1.08rem}
   .ctas{width:100%}
   .ctas .btn{flex:1 1 100%}
@@ -475,7 +476,7 @@ details[open]>summary .plus::after{transform:rotate(0)}
   .by{font-size:.84rem}
   .by>span{flex-direction:column;align-items:flex-start;gap:0;line-height:1.4}
   .by .sep{display:none}
-  .stage{margin-top:40px}
+  .stage{margin-top:clamp(16px,2.4vh,40px)}
   .bar__t .xs{display:none}
   .main{padding:16px}
   .cmd{flex-wrap:wrap;gap:10px}
@@ -998,6 +999,35 @@ const PRICES = {
   replay.addEventListener('click', play);
   const dio = new IntersectionObserver(e => { if (e[0].isIntersecting) { play(); dio.disconnect(); } }, { threshold: .3 });
   dio.observe(document.getElementById('demo'));
+})();
+
+/* ============ ההירו נכנס כולו במסך הראשון: מקטינים את המסך (zoom) לגובה שנשאר ============ */
+(function fitDemo() {
+  const stage = document.querySelector('.hero .stage'), screen = stage && stage.querySelector('.screen');
+  if (!screen || !CSS.supports('zoom', '0.5')) return;
+  const MIN = 0.3; let lastW = 0, lastH = 0, raf = 0;
+  const docTop = (el) => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+  function fit() {
+    raf = 0; lastW = innerWidth; lastH = innerHeight;
+    stage.style.maxWidth = ''; screen.style.zoom = '';
+    if (innerWidth <= 640) return;   // במובייל המוקאפ נשאר בגודל קריא, מתחת לקיפול
+    const natW = screen.offsetWidth, natH = screen.offsetHeight;
+    const avail = innerHeight - docTop(screen) - Math.min(28, Math.max(12, innerHeight * .025));
+    if (!natH || avail >= natH) return;
+    // מחפשים את ה-zoom הגדול ביותר שנכנס. במחשב: הקטנה בשמירת פרופורציות (הפריסה הפנימית לא משתנה).
+    // בטלפון/טאבלט: המסך נשאר ברוחב מלא והפריסה הפנימית מתרחבת
+    const wide = innerWidth > 900;
+    const set = (z) => { if (wide) stage.style.maxWidth = (natW * z) + 'px'; screen.style.zoom = z; };
+    let lo = MIN, hi = 1;
+    for (let i = 0; i < 10; i++) { const m = (lo + hi) / 2; set(m); if (screen.getBoundingClientRect().height <= avail) lo = m; else hi = m; }
+    set(lo);
+  }
+  const req = () => { if (!raf) raf = requestAnimationFrame(fit); };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(req);
+  addEventListener('load', req);
+  // בטלפון שורת הכתובת משנה את הגובה בגלילה: מחשבים מחדש רק בשינוי רוחב או קפיצה גדולה בגובה (סיבוב)
+  addEventListener('resize', () => { if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 120) req(); });
 })();
 
 /* ============ סוכן נראות: בדיקת פריסה אוטומטית (?static=1&audit=1) ============ */
