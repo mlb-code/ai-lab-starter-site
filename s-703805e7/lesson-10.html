@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעור 10 · בנייה ראשונה: דף דירה | AI Lab</title>
+<title>שיעור 10 · מיילים באנגלית ללקוחות | AI Lab</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,359 +158,376 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
   .pbox pre{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* המשימה לשבוע: תיבות סימון שנשמרות במחשב הזה */
-.task{border:1px solid var(--amber-soft);background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9);border-radius:4px;padding:17px 18px 15px}
-.task-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.task-h b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
-.task-h span{font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
-.task-h::after{content:"";flex:1;height:1px;background:var(--line);order:1}
-.task-h span{order:2}
-.task-list{display:grid;gap:11px}
-.task-list label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:clamp(15px,1.9vw,17px);color:var(--txt)}
-.task-list input{-webkit-appearance:none;appearance:none;flex:none;width:19px;height:19px;margin:.22em 0 0;border:1px solid var(--amber-soft);border-radius:3px;background:rgba(10,13,18,.88);cursor:pointer;display:grid;place-content:center}
-.task-list input::before{content:"";width:9px;height:5px;border-inline-start:2px solid #12100b;border-bottom:2px solid #12100b;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
-.task-list input:checked{background:var(--amber);border-color:var(--amber)}
-.task-list input:checked::before{opacity:1}
-.task-list input:checked+span{color:var(--txt-faint)}
-.task-foot{margin:14px 0 0;font-size:13.5px;color:var(--txt-faint)}
-.pbox>.pcap{min-height:30px;display:flex;align-items:center;padding-inline-start:90px;margin:0 0 4px}
+</style>
+<style>
+/* תוספת לשיעור: פסקאות בתוך קופסת צעד, ותיבות סימון למשימה */
+.do p{margin:0 0 10px;font-size:clamp(15px,1.9vw,17px);color:var(--txt)}
+.do p:last-child{margin-bottom:0}
+.do p b{font-weight:500;color:#fff}
+.ex p b{font-weight:500;color:#fff}
+.pbox:has(.copy)>.pcap{min-height:34px;display:flex;align-items:center;padding-inline-start:84px;margin:0 0 4px}
+.tasks{display:grid;gap:10px;margin-top:2px}
+.tasks-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
+.tasks-h b{font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
+.tasks-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.tasks-h .tk-count{color:var(--amber);order:2}
+.tk{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:rgba(18,23,31,.86);border-radius:4px;padding:12px 14px;cursor:pointer;font-size:clamp(14.5px,1.8vw,16.5px);color:var(--txt);transition:border-color .15s}
+.tk:hover{border-color:var(--amber-soft)}
+.tk input{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;margin:3px 0 0;border:1px solid var(--amber-soft);border-radius:3px;background:transparent;cursor:pointer;display:grid;place-content:center}
+.tk input:checked{background:var(--amber);border-color:var(--amber)}
+.tk input:checked::after{content:"";width:5px;height:9px;border:solid #12100b;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tk.on{border-color:var(--amber-soft)}
+.tk.on span{color:var(--txt-dim);text-decoration:line-through;text-decoration-color:var(--amber-soft)}
 </style>
 </head>
 <body>
 <div class="deck">
   <div class="topbar">
     <span class="b">AI Lab</span><span>· שיעור 10 מתוך 12</span>
-    <span class="tb-title">חלק ד · בנייה ראשונה: דף דירה</span>
+    <span class="tb-title">חלק ד · מיילים באנגלית ללקוחות</span>
     <a class="tb-back" href="index.html">חזרה לפורטל</a>
-    <span class="mono"><span id="cur">1</span> / <span id="tot">21</span></span>
+    <span class="mono"><span id="cur">1</span> / <span id="tot">1</span></span>
   </div>
   <div class="pbar"><div id="pfill"></div></div>
 
   <main id="stage">
-
     <!-- 1 -->
     <section class="slide title-slide active">
       <div class="kick">שיעור 10 מתוך 12 · חלק ד</div>
-      <h1 class="big">בנייה ראשונה:<br>דף דירה</h1>
-      <p class="sub">היום Claude בונה, ואתה מנהל את הבנייה. מתוך דף הנתונים של דירה משיעור 5 ומכמה תמונות, הוא בונה דף מצגת שנפתח בדפדפן. לומדים תהליך שחוזר בכל בנייה: תדריך, בנייה, בדיקה, תיקון, שמירה. הדף נשאר אצלך במחשב, ולא עולה לאינטרנט.</p>
+      <h1 class="big">מיילים באנגלית<br>ללקוחות</h1>
+      <p class="sub">רוב הלקוחות שלך כותבים באנגלית. היום עוברים מנקודות בעברית למייל באנגלית ברמה גבוהה, בטון שלך. ולפני כל שליחה, Claude מתרגם חזרה לעברית, כדי שתדע בדיוק מה יוצא בשמך.</p>
       <div class="meta">AI LAB · מאיר לביא · שיעור 10 · חלק ד</div>
     </section>
 
     <!-- 2 -->
     <section class="slide">
-      <div class="kick">מה נעשה היום</div>
-      <h2>מצגת קצרה, ואז בונים ביחד דף אחד</h2>
+      <div class="kick">מה לומדים היום</div>
+      <h2>שש מיומנויות למייל באנגלית</h2>
       <div class="rule"></div>
-      <p class="lead">מתחילים במצגת קצרה, ואז בונים ביחד דף אחד, מההתחלה עד ה-PDF.</p>
       <ul class="num">
-        <li><b>מצגת קצרה</b>: מה זה דף אינטרנט, התהליך, ומה בודקים.</li>
-        <li><b>מכינים חומרים</b>: דף הנתונים של הדירה משיעור 5, ותיקייה עם שלוש עד חמש תמונות.</li>
-        <li><b>Claude קורא ושואל, ואז כותב תדריך</b>. <span>אתה קורא ומאשר את התדריך לפני הבנייה.</span></li>
-        <li><b>Claude בונה, ופותח בדפדפן</b>. <span>אתה רואה את הדף כמו שהלקוח יראה.</span></li>
-        <li><b>בודקים ומתקנים</b>. <span>תיקון אחד בכל פעם.</span></li>
-        <li><b>שומרים כ-PDF</b>, בתיקייה <bdi class="mono">דפים</bdi>.</li>
+        <li><b>מנקודות בעברית למייל באנגלית</b> <span>אתה חושב ומחליט בעברית. Claude כותב באנגלית ברמה גבוהה.</span></li>
+        <li><b>כיוונון טון</b> <span>טון הוא איך המייל נשמע, לא מה כתוב בו. חם, מדויק, יוקרתי, קצר: ומה ההבדל ביניהם.</span></li>
+        <li><b>תשובה למייל שקיבלת</b> <span>קודם מבינים מה הלקוח שואל, אחר כך עונים.</span></li>
+        <li><b>הודעת וואטסאפ קצרה באנגלית</b> <span>אותו רעיון, בשתיים או שלוש שורות.</span></li>
+        <li><b>בדיקה לפני שליחה</b> <span>Claude מתרגם חזרה לעברית, כדי שתבין בדיוק מה יוצא בשמך.</span></li>
+        <li><b>הקובץ "הקול שלי באנגלית"</b> <span>כדי ש-Claude יכתוב כמוך, בכל פעם, בלי הסבר.</span></li>
       </ul>
-      <p class="note"><b>מה בונים היום:</b> דף מצגת לדירה אחת בתיקייה <bdi class="mono">דפים</bdi>, שנפתח בדפדפן, וגרסת PDF שלו שאפשר לשלוח אחרי שקראת ואישרת.</p>
+      <p class="note"><b>מה בונים היום:</b> שלושה מיילים אמיתיים שאתה שולח, וקובץ <bdi class="mono">הקול-שלי-באנגלית.md</bdi> בתיקייה <bdi class="mono">מיילים</bdi>.</p>
     </section>
 
     <!-- 3 -->
     <section class="slide">
-      <div class="kick">היום נלמד</div>
-      <h2>שישה דברים שחוזרים בכל בנייה</h2>
+      <div class="kick">מה נעשה היום</div>
+      <h2>חמישה שלבים, על חומר אמיתי שלך</h2>
       <div class="rule"></div>
       <ul class="num">
-        <li><b>מה זה דף אינטרנט</b> <span>קובץ מסוג HTML שהדפדפן יודע להציג. הוא יכול לחיות רק במחשב שלך, בלי לעלות לאינטרנט.</span></li>
-        <li><b>תהליך בנייה בחמישה שלבים</b> <span>תדריך, בנייה, בדיקה, תיקון, שמירה. אותו תהליך לכל דבר שנבנה בהמשך.</span></li>
-        <li><b>תדריך טוב</b> <span>למי הדף, מאיזה חומר, מה יש בו, ואיך הוא נראה. ככה Claude לא ממציא.</span></li>
-        <li><b>בדיקה לפני שמשהו יוצא</b> <span>כל מספר מול דף הנתונים, תרגום חזרה לעברית, ובדיקה ברוחב של טלפון.</span></li>
-        <li><b>תיקון חלק אחרי חלק</b> <span>שינוי אחד בכל בקשה. קל לבדוק, וקל להחזיר.</span></li>
-        <li><b>שמירה כ-PDF</b> <span>מה ששולחים ללקוח הוא ה-PDF, ורק אחרי שקראת אותו עד הסוף.</span></li>
+        <li><b>מייל ראשון</b> <span>מנקודות בעברית למייל באנגלית.</span></li>
+        <li><b>מכווננים טון</b> <span>שתי גרסאות, בוחרים אחת, ומתקנים עד שזה נשמע כמוך.</span></li>
+        <li><b>תשובה למייל של לקוח, והודעת וואטסאפ</b> <span>על חומר אמיתי שהבאת.</span></li>
+        <li><b>בדיקה לפני שליחה</b> <span>תרגום חזרה לעברית, ואתה שולח.</span></li>
+        <li><b>הקול שלך</b> <span>Claude כותב את <bdi class="mono">הקול-שלי-באנגלית.md</bdi> מתוך המיילים שאישרת.</span></li>
       </ul>
+      <p class="note"><b>להביא לשיעור:</b> את שלושת המיילים מהמשימה של השבוע, עם נקודות בעברית לכל אחד, ואת המיילים הישנים שאתה אוהב. בלי שמות וטלפונים.</p>
     </section>
 
     <!-- 4 -->
     <section class="slide">
-      <div class="kick">מה זה דף אינטרנט</div>
-      <h2>קובץ שהדפדפן יודע להציג</h2>
+      <div class="kick">המסלול של כל מייל</div>
+      <h2>חמישה שלבים, תמיד באותו סדר</h2>
       <div class="rule"></div>
-      <p class="lead">דף אינטרנט הוא קובץ עם הסיומת html. בתוכו כתוב מה יש בדף: כותרות, טקסט, תמונות וצבעים. <b>הדפדפן (אצלנו Chrome) קורא את הקובץ, ומציג דף.</b></p>
-      <div class="compare">
-        <div class="card good"><span class="lbl mono">במחשב שלך · היום</span><ul>
-          <li>הקובץ יושב בתיקייה דפים</li>
-          <li>רק אתה רואה אותו</li>
-          <li>נפתח בלחיצה כפולה, או ב"תפתח בדפדפן"</li>
-          <li>ללקוח שולחים PDF, אחרי שבדקת</li></ul></div>
-        <div class="card"><span class="lbl mono" style="color:var(--txt-dim)">באינטרנט · לא היום</span><ul>
-          <li>הדף עולה לשרת ומקבל כתובת</li>
-          <li>כל מי שיש לו את הכתובת, רואה</li>
-          <li>אפשרות לשלב ב', עם בדיקות נוספות</li></ul></div>
-      </div>
-      <p class="note"><b>למה לא באינטרנט?</b> כי דף באוויר הוא פרסום. קודם לומדים לבנות ולבדוק, במקום שבו טעות לא מזיקה.</p>
+      <ul class="num">
+        <li><b>נקודות בעברית</b> <span>כמו שהן בראש, עם מטרה ואורך.</span></li>
+        <li><b>טיוטה באנגלית</b> <span>Claude כותב. במקום שם: [Name].</span></li>
+        <li><b>כיוונון טון</b> <span>תיקון קצר, באותה שיחה.</span></li>
+        <li><b>תרגום חזרה לעברית</b> <span>בודקים שזה מה שהתכוונת.</span></li>
+        <li><b>אתה שולח</b> <span>מתוכנת המייל שלך, עם השם האמיתי.</span></li>
+      </ul>
+      <p class="note">לכל צעד בשקפים הבאים: מה עושים, למה זה חשוב, וממה נזהרים. כל בקשה אפשר להעתיק בכפתור.</p>
     </section>
 
     <!-- 5 -->
     <section class="slide">
-      <div class="kick">התהליך</div>
-      <h2>חמישה שלבים, בכל בנייה</h2>
+      <div class="kick">עושים ביחד · צעד 01 מתוך 07</div>
+      <h2>נקודות בעברית, מייל באנגלית</h2>
       <div class="rule"></div>
-      <ul class="num">
-        <li><b>תדריך</b> <span>מה בונים, למי, מאיזה חומר, ואיך זה נראה. Claude כותב, אתה מאשר.</span></li>
-        <li><b>בנייה</b> <span>Claude כותב את הקובץ ושומר בתיקייה דפים.</span></li>
-        <li><b>בדיקה</b> <span>פותחים בדפדפן, ועוברים לפי רשימה.</span></li>
-        <li><b>תיקון</b> <span>שינוי אחד בכל בקשה. בודקים, וממשיכים.</span></li>
-        <li><b>שמירה</b> <span>PDF לשליחה, והתדריך נשמר לדירה הבאה.</span></li>
-      </ul>
-      <p class="note">זה בדיוק הסבב מול האדריכלית: בריף, תוכנית, הערות, תיקון ואישור. רק שכאן סבב לוקח דקות.</p>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>נכנסים במסלול הקבוע, New Session. בוחרים אחד משלושת המיילים שהכנת. כותבים את הנקודות בעברית, כמו שהן בראש, ומוסיפים מה המטרה ומה האורך. שולחים.</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>אתה יודע מה להגיד. Claude יודע איך להגיד את זה באנגלית טובה. ככה אתה חושב בעברית, והלקוח קורא אנגלית ברמה גבוהה.</li></ul></div>
+      </div>
+      <p class="note"><b>ממה נזהרים:</b> במקום שם הלקוח כותבים [Name]. את השם האמיתי מוסיפים בתוכנת המייל, לא אצל Claude.</p>
+      <div class="pbox"><p class="pcap">מייל מנקודות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>כתוב מייל באנגלית ללקוח שמתעניין בדירה בפרויקט שלי. במקום השם שלו כתוב [Name].
+המטרה: [מה אני רוצה שיקרה, למשל: לקבוע ביקור / לשלוח חומר / לענות על שאלה].
+הנקודות שלי בעברית:
+- [נקודה]
+- [נקודה]
+- [נקודה]
+טון: חם ומדויק, יוקרתי בשקט, בלי מילים מכירתיות.
+אורך: עד [מספר] שורות.
+אל תוסיף הבטחות, מועדים, מחירים או פרטים שלא כתבתי. מה שחסר, סמן [להשלים].</pre></div>
     </section>
 
     <!-- 6 -->
     <section class="slide">
-      <div class="kick">תדריך טוב</div>
-      <h2>ארבע שאלות לפני שבונים</h2>
+      <div class="kick">דוגמה</div>
+      <h2>מנקודות למייל</h2>
       <div class="rule"></div>
       <div class="grid2">
-        <div class="card"><span class="tag">למי</span><h3>סוג הלקוח, בלי שם</h3><p>לקוח דובר אנגלית. זה קובע את השפה ואת הטון.</p></div>
-        <div class="card hi"><span class="tag">מאיזה חומר</span><h3>רק דף הנתונים והתמונות</h3><p>שום פרט שלא כתוב שם. זה הכלל שמונע המצאות.</p></div>
-        <div class="card"><span class="tag">מה בדף</span><h3>חלקים, בסדר</h3><p>כותרת, תיאור קצר, נתונים, מה מיוחד, תמונות, ומשפט סיום.</p></div>
-        <div class="card"><span class="tag">איך זה נראה</span><h3>שלוש מילים</h3><p>למשל: שקט, יוקרתי, מדויק. כמו הפרויקטים שלך.</p></div>
+        <div class="pbox"><p class="pcap">הנקודות שלך, בעברית</p><pre>- תודה על הביקור אתמול
+- אשלח תוכנית של הדירה
+- מציע שיחה קצרה בשבוע הבא
+- בלי לחץ</pre></div>
+        <div class="pbox"><p class="pcap">המייל של Claude, באנגלית</p><pre dir="ltr" style="direction:ltr;text-align:left">Dear [Name],
+
+Thank you for visiting yesterday. It was a pleasure to show you the apartment.
+
+As we discussed, I am attaching the floor plan.
+
+Would a short call next week suit you? I would be glad to answer any questions.
+
+Warm regards,
+[Your name]</pre></div>
       </div>
-      <div class="pbox"><p class="pcap">דוגמה לסדר החלקים בדף באנגלית</p><pre dir="ltr" style="direction:ltr;text-align:left">Residence [name]
-Key facts: floor · size · rooms · views
-What makes it special
-Gallery (renders marked "Artist's impression")
-Let's talk</pre></div>
+      <p class="note">דוגמה בדויה. אין במייל מועד מדויק, מחיר או הבטחה, כי לא היו בנקודות.</p>
     </section>
 
     <!-- 7 -->
     <section class="slide">
-      <div class="kick">בזמן הבנייה</div>
-      <h2>מה Claude עושה, ומה אתה מאשר</h2>
+      <div class="kick">עושים ביחד · צעד 02 מתוך 07</div>
+      <h2>מכווננים טון</h2>
       <div class="rule"></div>
-      <ul class="b">
-        <li><b>קורא</b><span>את דף הנתונים בתיקייה דירות, ואת התמונות.</span></li>
-        <li><b>כותב קובץ אחד</b><span>בתיקייה דפים. חלון אישור: איזה קובץ, ואיפה.</span></li>
-        <li><b>פותח בדפדפן</b><span>חלון אישור לפקודה שפותחת את הדף. היא לא משנה כלום.</span></li>
-        <li><b>מדווח</b><span>מה עשה, ומה לא היה ברור לו. את זה קוראים.</span></li>
-      </ul>
-      <p class="note"><b>כלל הבנייה:</b> קוראים מהתיקייה דירות, וכותבים רק בתיקייה דפים. בקשה לשנות משהו אחר? "לא".</p>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>מבקשים שתי גרסאות של אותו מייל, בטון שונה. בוחרים אחת, ומתקנים בתיקון קצר: "חם יותר", "קצר יותר", "פחות מכירתי".</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>ללקוחות ברמה הזאת, הטון הוא חלק מהמסר. מייל מכירתי מדי מרגיש זול. מייל יבש מדי מרגיש מרוחק.</li></ul></div>
+      </div>
+      <p class="note"><b>ממה נזהרים:</b> יוקרתי לא אומר מילים גבוהות ותארים מפוצצים. באנגלית, יוקרה נשמעת שקטה ומדויקת. יותר מדי <bdi dir="ltr">stunning</bdi> או <bdi dir="ltr">exclusive</bdi>? מבקשים להוריד.</p>
+      <div class="pbox"><p class="pcap">שתי גרסאות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>תן לי שתי גרסאות של המייל: אחת חמה ואישית יותר, ואחת קצרה ועניינית.
+מתחת לכל גרסה, משפט אחד בעברית: מה ההבדל ביניהן.</pre></div>
+      <div class="pbox"><p class="pcap">כיוונון טון · להעתקה</p><button class="copy" type="button">העתקה</button><pre>קח את הגרסה [הראשונה / השנייה] ותעשה אותה [חמה יותר / קצרה יותר / פחות מכירתית].
+אל תשנה את התוכן, רק את הטון.</pre></div>
     </section>
 
     <!-- 8 -->
     <section class="slide">
-      <div class="kick">בדיקה</div>
-      <h2>שש בדיקות לפני שמשהו יוצא</h2>
+      <div class="kick">טון</div>
+      <h2>ארבע מילים לטון</h2>
       <div class="rule"></div>
-      <ul class="num">
-        <li><b>כל מספר</b> זהה לדף הנתונים: קומה, שטח, חדרים, כיוונים.</li>
-        <li><b>אין תוספות</b> שלא כתובות בדף הנתונים, גם אם הן נשמעות טוב.</li>
-        <li><b>הדמיה מסומנת</b> "Artist's impression", כלומר הדמיה להמחשה.</li>
-        <li><b>האנגלית</b>: Claude מתרגם חזרה לעברית, ואתה קורא.</li>
-        <li><b>בטלפון</b>: מצמצמים את חלון הדפדפן לרוחב צר, והכול נקרא.</li>
-        <li><b>אין שם של לקוח</b>, ואין פרט שלא היית רוצה שיגיע לאדם זר.</li>
-      </ul>
+      <div class="grid2">
+        <div class="card"><span class="tag">חם</span><h3>אישי, בלי להתחנף</h3><p><bdi dir="ltr">It was a pleasure to meet you.</bdi></p></div>
+        <div class="card"><span class="tag">מדויק</span><h3>עובדות, בלי ערפל</h3><p><bdi dir="ltr">I am attaching the floor plan we discussed.</bdi></p></div>
+        <div class="card hi"><span class="tag">יוקרתי</span><h3>שקט ובטוח</h3><p><bdi dir="ltr">I would be glad to arrange a private visit.</bdi></p></div>
+        <div class="card"><span class="tag">קצר</span><h3>מה שצריך, ולא יותר</h3><p><bdi dir="ltr">Happy to send the floor plan.</bdi></p></div>
+      </div>
     </section>
 
     <!-- 9 -->
     <section class="slide">
-      <div class="kick">תיקון</div>
-      <h2>חלק אחרי חלק</h2>
+      <div class="kick">מילים</div>
+      <h2>מה נשמע זול, ומה נשמע נכון</h2>
       <div class="rule"></div>
       <div class="compare">
-        <div class="card bad"><span class="lbl mono">בקשה אחת גדולה</span><ul>
-          <li>"תשפר את כל הדף"</li>
-          <li>קשה לדעת מה השתנה</li>
-          <li>תיקון אחד שובר משהו אחר</li></ul></div>
-        <div class="card good"><span class="lbl mono">תיקון אחד בכל פעם</span><ul>
-          <li>"את הכותרת העליונה: יותר קצרה"</li>
-          <li>בודקים בדפדפן, ורק אז הבא בתור</li>
-          <li>התקלקל? "תחזיר את החלק הזה למה שהיה"</li></ul></div>
+        <div class="card bad"><span class="lbl mono">נשמע מכירתי</span><ul>
+          <li><bdi dir="ltr">An amazing opportunity!</bdi></li>
+          <li><bdi dir="ltr">Don&#x27;t miss out!</bdi></li>
+          <li><bdi dir="ltr">Truly stunning and exclusive</bdi></li></ul></div>
+        <div class="card good"><span class="lbl mono">נשמע שקט ומדויק</span><ul>
+          <li><bdi dir="ltr">I would be glad to show you the apartment.</bdi></li>
+          <li><bdi dir="ltr">Please let me know what suits you.</bdi></li>
+          <li><bdi dir="ltr">I am happy to answer any questions.</bdi></li></ul></div>
       </div>
-      <p class="note">אפשר גם לצלם את החלק במסך (<bdi class="mono" dir="ltr">Command + Shift + 4</bdi>), להוסיף את התמונה לשיחה, ולכתוב: "החלק הזה, תתקן ככה".</p>
     </section>
 
     <!-- 10 -->
     <section class="slide">
-      <div class="kick">שמירה ושליחה</div>
-      <h2>PDF, ואתה שולח</h2>
+      <div class="kick">עושים ביחד · צעד 03 מתוך 07</div>
+      <h2>תשובה למייל שקיבלת</h2>
       <div class="rule"></div>
-      <div class="grid2">
-        <div class="card hi"><span class="tag">שמירה כ-PDF</span><h3><bdi dir="ltr">Command + P</bdi> בדפדפן</h3><p>בחלון ההדפסה בוחרים לשמור כ-PDF, ושומרים בתיקייה דפים. פותחים את ה-PDF וקוראים אותו עד הסוף.</p></div>
-        <div class="card"><span class="tag">לדירה הבאה</span><h3>אותו תדריך</h3><p>דף נתונים אחר, תיקיית תמונות אחרת, ואותו תדריך בדיוק. בנייה של דקות.</p></div>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>מדביקים מייל של לקוח, אחרי שמחקת ממנו שם, טלפון וכתובת מייל. קודם מבקשים מ-Claude להסביר בעברית מה הלקוח שואל. אחר כך נותנים לו את הנקודות שלך לתשובה.</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>אם מבינים לא נכון את השאלה, גם התשובה הכי יפה לא עוזרת. שני שלבים, וזה כמעט לא לוקח זמן.</li></ul></div>
       </div>
+      <p class="note"><b>ממה נזהרים:</b> לפעמים Claude עונה גם על שאלות שלא נתת עליהן תשובה. מה שלא אמרת, נמחק או מסומן [להשלים].</p>
+      <div class="pbox"><p class="pcap">שלב 1: להבין את המייל · להעתקה</p><button class="copy" type="button">העתקה</button><pre>זה מייל שקיבלתי מלקוח. מחקתי ממנו שם, טלפון וכתובת מייל.
+[להדביק כאן את המייל]
+
+לפני שעונים: תכתוב לי בעברית, בשלוש נקודות, מה הוא שואל, מה הוא מבקש, ואם יש משהו שלא ברור או שכדאי לשים אליו לב.</pre></div>
+      <div class="pbox"><p class="pcap">שלב 2: לנסח תשובה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>עכשיו נסח תשובה באנגלית. הנקודות שלי בעברית:
+- [נקודה]
+- [נקודה]
+ענה רק על מה שכתבתי. על שאלה שלא נתתי לה תשובה, כתוב [להשלים] ואל תמציא.</pre></div>
     </section>
 
     <!-- 11 -->
-    <section class="slide rule-slide">
-      <div class="kick">הכלל של היום</div>
-      <p class="huge"><b>Claude בונה.</b><br>אתה בודק, ואתה שולח.</p>
+    <section class="slide">
+      <div class="kick">עושים ביחד · צעד 04 מתוך 07</div>
+      <h2>הודעת וואטסאפ קצרה</h2>
       <div class="rule"></div>
-      <ul class="b">
-        <li><b>כל מספר עובר עליך</b><span>ניסוח יפה לא מחליף נתון נכון.</span></li>
-        <li><b>הדף נשאר במחשב</b><span>מה שיוצא החוצה הוא PDF שקראת, ממך.</span></li>
-      </ul>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>אותו רעיון, בגרסה קצרה: שתיים או שלוש שורות באנגלית, בלי פתיחה רשמית. מעתיקים עם <bdi class="mono" dir="ltr">Command+C</bdi> ומדביקים בוואטסאפ במחשב.</p>
+        <div class="check"><b>למה זה חשוב</b><ul>
+          <li>הרבה מהקשר עם לקוחות קורה בוואטסאפ. הודעה קצרה וטובה עושה את העבודה, בלי לעבור דרך Google Translate.</li></ul></div>
+      </div>
+      <p class="note"><b>ממה נזהרים:</b> בוואטסאפ קל לשלוח מהר מדי. גם הודעה קצרה עוברת את הבדיקה של הצעד הבא.</p>
+      <div class="pbox"><p class="pcap">הודעת וואטסאפ · להעתקה</p><button class="copy" type="button">העתקה</button><pre>כתוב הודעת וואטסאפ קצרה באנגלית ללקוח: שתיים או שלוש שורות, בלי פתיחה רשמית.
+מה אני רוצה להגיד: [בעברית, במילים שלי].
+טון: חם ואישי.</pre></div>
     </section>
 
     <!-- 12 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 1 מתוך 6</div>
-      <h2>מכינים תיקייה לתמונות</h2>
+      <div class="kick">עושים ביחד · צעד 05 מתוך 07</div>
+      <h2>בדיקה לפני שליחה: תרגום חזרה</h2>
       <div class="rule"></div>
-      <div class="ex">
-        <div class="ex-top"><span class="ex-badge mono">מה עושים</span><span class="ex-time mono">צעד 01</span></div>
-        <p class="goal">בתוך <bdi class="mono">דפים</bdi> יוצרים תיקייה בשם <bdi class="mono">תמונות-[כינוי לדירה]</bdi>, ב-Finder או בבקשה ל-Claude. גוררים אליה שלוש עד חמש תמונות: הדמיות משיעור 8, צילומים, או תוכנית הדירה.</p>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>לפני כל שליחה מבקשים מ-Claude לתרגם את הנוסח חזרה לעברית, משפט אחרי משפט. קוראים בעברית ושואלים: זה מה שהתכוונתי? יש הבטחה, מועד או מספר שלא אמרתי?</p>
         <div class="check"><b>למה זה חשוב</b><ul>
-          <li>Claude עובד רק עם מה שנמצא בתיקייה. ככה ברור לו, וגם לך, מאיזה חומר הדף בנוי</li></ul></div>
+          <li>אתה חותם על המייל. התרגום חזרה מראה לך בדיוק מה הלקוח יקרא, גם כשהאנגלית מורכבת.</li></ul></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> רק תמונות שמותר לך להשתמש בהן. בלי אנשים, בלי מסמכים ובלי שום פרט של לקוח בתמונה.</p>
-      <p class="note">בכל הבקשות של היום מחליפים את <b>[כינוי לדירה]</b> בשם הקובץ של הדירה מתיקיית <bdi class="mono">דירות</bdi>.</p>
+      <p class="note"><b>ממה נזהרים:</b> משפטים כמו <bdi dir="ltr">we guarantee</bdi> או <bdi dir="ltr">will be ready by</bdi>, וכל מחיר, נבדקים פעמיים. אם לא אמרת את זה, זה יוצא מהמייל.</p>
+      <div class="pbox"><p class="pcap">תרגום חזרה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>לפני שאני שולח: תרגם לי את הנוסח האחרון חזרה לעברית, משפט אחרי משפט.
+אחר כך סמן כל משפט שיכול להישמע כמו הבטחה, התחייבות למועד, מחיר, או פרט שלא אני נתתי.</pre></div>
     </section>
 
     <!-- 13 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 2 מתוך 6</div>
-      <h2>Claude קורא את דף הנתונים, ושואל</h2>
+      <div class="kick">לפני שליחה</div>
+      <h2>תרגום חזרה: מה מחפשים</h2>
       <div class="rule"></div>
-      <div class="ex">
-        <div class="ex-top"><span class="ex-badge mono">מה עושים</span><span class="ex-time mono">צעד 02</span><span class="model mono">OPUS</span></div>
-        <p class="goal">שיחה חדשה במסלול הקבוע, ואז הבקשה שלמטה. Claude קורא את הקובץ ואת התמונות, ושואל אותך עד חמש שאלות, אחת בכל פעם.</p>
-        <div class="pbox"><p class="pcap">קריאה ושאלות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>קרא את הקובץ [כינוי לדירה].md בתיקייה דירות, ואת התמונות בתיקייה דפים/תמונות-[כינוי לדירה].
-אני רוצה לבנות מזה דף מצגת לדירה, ללקוח דובר אנגלית.
-לפני שאתה בונה משהו: שאל אותי עד 5 שאלות, אחת בכל פעם, על מה שחסר או לא ברור. אל תכתוב שום קובץ עדיין.</pre></div>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>הוא מגלה מה חסר לפני הבנייה, ולא אחריה. שאלה עכשיו חוסכת חמישה תיקונים אחר כך</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> עונים רק במה שנכון היום. "עוד לא ידוע" זו תשובה טובה. מחיר ותנאים: אתה מחליט אם הם בכלל נכנסים לדף.</p>
+      <ul class="b">
+        <li><b>הבטחות</b> <span>"מובטח", "בוודאות". אם לא אמרת, זה יוצא.</span></li>
+        <li><b>מועדים</b> <span>"יהיה מוכן עד...". רק מה שאתה נתת.</span></li>
+        <li><b>מספרים ומחירים</b> <span>בודקים כל מספר מול מה שאתה כתבת.</span></li>
+        <li><b>הטון</b> <span>זה נשמע כמוך? אם לא, תיקון קצר ושוב בדיקה.</span></li>
+      </ul>
     </section>
 
     <!-- 14 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 3 מתוך 6</div>
-      <h2>התדריך: Claude כותב, אתה מאשר</h2>
+      <div class="kick">עושים ביחד · צעד 06 מתוך 07</div>
+      <h2>שולחים, אתה</h2>
       <div class="rule"></div>
-      <div class="ex">
-        <div class="ex-top"><span class="ex-badge mono">מה עושים</span><span class="ex-time mono">צעד 03</span></div>
-        <p class="goal">מדביקים את הבקשה שלמטה. Claude מראה לך את התדריך בשיחה. קוראים, מתקנים במילים שלך, ורק אז מאשרים שמירה.</p>
-        <div class="pbox"><p class="pcap">התדריך · להעתקה</p><button class="copy" type="button">העתקה</button><pre>כתוב תדריך לבניית הדף, בעברית, בקובץ דפים/תדריך-דף-דירה.md. כלול:
-- למי הדף: לקוח דובר אנגלית, בלי שם.
-- שפה: אנגלית ברמה גבוהה, בקול שלי, לפי הקובץ "הקול שלי באנגלית" בתיקייה מיילים.
-- חלקים: כותרת, תיאור קצר, הנתונים העיקריים, מה מיוחד בדירה, תמונות, ומשפט סיום שמזמין לדבר איתי.
-- מראה: שקט, יוקרתי, הרבה רווח, תמונות גדולות. נראה טוב גם בטלפון, וגם כשמדפיסים ל-PDF.
-- כללים: כל מספר וכל עובדה רק מתוך דף הנתונים. לא להוסיף תכונות, הבטחות או סופרלטיבים שלא כתובים שם. כל הדמיה מסומנת "Artist's impression". בלי שמות של לקוחות. מחיר רק אם אמרתי במפורש.
-הראה לי את התדריך בשיחה לפני שאתה שומר.</pre></div>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>מעתיקים את הנוסח הסופי מהלוח של Claude, מדביקים ב-Outlook, מוסיפים את שם הלקוח, וקוראים פעם אחרונה. ואז אתה שולח.</p>
         <div class="check"><b>למה זה חשוב</b><ul>
-          <li>התדריך הוא ההוראות לבנייה, כמו בריף לאדריכלית. אם הוא ברור, הבנייה מדויקת</li>
-          <li>והדירה הבאה תהיה מהירה, כי התדריך כבר מוכן</li></ul></div>
+          <li>זה הכלל של הקורס: AI מכין, אתה שולח. Claude לא שולח שום דבר ללקוח.</li></ul></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> בודקים שכתוב בו "כל מספר ועובדה רק מתוך דף הנתונים", ושהדמיה מסומנת כהדמיה. שתי השורות האלה הן מה שמונע המצאות.</p>
+      <p class="note"><b>ממה נזהרים:</b> אחרי ההדבקה בודקים שהשורות לא נשברו, שהחתימה שלך במקום, ושלא נשארה בסוף שורה בעברית.</p>
     </section>
 
     <!-- 15 -->
-    <section class="slide">
-      <div class="kick">עושים ביחד · צעד 4 מתוך 6</div>
-      <h2>בנייה, ופתיחה בדפדפן</h2>
+    <section class="slide rule-slide">
+      <div class="kick">כלל לקורס</div>
+      <p class="huge"><b>מה שיוצא בשמך,</b><br>עבר את העיניים שלך. בעברית.</p>
       <div class="rule"></div>
-      <div class="ex">
-        <div class="ex-top"><span class="ex-badge mono">מה עושים</span><span class="ex-time mono">צעד 04</span></div>
-        <p class="goal">מדביקים את בקשת הבנייה. מופיעים שני חלונות אישור: כתיבת קובץ אחד בתיקייה <bdi class="mono">דפים</bdi>, ופקודה שפותחת אותו בדפדפן. קוראים, ומאשרים.</p>
-        <div class="pbox"><p class="pcap">הבנייה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>בנה את הדף לפי דפים/תדריך-דף-דירה.md, בקובץ HTML אחד: דפים/[כינוי לדירה].html.
-השתמש רק בתמונות מהתיקייה דפים/תמונות-[כינוי לדירה]. אל תשנה שום קובץ בתיקייה דירות.
-כשסיימת, פתח את הדף בדפדפן, וספר לי בשלוש שורות מה עשית ומה לא היה ברור לך.</pre></div>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>בפעם הראשונה אתה רואה את הדף כמו שהלקוח יראה אותו. מכאן העבודה היא שלך: להסתכל ולהגיד מה לשנות</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> בבנייה Claude רק קורא מהתיקייה <bdi class="mono">דירות</bdi>, וכותב רק בתיקייה <bdi class="mono">דפים</bdi>. אם הוא מבקש לשנות משהו ב-<bdi class="mono">דירות</bdi>, לוחצים "לא".</p>
+      <ul class="b">
+        <li><b>AI מכין, אתה שולח</b> <span>Claude לא שולח שום דבר ללקוח.</span></li>
+        <li><b>תרגום חזרה, לפני כל שליחה</b> <span>גם בהודעת וואטסאפ קצרה.</span></li>
+      </ul>
     </section>
 
     <!-- 16 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 5 מתוך 6</div>
-      <h2>בדיקה: Claude בודק, ואתה בודק</h2>
+      <div class="kick">עושים ביחד · צעד 07 מתוך 07</div>
+      <h2>הקול שלך באנגלית</h2>
       <div class="rule"></div>
-      <div class="ex">
-        <div class="ex-top"><span class="ex-badge mono">מה עושים</span><span class="ex-time mono">צעד 05</span></div>
-        <p class="goal">מדביקים את בקשת הבדיקה. Claude משווה כל מספר לדף הנתונים ומתרגם את הדף לעברית. אחר כך אתה עובר על הדף בעיניים, ומצמצם את חלון הדפדפן לרוחב צר, כמו טלפון.</p>
-        <div class="pbox"><p class="pcap">הבדיקה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>בדוק את דפים/[כינוי לדירה].html מול הקובץ [כינוי לדירה].md בתיקייה דירות:
-1. רשימה של כל מספר ועובדה בדף, וליד כל אחד: מופיע בדף הנתונים, או לא.
-2. כל משפט שמבטיח משהו, או מתאר משהו שלא כתוב בדף הנתונים.
-3. תרגום של כל הטקסט בדף לעברית, כדי שאקרא בדיוק מה כתוב.
-אל תתקן כלום עדיין. רק תראה לי.</pre></div>
+      <div class="do">
+        <div class="do-h"><b>מה עושים</b></div>
+        <p>אחרי שלושה מיילים שאישרת, מבקשים מ-Claude לכתוב קובץ בשם <bdi class="mono">הקול-שלי-באנגלית.md</bdi> בתיקייה <bdi class="mono">מיילים</bdi>. הוא כותב איך אתה פותח וחותם, מה האורך, ואילו מילים כן ולא. ומוסיפים שורה ל-<bdi class="mono" dir="ltr">CLAUDE.md</bdi>: לפני כל מייל באנגלית, לקרוא את הקובץ.</p>
         <div class="check"><b>למה זה חשוב</b><ul>
-          <li>שתי בדיקות: Claude מוצא אי-התאמות מהר, ואתה יודע מה נכון באמת</li>
-          <li>ניסוח יפה יכול להסתיר מספר לא נכון</li></ul></div>
+          <li>בפעם הבאה לא צריך להסביר את הטון. Claude פותח את הקובץ וכותב כמוך מההתחלה.</li></ul></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> "Claude בדק" לא מחליף את הקריאה שלך. אתה מכיר את הדירה, הוא לא. ואם יש הדמיה, בודקים שהסימון שלה מופיע.</p>
+      <p class="note"><b>ממה נזהרים:</b> אם הדבקת מיילים ישנים כדוגמה, מוחקים מהם קודם שמות וטלפונים. בקובץ הקול נשארים רק סגנון ומשפטים כלליים, בלי פרטים של לקוחות.</p>
+      <div class="pbox"><p class="pcap">הקול שלי באנגלית · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני רוצה שתכתוב כמוני באנגלית. קרא את המיילים שאישרתי בשיחה הזאת, ואת הדוגמאות שהדבקתי.
+צור קובץ בשם הקול-שלי-באנגלית.md בתיקייה מיילים, ובו:
+1. איך אני פותח מייל, ואיך אני חותם.
+2. האורך הרגיל של מייל ושל הודעת וואטסאפ.
+3. הטון שלי, בשלוש מילים.
+4. מילים וביטויים שאני משתמש בהם, ומילים שאני לא רוצה.
+5. שלוש דוגמאות קצרות של משפטים בסגנון שלי, בלי שמות ופרטים של לקוחות.
+אחר כך הוסף ל-CLAUDE.md שורה אחת: לפני כל מייל או הודעה באנגלית, קרא את מיילים/הקול-שלי-באנגלית.md.
+הראה לי את שני השינויים לפני שאתה שומר.</pre></div>
     </section>
 
     <!-- 17 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 6 מתוך 6</div>
-      <h2>תיקון אחד בכל פעם, ושמירה כ-PDF</h2>
+      <div class="kick">הקול שלך</div>
+      <h2>מה יש בקובץ הקול-שלי-באנגלית.md</h2>
       <div class="rule"></div>
-      <div class="ex">
-        <div class="ex-top"><span class="ex-badge mono">מה עושים</span><span class="ex-time mono">צעד 06</span></div>
-        <p class="goal">לכל תיקון, בקשה אחת (למטה). בודקים בדפדפן, ורק אז התיקון הבא. כשהדף מוכן: בדפדפן <bdi class="mono" dir="ltr">Command + P</bdi>, ובחלון ההדפסה בוחרים לשמור כ-PDF, בתיקייה <bdi class="mono">דפים</bdi>.</p>
-        <div class="pbox"><p class="pcap">תיקון אחד · להעתקה</p><button class="copy" type="button">העתקה</button><pre>בדף דפים/[כינוי לדירה].html, רק בחלק [איזה חלק, למשל: הכותרת העליונה]: [מה לשנות, למשל: יותר קצרה, בלי סימן קריאה].
-אל תיגע בשום חלק אחר. אחרי השינוי, פתח שוב את הדף בדפדפן.</pre></div>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>תיקונים קטנים קל לבדוק, וקל להחזיר</li>
-          <li>ה-PDF הוא מה שיוצא החוצה, ולכן הוא הגרסה שקוראים עד הסוף</li></ul></div>
+      <div class="grid2">
+        <div class="card"><span class="tag">01</span><h3>פתיחה וחתימה</h3><p>איך אתה מתחיל מייל, ואיך אתה מסיים.</p></div>
+        <div class="card"><span class="tag">02</span><h3>אורך</h3><p>מייל רגיל, והודעת וואטסאפ.</p></div>
+        <div class="card"><span class="tag">03</span><h3>טון בשלוש מילים</h3><p>למשל: חם, מדויק, שקט.</p></div>
+        <div class="card"><span class="tag">04</span><h3>מילים כן ולא</h3><p>מה אתה אוהב לכתוב, ומה לא.</p></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> לפני ששולחים: פותחים את ה-PDF עצמו וקוראים אותו. הדף לא עולה לאינטרנט. ואם שולחים ללקוח, אתה שולח, מהמייל שלך.</p>
+      <p class="note">הקובץ בתיקייה <b>מיילים</b>, ושורה ב-CLAUDE.md אומרת ל-Claude לקרוא אותו לפני כל מייל באנגלית.</p>
     </section>
 
     <!-- 18 -->
     <section class="slide">
-      <div class="kick">ספריית הבקשות</div>
-      <h2>עוד שלוש בקשות לשיעור הזה</h2>
+      <div class="kick">התרגיל</div>
+      <h2>עכשיו אתה: שני המיילים הנותרים</h2>
       <div class="rule"></div>
-      <p class="lead">מעתיקים, מדביקים בלוח של Claude, ומחליפים את מה שבסוגריים המרובעים. [כינוי לדירה] הוא שם הקובץ של הדירה בתיקייה דירות. חמש הבקשות של הצעדים (קריאה ושאלות, תדריך, בנייה, בדיקה, תיקון אחד) נמצאות בשקפי "עושים ביחד".</p>
-      <div class="pbox"><p class="pcap">להחזיר אחורה</p><button class="copy" type="button">העתקה</button><pre>השינוי האחרון לא טוב. תחזיר את [החלק] בדף דפים/[כינוי לדירה].html בדיוק למה שהיה לפני הבקשה הקודמת, ואל תשנה שום דבר נוסף. אחר כך פתח שוב בדפדפן.</pre></div>
-      <div class="pbox"><p class="pcap">מוכן לשליחה?</p><button class="copy" type="button">העתקה</button><pre>אני עומד לשמור את דפים/[כינוי לדירה].html כ-PDF ולשלוח ללקוח. תבדוק פעם אחרונה: שגיאות כתיב באנגלית, נתון שלא מופיע בדף הנתונים, הדמיה בלי סימון, או שם של אדם. אחר כך תסביר לי בשלושה צעדים איך שומרים את הדף כ-PDF במק. אל תשלח כלום.</pre></div>
-      <div class="pbox"><p class="pcap">דירה שנייה, אותו תדריך</p><button class="copy" type="button">העתקה</button><pre>בנה דף לדירה נוספת, לפי אותו תדריך בדיוק: דפים/תדריך-דף-דירה.md.
-הנתונים: הקובץ [כינוי לדירה השנייה].md בתיקייה דירות. התמונות: דפים/תמונות-[כינוי לדירה השנייה].
-שמור בשם דפים/[כינוי לדירה השנייה].html, ופתח בדפדפן. אל תשנה את הדף של הדירה הראשונה.</pre></div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span><span class="model mono">OPUS</span>
+          <h3>אותו מסלול, על המייל השני והשלישי שהבאת</h3></div>
+        <p class="goal">אני רק מסתכל. אתה עובר את חמשת השלבים לבד, עם הבקשות מהשקפים הקודמים.</p>
+        <ul class="num">
+          <li>נקודות בעברית, ומייל באנגלית עם [Name] במקום השם.</li>
+          <li>תיקון טון אחד, באותה שיחה.</li>
+          <li>תרגום חזרה לעברית, ומחיקה של כל מה שלא אמרת.</li>
+          <li>מדביק ב-Outlook, מוסיף את השם, קורא פעם אחרונה, ושולח בעצמך.</li>
+        </ul>
+        <div class="check"><b>מה בודקים</b><ul>
+          <li>אין במייל הבטחה, מועד או מחיר שלא נתת</li>
+          <li>אחרי שלושה מיילים מאושרים, אפשר לעבור לקובץ הקול</li></ul></div>
+      </div>
     </section>
 
     <!-- 19 -->
     <section class="slide">
       <div class="kick">מילים חדשות</div>
-      <h2>דף אינטרנט, ועוד ארבע</h2>
+      <h2>חמש מילים מהשיעור</h2>
       <div class="rule"></div>
       <div class="grid2">
-        <div class="card hi"><span class="tag">HTML</span><h3>דף אינטרנט</h3><p>קובץ שבו כתוב מה יש בדף: כותרות, טקסט, תמונות וצבעים. הדפדפן קורא אותו ומציג דף, גם בלי שהוא עולה לאינטרנט.</p></div>
-        <div class="card"><span class="tag">Chrome</span><h3>דפדפן</h3><p>התוכנה שמציגה דפי אינטרנט. אנחנו עובדים עם Chrome.</p></div>
-        <div class="card"><span class="tag">לפני שבונים</span><h3>תדריך</h3><p>ההוראות לבנייה: למי, מאיזה חומר, מה בדף, ואיך הוא נראה.</p></div>
-        <div class="card"><span class="tag">מה ששולחים</span><h3>PDF</h3><p>קובץ שנראה אותו דבר בכל מחשב ובכל טלפון. זה מה ששולחים.</p></div>
-        <div class="card"><span class="tag">על תמונה</span><h3><bdi dir="ltr">Artist's impression</bdi></h3><p>הדמיה להמחשה. מסמנים כך כל תמונה שהיא לא צילום.</p></div>
+        <div class="card hi"><span class="tag mono">Back translation</span><h3>תרגום חזרה</h3><p>Claude מתרגם את המייל שכתב באנגלית חזרה לעברית, רק בשבילך, כדי שתבדוק שהתוכן נכון לפני שליחה.</p><p style="margin-top:8px">"בתרגום חזרה ראיתי שהוא כתב 'מובטח'. מחקתי, ורק אז שלחתי."</p></div>
+        <div class="card"><span class="tag mono">Tone</span><h3>טון</h3><p>איך הטקסט נשמע: חם, יבש, רשמי, מכירתי.</p></div>
+        <div class="card"><span class="tag mono">Placeholder</span><h3>[Name]</h3><p>מקום לשם הלקוח. את השם האמיתי מוסיפים בתוכנת המייל.</p></div>
+        <div class="card"><span class="tag mono">Voice</span><h3>הקול שלי</h3><p>קובץ שמתאר איך אתה כותב, ש-Claude קורא לפני כל מייל.</p></div>
+        <div class="card"><span class="tag mono">Version</span><h3>גרסה</h3><p>עוד נוסח של אותו מייל, כדי לבחור.</p></div>
       </div>
-      <p class="note">"אני לא כותב HTML. Claude כותב, ואני מסתכל על הדף ואומר מה לשנות."</p>
     </section>
 
     <!-- 20 -->
     <section class="slide">
       <div class="kick">המשימה לשבוע</div>
-      <h2>עוד דירה, ואותו תהליך</h2>
+      <h2>שלושה מיילים אמיתיים, ובדיקה של הקול</h2>
       <div class="rule"></div>
-      <p class="lead">בערך 25 דקות, מתי שנוח לך במהלך השבוע.</p>
-      <div class="task">
-        <div class="task-h"><b>המשימה עד השיעור הבא</b><span id="task-count"></span></div>
-        <div class="task-list" id="task-list" data-key="shemer-lesson10-tasks">
-          <label><input type="checkbox"><span>סיימתי את הדף של הדירה מהשיעור, ושמרתי ממנו PDF בתיקייה דפים</span></label>
-          <label><input type="checkbox"><span>קראתי את ה-PDF מההתחלה עד הסוף, ובדקתי כל מספר מול דף הנתונים</span></label>
-          <label><input type="checkbox"><span>בניתי דף לדירה השנייה, עם הבקשה "דירה שנייה, אותו תדריך" מהספרייה</span></label>
-          <label><input type="checkbox"><span>רשמתי תיקון אחד שלא הצלחתי לבקש, כדי להביא לשיעור</span></label>
-        </div>
-        <p class="task-foot">רוצה לשלוח דף ללקוח? רק את ה-PDF, רק אחרי שקראת אותו, ומהמייל שלך. הסימונים נשמרים במחשב הזה בלבד.</p>
+      <p class="lead">בערך 30 דקות במהלך השבוע. המיילים עצמם הם עבודה שאתה עושה בכל מקרה.</p>
+      <div class="tasks-h"><b>עד השיעור הבא</b><span class="tk-count"></span></div>
+      <div class="tasks" data-key="shemer-lesson10-tasks">
+        <label class="tk"><input type="checkbox"><span>שלחתי השבוע שלושה מיילים אמיתיים באנגלית שהכנתי עם Claude, כל אחד אחרי תרגום חזרה לעברית</span></label>
+        <label class="tk"><input type="checkbox"><span>שלחתי לפחות הודעת וואטסאפ אחת באנגלית שנכתבה באותה דרך</span></label>
+        <label class="tk"><input type="checkbox"><span>פתחתי את הקול-שלי-באנגלית.md ותיקנתי בו דבר אחד שלא מדויק</span></label>
+        <label class="tk"><input type="checkbox"><span>בדקתי בשיחה חדשה שמייל חדש כבר יוצא בטון שלי, בלי שהסברתי</span></label>
+        <label class="tk"><input type="checkbox"><span>לשיעור הבא: הכנתי פרטים על שתי דירות (קומה, שטח, כיוונים, מה מיוחד בה), בלי שמות של לקוחות</span></label>
       </div>
+      <p class="note">מייל רגיש או לא בטוח? שולחים לי שאלה לפני ששולחים ללקוח. הסימונים נשמרים במחשב הזה בלבד.</p>
     </section>
 
     <!-- 21 -->
     <section class="slide title-slide">
-      <div class="kick">בשיעור הבא</div>
+      <div class="kick">בשיעור הבא · שיעור 11</div>
       <h1 class="big">השגרה<br>הראשונה שלך</h1>
-      <p class="sub">נוהל אחד שכתוב ב-CLAUDE.md ורץ בבקשה אחת: "אחרי שיחה". להכין: כמה שורות על שיחה אמיתית עם לקוח מהשבוע, בלי שם הלקוח.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 11 · חלק ד</div>
+      <p class="sub">מה זו אוטומציה ומה לא, ונוהל ראשון שרץ במילה אחת.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 05 · חלק ב</div>
     </section>
 
   </main>
@@ -541,7 +558,7 @@ Let's talk</pre></div>
   }
   prev.onclick=function(){show(i-1)}; next.onclick=function(){show(i+1)};
   document.addEventListener('keydown',function(e){
-    if((e.target.tagName==='BUTTON'||e.target.tagName==='INPUT')&&(e.key===' '||e.key==='Enter'))return;
+    if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
     if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
     else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(i-1)}
     else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(slides.length-1)}
@@ -572,27 +589,31 @@ Let's talk</pre></div>
     try{document.execCommand('copy');done()}catch(e){}
     document.body.removeChild(a);
   }
-  var tl=document.getElementById('task-list');
-  if(tl){
-    var tkey=tl.getAttribute('data-key'),tcount=document.getElementById('task-count'),
-        boxes=[].slice.call(tl.querySelectorAll('input[type=checkbox]')),saved=[];
-    try{saved=JSON.parse(localStorage.getItem(tkey)||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
-    var upd=function(){
-      var d=boxes.filter(function(c){return c.checked}).length;
-      tcount.textContent=d===boxes.length?'הכול מוכן ✓':d+' / '+boxes.length;
-    };
-    boxes.forEach(function(c,k){
-      c.checked=saved.indexOf(k)>-1;
-      c.addEventListener('change',function(){
-        var a=[];boxes.forEach(function(b,j){if(b.checked)a.push(j)});
-        try{localStorage.setItem(tkey,JSON.stringify(a))}catch(e){}
-        upd();
-      });
-    });
-    upd();
-  }
   var h=parseInt(location.hash.replace('#',''),10);
   show(isNaN(h)?0:h-1);
+})();
+</script>
+<script>
+(function(){
+  /* המשימה לשבוע: הסימונים נשמרים במחשב הזה (מערך של מספרי השורות שסומנו) */
+  var list=document.querySelector('.tasks'); if(!list)return;
+  var key=list.getAttribute('data-key'),count=list.parentNode.querySelector('.tk-count'),
+      boxes=[].slice.call(list.querySelectorAll('input[type=checkbox]')),saved=[];
+  try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
+  function save(){
+    var on=[];boxes.forEach(function(c,k){if(c.checked)on.push(k)});
+    try{localStorage.setItem(key,JSON.stringify(on))}catch(e){}
+  }
+  function upd(){
+    var d=0;boxes.forEach(function(c){c.parentNode.classList.toggle('on',c.checked);if(c.checked)d++});
+    if(count)count.textContent=d===boxes.length?'הכול מוכן ✓':d+' / '+boxes.length;
+  }
+  boxes.forEach(function(c,k){
+    c.checked=saved.indexOf(k)!==-1;
+    c.addEventListener('change',function(){save();upd()});
+    c.addEventListener('keydown',function(e){if(e.key===' ')e.stopPropagation()});
+  });
+  upd();
 })();
 </script>
 </body>
