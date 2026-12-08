@@ -74,8 +74,8 @@
   {
     "slug": "what-are-ai-agents",
     "order": 13,
-    "status": "draft",
-    "published_at": null
+    "status": "live",
+    "published_at": "2026-12-08"
   },
   {
     "slug": "claude-desktop-vs-browser",
