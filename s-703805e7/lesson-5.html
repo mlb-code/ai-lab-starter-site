@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעור 05 · מיילים על דירות ספציפיות | AI Lab</title>
+<title>שיעור 05 מתוך 12 · שרת מקומי | AI Lab</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,326 +158,325 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
   .pbox pre{max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
-<style>
-/* תוספת לשיעור: פסקאות בתוך קופסת צעד, ותיבות סימון למשימה */
-.do p{margin:0 0 10px;font-size:clamp(15px,1.9vw,17px);color:var(--txt)}
-.do p:last-child{margin-bottom:0}
-.do p b{font-weight:500;color:#fff}
-.ex p b{font-weight:500;color:#fff}
-.pbox:has(.copy)>.pcap{min-height:34px;display:flex;align-items:center;padding-inline-start:84px;margin:0 0 4px}
-.tasks{display:grid;gap:10px;margin-top:2px}
-.tasks-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
-.tasks-h b{font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
-.tasks-h::after{content:"";flex:1;height:1px;background:var(--line)}
-.tasks-h .tk-count{color:var(--amber);order:2}
-.tk{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:rgba(18,23,31,.86);border-radius:4px;padding:12px 14px;cursor:pointer;font-size:clamp(14.5px,1.8vw,16.5px);color:var(--txt);transition:border-color .15s}
-.tk:hover{border-color:var(--amber-soft)}
-.tk input{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;margin:3px 0 0;border:1px solid var(--amber-soft);border-radius:3px;background:transparent;cursor:pointer;display:grid;place-content:center}
-.tk input:checked{background:var(--amber);border-color:var(--amber)}
-.tk input:checked::after{content:"";width:5px;height:9px;border:solid #12100b;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.tk.on{border-color:var(--amber-soft)}
-.tk.on span{color:var(--txt-dim);text-decoration:line-through;text-decoration-color:var(--amber-soft)}
+
+/* המשימה לשבוע: תיבות סימון שנשמרות במחשב הזה */
+.tasks{display:grid;margin-top:2px}
+.tasks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
+.tasks label:first-child{border-top:0;padding-top:2px}
+.tasks input{width:19px;height:19px;margin-top:4px;accent-color:var(--amber);flex:none;cursor:pointer}
+.tasks label:has(input:checked) span{color:var(--txt-faint);text-decoration:line-through}
+/* כפתור ההעתקה לא מסתיר את הכותרת של התיבה */
+.pbox .pcap{padding-inline-start:100px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;vertical-align:middle}
+.dot.g{background:#5f8f6a}.dot.y{background:#d9b23c}.dot.r{background:#c0584a}
+
+.wire{display:grid;gap:8px;max-width:760px;margin-top:6px}
+.wire .w{border:1px solid var(--amber-soft);border-radius:4px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.02)}
+.wire .w b{font-size:17px;font-weight:500}
+.wire .w span{font-size:14px;opacity:.7}
+.wire .w em{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--amber);white-space:nowrap}
+.wire .w.hero{padding:34px 16px}
+.wire .w.sec{padding:18px 16px}
+.wire .w.bar,.wire .w.foot{padding:9px 16px}
+@media(max-width:640px){.wire .w{flex-wrap:wrap}}
+
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;max-width:820px;margin-top:8px}
+.flow .bx{border:1px solid var(--amber-soft);border-radius:4px;padding:18px 16px;text-align:center;background:rgba(255,255,255,.02)}
+.flow .bx b{display:block;font-size:18px;font-weight:500}
+.flow .bx span{display:block;font-size:14px;opacity:.7;margin-top:4px}
+.flow .ar{font-family:var(--mono);font-size:12px;color:var(--amber);text-align:center;line-height:2}
+.addr{font-family:var(--mono);direction:ltr;text-align:left;font-size:clamp(14px,2vw,19px);border:1px solid var(--amber-soft);border-radius:4px;padding:14px 16px;margin-top:8px;max-width:820px;overflow-x:auto;white-space:nowrap}
+.addr i{font-style:normal;color:var(--amber)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.steps3 .card.now{border-color:var(--amber)}
+@media(max-width:640px){.flow{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="deck">
   <div class="topbar">
     <span class="b">AI Lab</span><span>· שיעור 05 מתוך 12</span>
-    <span class="tb-title">חלק ב · מיילים על דירות ספציפיות</span>
+    <span class="tb-title">שרת מקומי</span>
     <a class="tb-back" href="index.html">חזרה לפורטל</a>
-    <span class="mono"><span id="cur">1</span> / <span id="tot">1</span></span>
+    <span class="mono"><span id="cur">1</span> / <span id="tot">19</span></span>
   </div>
   <div class="pbar"><div id="pfill"></div></div>
 
   <main id="stage">
+
+
     <!-- 1 -->
     <section class="slide title-slide active">
-      <div class="kick">שיעור 05 מתוך 12 · חלק ב: העבודה היומיומית</div>
-      <h1 class="big">מיילים על<br>דירות ספציפיות</h1>
-      <p class="sub">בשיעור הקודם כתבת מיילים באנגלית מתוך נקודות בעברית, ושמרת את קובץ "הקול שלי באנגלית" בתיקייה <bdi class="mono">מיילים</bdi>. היום Claude מקבל עוד חומר עבודה: דף נתונים לכל דירה. ככה מייל על דירה מסוימת נכתב מתוך העובדות, ולא מהזיכרון.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 05 · חלק ב</div>
+      <div class="kick">שיעור 05 מתוך 12</div>
+      <h1 class="big">שרת<br>מקומי</h1>
+      <p class="sub">האתר שבנית הוא עדיין קובץ. היום הוא מקבל כתובת ומתחיל לעבוד כמו אתר אמיתי, בלי לצאת מהמחשב שלך.</p>
+      <p class="note"><b>מה בונים היום:</b> האתר שלך רץ על שרת מקומי, עם עמוד שני וכפתורי וואטסאפ ומייל. עוד לא מעלים אותו לאוויר.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 05</div>
     </section>
 
     <!-- 2 -->
     <section class="slide">
-      <div class="kick">מה לומדים היום</div>
-      <h2>דף נתונים, תבניות, ובקשה אחת</h2>
+      <div class="kick">היום נלמד</div>
+      <h2>ארבעה דברים</h2>
       <div class="rule"></div>
       <ul class="num">
-        <li><b>מה זה דף נתונים לדירה.</b> <span>קובץ אחד לכל דירה, רק עם העובדות שלה: קומה, שטח, כיוונים, ומה מיוחד בה.</span></li>
-        <li><b>איך Claude כותב מייל מותאם ללקוח מתוך דף הנתונים.</b> <span>הלקוח והשאלה שלו באים ממך. העובדות על הדירה באות מהדף.</span></li>
-        <li><b>מה זו תבנית.</b> <span>שלד קבוע למייל שחוזר, שממלאים כל פעם מחדש.</span></li>
-        <li><b>ארבע התבניות שחוזרות אצלך.</b> <span>אחרי פגישה, אחרי סיור, עדכון התקדמות, מענה לשאלה.</span></li>
-        <li><b>איך הכול עובד בבקשה אחת.</b> <span>תבנית, דף נתונים והקול שלך באנגלית, בלי להסביר כל פעם מחדש.</span></li>
+        <li><b>מה זה שרת</b> <span>תוכנה שמחכה לבקשות ועונה עליהן. זה כל הסיפור.</span></li>
+        <li><b>למה שרת מקומי</b> <span>שלב ביניים בין קובץ במחשב לאתר באוויר, ולמה לא מדלגים עליו.</span></li>
+        <li><b>איך מרימים, בודקים ועוצרים שרת</b> <span>בבקשה אחת ל-Claude, ובלי לכתוב קוד.</span></li>
+        <li><b>חיבור ראשון החוצה</b> <span>כפתור וואטסאפ וכפתור מייל באתר שלך.</span></li>
       </ul>
-      <p class="note"><b>מה בונים היום:</b> תיקייה <bdi class="mono">דירות</bdi> עם שני דפי נתונים, וארבע תבניות מייל שעובדות בבקשה אחת.</p>
     </section>
 
     <!-- 3 -->
     <section class="slide">
-      <div class="kick">מה נעשה היום</div>
-      <h2>שישה שלבים</h2>
+      <div class="kick">חזרה קצרה</div>
+      <h2>איפה עצרנו</h2>
       <div class="rule"></div>
-      <ul class="num">
-        <li><b>פתיחה:</b> מה נשלח השבוע, ומה תיקנת בקובץ "הקול שלי באנגלית".</li>
-        <li><b>דף נתונים לדירה הראשונה.</b> <span>Claude שואל, אתה עונה.</span></li>
-        <li><b>דף נתונים שני</b>, הפעם מהר יותר. <span>ואתה קורא ובודק את שניהם.</span></li>
-        <li><b>מייל ראשון מתוך דף נתונים</b>, עם תרגום לעברית לבדיקה.</li>
-        <li><b>ארבע התבניות</b>, בקובץ אחד.</li>
-        <li><b>שורה אחת ב-<bdi class="mono" dir="ltr">CLAUDE.md</bdi></b> שמחברת הכול, ובדיקה בשיחה חדשה.</li>
-      </ul>
-      <p class="note"><b>להביא לשיעור:</b> את העובדות על שתי דירות מהפרויקט שלך, בראש או על דף. בלי מחירים ובלי שמות של לקוחות.</p>
+      <p class="lead">בנית אתר של עמוד אחד, עם בר, הירו, סקשנים ופוטר, ותיקנת אותו לפי שם החלק.</p>
+      <p class="lead">בסוף השיעור הסתכלנו על שורת הכתובת בדפדפן, וראינו שם את המילה <b>file</b>.</p>
+      <div class="addr"><i>file://</i>/Users/.../Learning/site.html</div>
+      <p class="note"><b>מה זה אומר:</b> הדפדפן פתח קובץ מהמחשב שלך, כמו שפותחים PDF. אף אחד לא הגיש לו אותו, ואין לו כתובת שמישהו אחר יכול להגיע אליה.</p>
     </section>
 
     <!-- 4 -->
     <section class="slide">
-      <div class="kick">הרעיון</div>
-      <h2>שלושה חלקים, בקשה אחת</h2>
+      <div class="kick">חלק 1 · מה זה שרת</div>
+      <h2>שרת הוא תוכנה שעונה לבקשות</h2>
       <div class="rule"></div>
-      <div class="grid2">
-        <div class="card"><span class="tag mono">01</span><h3>דף הנתונים</h3><p>מה נכון על הדירה. העובדות.</p></div>
-        <div class="card"><span class="tag mono">02</span><h3>התבנית</h3><p>איך בנוי המייל. פתיחה, גוף, סיום.</p></div>
-        <div class="card"><span class="tag mono">03</span><h3>הקול שלך</h3><p>איך זה נשמע. מהקובץ "הקול שלי באנגלית".</p></div>
-        <div class="card hi"><span class="tag mono">ומה ממך</span><h3>הלקוח והשיחה</h3><p>מי הוא, מה שאל, מה חשוב לו. זה החלק האישי.</p></div>
+      <div class="flow">
+        <div class="bx"><b>הדפדפן</b><span>מבקש: "תן לי את העמוד הראשי"</span></div>
+        <div class="ar">בקשה ←<br>→ תשובה</div>
+        <div class="bx"><b>השרת</b><span>עונה: שולח את הקובץ המתאים</span></div>
       </div>
-      <p class="note">בשקפים הבאים שישה צעדים. בכל צעד: מה עושים, למה זה חשוב, וממה נזהרים. כל בקשה אפשר להעתיק בכפתור.</p>
+      <p class="lead" style="margin-top:18px">כך עובד כל אתר שנכנסת אליו אי פעם. הדפדפן מבקש, שרת עונה.</p>
+      <p class="note"><b>שרת הוא לא בהכרח מחשב ענק בחדר קר.</b> זו תוכנה. היא יכולה לרוץ במחשב גדול בחו"ל, והיא יכולה לרוץ גם במק שלך.</p>
     </section>
 
     <!-- 5 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 01 מתוך 06</div>
-      <h2>פותחים מהמקום הנכון, ומכינים תיקייה</h2>
+      <div class="kick">חלק 1 · מה זה שרת</div>
+      <h2>שרת מקומי: אותו דבר, אצלך במחשב</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>Cursor, ואז פותחים את התיקייה <bdi class="mono">Shemer AI</bdi>, ואז Claude, ואז New Session (שיחה חדשה). כותבים את הבקשה שלמטה.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>Claude קורא את <bdi class="mono" dir="ltr">CLAUDE.md</bdi> ואת הקבצים שלך רק מתוך התיקייה שפתחת. מחוץ לה הוא לא מכיר אותך.</li></ul></div>
+      <div class="compare">
+        <div class="card bad"><span class="lbl mono">קובץ</span><p>הדפדפן פותח את הקובץ ישר מהדיסק. אין בקשה, אין תשובה, אין כתובת.</p></div>
+        <div class="card good"><span class="lbl mono">שרת מקומי</span><p>במחשב שלך רצה תוכנת שרת. הדפדפן מבקש ממנה את העמוד, והיא מגישה אותו. בדיוק כמו באינטרנט, רק שהכל קורה בתוך המק.</p></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> חלון האישור. Claude מבקש רשות ליצור תיקייה. קורא את השם ואת המיקום, ורק אז מאשר.</p>
-      <div class="pbox"><p class="pcap">תיקייה חדשה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>צור תת-תיקייה בשם דירות בתוך Shemer AI</pre></div>
+      <p class="note">"מקומי" אומר: רק במחשב הזה. אף אחד מבחוץ לא יכול להיכנס.</p>
     </section>
 
     <!-- 6 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 02 מתוך 06</div>
-      <h2>דף נתונים ראשון: Claude מראיין אותך</h2>
+      <div class="kick">חלק 1 · הכתובת החדשה</div>
+      <h2>קוראים את הכתובת</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>מדביקים את הבקשה "דף נתונים לדירה". Claude שואל שאלה אחת בכל פעם: קומה, שטח, חדרים, כיוונים ונוף, מה מיוחד, מה עוד לא סופי. אתה עונה בעברית, בקצרה.</p>
-        <p>בסוף הוא שומר קובץ <bdi class="mono">דירות/דירה-[מספר].md</bdi>. קובץ md הוא קובץ טקסט פשוט עם כותרות, כמו <bdi class="mono">על-עצמי.md</bdi> משיעור 2.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>העובדות נכתבות פעם אחת, במקום אחד. כל מייל על הדירה הזאת ייקח אותן מכאן, ולא מהזיכרון של אף אחד.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> רק עובדות שאתה בטוח בהן. מה שעוד לא סופי נכתב "לא סופי". <b>בלי מחיר, בלי שמות של לקוחות ובלי שמות של שותפים.</b> את אלה אתה אומר בעצמך.</p>
-      <div class="pbox"><p class="pcap">דף נתונים לדירה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני רוצה לבנות דף נתונים לדירה בפרויקט שלי. דף נתונים הוא קובץ אחד לכל דירה, רק עם העובדות שלה.
-שאל אותי שאלה אחת בכל פעם, וחכה לתשובה שלי לפני השאלה הבאה: מספר או שם הדירה, קומה, שטח פנימי, מרפסות ושטח חוץ, מספר חדרים, כיוונים ונוף, מה מיוחד בדירה, ומה עוד לא סופי.
-אחרי התשובות, צור קובץ בתיקייה דירות בשם דירה-[מספר הדירה].md, עם כותרת לכל נושא.
-כתוב רק מה שאמרתי. מה שלא אמרתי, כתוב "חסר". מה שאמרתי שעוד לא סגור, כתוב "לא סופי".
-אל תכניס לדף מחיר, שמות של לקוחות או שמות של שותפים, גם אם אזכיר אותם.</pre></div>
+      <div class="addr"><i>http://</i>localhost<i>:8000</i>/site.html</div>
+      <ul class="num" style="margin-top:14px">
+        <li><b>http</b> <span>הדפדפן מדבר עם שרת. כבר לא file.</span></li>
+        <li><b>localhost</b> <span>"המחשב הזה". במקום שם של אתר, כתובת שמצביעה על המק שלך.</span></li>
+        <li><b>8000</b> <span>הפורט. מספר הדלת שדרכה השרת הזה עונה. המספר יכול להיות גם 3000, 5173 או אחר.</span></li>
+        <li><b>site.html</b> <span>הנתיב: איזה קובץ מבקשים מתוך התיקייה של האתר.</span></li>
+      </ul>
     </section>
 
     <!-- 7 -->
     <section class="slide">
-      <div class="kick">דף נתונים</div>
-      <h2>מה יש בדף של דירה</h2>
+      <div class="kick">חלק 1 · בשפה שלך</div>
+      <h2>שלושה שלבים, כמו בפרויקט</h2>
       <div class="rule"></div>
-      <div class="compare">
-        <div class="card good"><span class="lbl mono">נכנס</span><ul>
-          <li>מספר או שם הדירה, קומה</li>
-          <li>שטח פנימי, מרפסות ושטח חוץ</li>
-          <li>מספר חדרים</li>
-          <li>כיוונים ונוף</li>
-          <li>מה מיוחד בדירה</li>
-          <li>מה עוד לא סופי</li></ul></div>
-        <div class="card bad"><span class="lbl mono">לא נכנס</span><ul>
-          <li>מחיר ותנאים</li>
-          <li>שמות של לקוחות שמתעניינים בדירה</li>
-          <li>שמות של שותפים</li>
-          <li>טלפונים ומיילים</li></ul></div>
+      <div class="steps3">
+        <div class="card"><span class="tag">שיעור 4</span><h3>קובץ</h3><p>תוכנית על הנייר. קיימת, אפשר להסתכל עליה, אבל אי אפשר להיכנס אליה.</p></div>
+        <div class="card hi now"><span class="tag">היום</span><h3>שרת מקומי</h3><p>דירה לדוגמה. נראית ומתנהגת כמו הדבר האמיתי, ורק מי שאצלך רואה אותה. כאן בודקים ומשנים.</p></div>
+        <div class="card"><span class="tag">בהמשך</span><h3>שרת באוויר ודומיין</h3><p>הבניין עצמו, עם כתובת. השרת הוא המקום שבו האתר יושב, והדומיין הוא הכתובת שלפיה מגיעים אליו.</p></div>
       </div>
-      <p class="note">מה שלא אמרת, Claude כותב <b>"חסר"</b>. מה שעוד לא סגור, הוא כותב <b>"לא סופי"</b>.</p>
+      <p class="note">הפורט הוא מספר הדירה. באותו בניין (localhost) יכולים לרוץ כמה שרתים, כל אחד בדלת אחרת.</p>
     </section>
 
     <!-- 8 -->
-    <section class="slide">
-      <div class="kick">עושים ביחד · צעד 03 מתוך 06</div>
-      <h2>דף נתונים שני, וקריאה שלך</h2>
+    <section class="slide rule-slide">
+      <div class="kick">חלק 2 · הרעיון הכי חשוב היום</div>
+      <p class="huge"><b>מה שעובד על שרת מקומי</b><br>יעבוד גם באוויר.</p>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>אותה בקשה, לדירה שנייה. אחר כך פותחים את שני הקבצים בסרגל הקבצים (הרשימה בצד של Cursor), וקוראים אותם.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>בדירה השנייה כבר רואים את הסדר, וזה הולך מהר. וכשאתה קורא בעצמך, אתה תופס טעות לפני שהיא מגיעה למייל.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> מספרים. שטח, קומה, מספר חדרים: בודקים כל אחד. Claude כותב בדיוק את מה שאמרת, גם אם התבלבלת. טעות? כותבים לו את התיקון הקצר שלמטה.</p>
-      <div class="pbox"><p class="pcap">תיקון מהיר · להעתקה</p><button class="copy" type="button">העתקה</button><pre>השטח הוא [מספר], תתקן בקובץ</pre></div>
-      <div class="pbox"><p class="pcap">עדכון דף נתונים, כשמשהו משתנה בהמשך · להעתקה</p><button class="copy" type="button">העתקה</button><pre>עדכן את @דירות/דירה-[מספר].md
-מה השתנה: [למשל: הוחלט על סוג הריצוף, או תיקון של השטח].
-שנה רק את מה שכתבתי, והוסף בסוף הקובץ שורה: "עודכן ב-[תאריך]: [מה השתנה]".
-לפני שאתה שומר, הראה לי מה השתנה.</pre></div>
+      <ul class="b">
+        <li><b>קובץ שנפתח מהדיסק מתנהג אחרת</b><span>הדפדפן מגביל אותו, ודברים שעובדים באתר אמיתי לא תמיד עובדים בו.</span></li>
+        <li><b>שרת מקומי הוא אותה סביבה כמו האתר החי</b><span>לכן בונים ובודקים עליו, ומעלים לאוויר רק מה שכבר ראינו שעובד.</span></li>
+      </ul>
     </section>
 
     <!-- 9 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 04 מתוך 06</div>
-      <h2>מייל ראשון מתוך דף הנתונים</h2>
+      <div class="kick">חלק 2 · למה</div>
+      <h2>למה לא ממשיכים פשוט עם הקובץ</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>בקשה "מייל על דירה ללקוח". כותבים @ ומתחילים להקליד את שם הקובץ: ככה מסמנים ל-Claude על איזה קובץ מדובר. מוסיפים בעברית מי הלקוח, מה הוא שאל, ומה חשוב לו.</p>
-        <p>Claude כותב באנגלית, בקול שלך, ומוסיף מתחת תרגום לעברית, רק בשבילך.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>המייל מותאם לאדם, אבל העובדות באות מהדף. זה ההבדל בין מייל כללי למייל שמרגיש אישי ומדויק.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> הלקוח מופיע כ"הלקוח" או באות, לא בשם מלא. Claude מסמן כל פרט שלא מופיע בדף. פרט כזה נמחק, או שאתה בודק אותו. ולפני שליחה קוראים את התרגום, כמו בשיעור הקודם.</p>
-      <div class="pbox"><p class="pcap">מייל על דירה ללקוח · להעתקה</p><button class="copy" type="button">העתקה</button><pre>כתוב מייל באנגלית ללקוח על @דירות/דירה-[מספר].md
-מי הלקוח: [בלי שם מלא. למשל: הלקוח ד., משפחה מחו"ל, ראה את הפרויקט באתר].
-מה הוא שאל, או מה חשוב לו: [בעברית, כמו שזה בראש].
-מה אני רוצה שיקרה אחרי שיקרא: [למשל: שיקבע שיחה, שיבוא לסיור].
-כתוב בקול שלי, לפי הקובץ "הקול שלי באנגלית" שבתיקייה מיילים.
-את העובדות על הדירה קח רק מדף הנתונים. אם אתה צריך פרט שלא מופיע שם, אל תמציא: כתוב במקומו [לבדוק].
-מתחת למייל: תרגום לעברית, רק בשבילי, ורשימה של כל פרט במייל שלא מופיע בדף הנתונים.</pre></div>
-      <div class="pbox"><p class="pcap">וואטסאפ קצר מאותו מייל · להעתקה</p><button class="copy" type="button">העתקה</button><pre>מתוך המייל שכתבת עכשיו, כתוב גם הודעת וואטסאפ קצרה באנגלית לאותו לקוח: עד ארבע שורות, חמה ואישית, בלי רשימות. רק אותן עובדות. ומתחת, תרגום לעברית בשבילי.</pre></div>
+      <ul class="num">
+        <li><b>הדפדפן מגביל קבצים</b> <span>מטעמי אבטחה, עמוד שנפתח כקובץ לא יכול לבקש מידע ממקומות אחרים. חיבור למערכת חיצונית דורש שהעמוד יגיע משרת.</span></li>
+        <li><b>אתר הוא תיקייה, לא קובץ</b> <span>עמודים, תמונות וסרטונים. שרת מגיש את כל התיקייה כאתר אחד, והקישורים בין העמודים עובדים כמו באוויר.</span></li>
+        <li><b>טעויות נשארות אצלך</b> <span>מנסים, שוברים ומתקנים, ואף אחד לא רואה. לאוויר עולה רק מה שמוכן.</span></li>
+        <li><b>זו אותה סביבה כמו האתר החי</b> <span>מה שבדקת כאן מתנהג אותו דבר אחרי שעולים לאוויר.</span></li>
+      </ul>
     </section>
 
     <!-- 10 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 05 מתוך 06</div>
-      <h2>ארבע תבניות, בקובץ אחד</h2>
+      <div class="kick">חלק 2 · למה, במבט רחב</div>
+      <h2>למה זה הבסיס גם לסוכנים</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>בקשה "ארבע התבניות". Claude שואל על כל סוג מייל: מה תמיד נכנס, מה אסור, ובאיזה אורך. אתה עונה, והוא שומר קובץ אחד: <bdi class="mono">מיילים/תבניות-מייל.md</bdi>.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>המיילים האלה חוזרים כל שבוע. עם תבנית לא מתחילים מאפס, וכל לקוח מקבל את אותה רמה.</li></ul></div>
+      <p class="lead">שאלת בשיעור הקודם למה מתחילים באתר ולא בסוכנים. זו התשובה.</p>
+      <div class="grid2">
+        <div class="card"><h3>אתר</h3><p>תוכנה שמחכה לבקשה מדפדפן, ועונה בעמוד.</p></div>
+        <div class="card"><h3>חיבור API</h3><p>תוכנה אחת מבקשת מידע מתוכנה אחרת, ומקבלת תשובה.</p></div>
+        <div class="card"><h3>מערכת עם אזור אישי</h3><p>שרת שמקבל בקשה, בודק מי מבקש, שולף מידע ועונה.</p></div>
+        <div class="card hi"><h3>סוכן</h3><p>תוכנה שרצה על שרת, מחכה לאירוע (מייל, הודעה, שעה ביום) ופועלת.</p></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> תבנית היא שלד, לא מייל מוכן. בכל מייל יש לפחות משפט אחד שנכתב על הלקוח הזה ועל השיחה הזאת. ובתוך התבנית אין הבטחות על מועדים, תנאים או מחירים.</p>
-      <div class="pbox"><p class="pcap">ארבע התבניות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני רוצה ארבע תבניות קבועות למיילים באנגלית שחוזרים אצלי:
-1. אחרי פגישה.
-2. אחרי סיור בפרויקט או בדירה.
-3. עדכון התקדמות בבנייה.
-4. מענה לשאלה של לקוח.
-לפני שאתה כותב, שאל אותי על כל תבנית עד שלוש שאלות: מה תמיד נכנס, מה אסור שיהיה, ובאיזה אורך. שאל ברשימה אחת, וחכה לתשובות.
-אחר כך צור קובץ אחד: מיילים/תבניות-מייל.md. לכל תבנית: מתי משתמשים בה, המבנה (פתיחה, גוף, סיום וחתימה), משפטים קבועים, ובמקומות שמשתנים [להשלים].
-כתוב בקול שלי, לפי הקובץ "הקול שלי באנגלית". בלי הבטחות על מועדים, מחירים או תנאים.</pre></div>
+      <p class="note">בכולם חוזר אותו רעיון: <b>משהו רץ, מחכה לבקשה ועונה.</b> מי שהבין את זה על אתר פשוט, מבין את השלד של כל השאר.</p>
     </section>
 
     <!-- 11 -->
     <section class="slide">
-      <div class="kick">התבניות</div>
-      <h2>ארבעה מיילים שחוזרים</h2>
+      <div class="kick">עושים ביחד · צעד 01 מתוך 06</div>
+      <h2>מרימים שרת מקומי</h2>
       <div class="rule"></div>
-      <div class="grid2">
-        <div class="card"><span class="tag mono">01</span><h3>אחרי פגישה</h3><p>תודה, מה סיכמנו, מה הצעד הבא.</p></div>
-        <div class="card"><span class="tag mono">02</span><h3>אחרי סיור</h3><p>מה ראה, מה אהב, מה שאל, ומה שולחים לו.</p></div>
-        <div class="card"><span class="tag mono">03</span><h3>עדכון התקדמות</h3><p>מה קרה בבנייה מאז העדכון הקודם. עובדות, בלי מועדים שלא סגורים.</p></div>
-        <div class="card"><span class="tag mono">04</span><h3>מענה לשאלה</h3><p>תשובה קצרה וברורה, ומה עוד אפשר לשאול.</p></div>
-      </div>
+      <p class="lead"><b>מה עושים:</b> פותחים ב-Cursor את השיחה שבה בנית את האתר, ושולחים.</p>
+      <div class="pbox"><p class="pcap">הרמת שרת · להעתקה</p><button class="copy" type="button">העתקה</button><pre>הרם שרת מקומי לתיקייה שבה נמצא האתר שבנינו,
+ופתח את האתר בדפדפן דרך השרת.
+בסוף תגיד לי בשורה אחת מה הכתובת ובאיזה פורט השרת רץ.</pre></div>
+      <p class="note"><b>שים לב:</b> לא צריך לדעת איך מרימים שרת. צריך לדעת לבקש, ולהבין מה קיבלת. אם Claude מבקש אישור להריץ פקודה, קוראים מה הוא רוצה להריץ ומאשרים.</p>
     </section>
 
     <!-- 12 -->
     <section class="slide">
-      <div class="kick">התרגיל · צעד 06 מתוך 06</div>
-      <h2>עכשיו אתה: בקשה אחת שעושה הכול</h2>
+      <div class="kick">עושים ביחד · צעד 02 מתוך 06</div>
+      <h2>משווים בין שתי הכתובות</h2>
       <div class="rule"></div>
-      <div class="ex">
-        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span><span class="model mono">OPUS</span>
-          <h3>שורה ב-CLAUDE.md, ואז מייל בשורה אחת</h3></div>
-        <p class="goal">בקשה "שורה ל-CLAUDE.md": Claude מציע נוסח, ואתה מאשר. אחר כך New Session, וכותבים בשורה אחת: <b>"מייל אחרי סיור · דירה 3 · הלקוח ד. · נקודות: ..."</b>. זה הרגע שבו כל מה שבנית עובד ביחד: התבנית, דף הנתונים והקול שלך באנגלית. בלי להסביר שוב.</p>
-        <div class="pbox"><p class="pcap">שורה ל-CLAUDE.md · להעתקה</p><button class="copy" type="button">העתקה</button><pre>הוסף ל-CLAUDE.md סעיף קצר בשם "מיילים על דירות". הוא אומר:
-- כשאני כותב סוג מייל, מספר דירה ונקודות, השתמש בתבנית המתאימה מהקובץ מיילים/תבניות-מייל.md.
-- את העובדות על הדירה קח רק מהקובץ שלה בתיקייה דירות.
-- כתוב באנגלית בקול שלי, לפי הקובץ "הקול שלי באנגלית".
-- מתחת לכל מייל: תרגום לעברית בשבילי, ורשימת פרטים שלא מופיעים בדף הנתונים.
-- אל תשלח שום דבר. אני שולח.
-לפני שאתה משנה את הקובץ, הראה לי את הנוסח, וחכה לאישור שלי.</pre></div>
-        <div class="pbox"><p class="pcap">הבקשה הקצרה, בשיחה חדשה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>מייל אחרי סיור · דירה [מספר] · הלקוח [אות]
-נקודות: [מה ראה, מה אהב, מה שאל, מה הצעד הבא]</pre></div>
-        <p class="goal" style="margin-top:10px">הבקשה הקצרה עובדת רק אחרי שהשורה נכנסה ל-CLAUDE.md. מחליפים את סוג המייל לפי הצורך: אחרי פגישה, אחרי סיור, עדכון התקדמות, מענה לשאלה.</p>
-        <div class="check"><b>ממה נזהרים</b><ul>
-          <li>בודקים שהוא באמת לקח את התבנית הנכונה ואת הדירה הנכונה. אם לא, מתקנים את השורה ב-CLAUDE.md, לא רק את המייל</li>
-          <li><b>AI מכין, אתה שולח</b>, מ-Outlook</li></ul></div>
-      </div>
+      <p class="lead"><b>מה עושים:</b> פותחים את האתר בשתי לשוניות. באחת כקובץ, כמו בשיעור הקודם. בשנייה דרך השרת.</p>
+      <div class="addr"><i>file://</i>/Users/.../Learning/site.html</div>
+      <div class="addr"><i>http://</i>localhost<i>:8000</i>/site.html</div>
+      <ul class="num" style="margin-top:14px">
+        <li><b>האתר נראה אותו דבר?</b> <span>כן. אותו קובץ, רק שהגיע בדרך אחרת.</span></li>
+        <li><b>מה שונה?</b> <span>הכתובת. בראשונה אין שרת. בשנייה יש שרת, שם ופורט.</span></li>
+      </ul>
     </section>
 
     <!-- 13 -->
     <section class="slide">
-      <div class="kick">התיקייה</div>
-      <h2>ככה זה נראה בסוף השיעור</h2>
+      <div class="kick">עושים ביחד · צעד 03 מתוך 06</div>
+      <h2>עוצרים את השרת, ורואים מה קורה</h2>
       <div class="rule"></div>
-      <div class="scroll"><table class="tbl">
-        <tr><th>הקובץ או התיקייה</th><th>מה יש בו</th></tr>
-        <tr><td><b class="hl"><bdi>Shemer AI</bdi></b></td><td>התיקייה הראשית</td></tr>
-        <tr><td><bdi dir="ltr">CLAUDE.md</bdi></td><td>ההוראות הקבועות, עם שורה חדשה</td></tr>
-        <tr><td><b class="hl"><bdi>מיילים</bdi></b></td><td>תיקייה</td></tr>
-        <tr><td><bdi>מיילים/הקול-שלי-באנגלית.md</bdi></td><td>הקול שלי באנגלית, משיעור 4</td></tr>
-        <tr><td><bdi>מיילים/תבניות-מייל.md</bdi></td><td>ארבע התבניות</td></tr>
-        <tr><td><b class="hl"><bdi>דירות</bdi></b></td><td>תיקייה</td></tr>
-        <tr><td><bdi>דירות/דירה-[מספר].md</bdi></td><td>דף נתונים ראשון</td></tr>
-        <tr><td><bdi>דירות/דירה-[מספר].md</bdi></td><td>דף נתונים שני</td></tr>
-      </table></div>
+      <p class="lead"><b>מה עושים:</b> מבקשים מ-Claude לעצור, מרעננים את שתי הלשוניות, ומרימים שוב.</p>
+      <div class="pbox"><p class="pcap">שלוש בקשות · כל שורה נפרדת</p><button class="copy" type="button">העתקה</button><pre>עצור את השרת המקומי.
+הרם אותו שוב באותו פורט.
+איזה שרתים רצים עכשיו במחשב שלי, ובאיזה פורטים?</pre></div>
+      <div class="compare" style="margin-top:14px">
+        <div class="card bad"><span class="lbl mono">השרת עצור</span><p>בלשונית של localhost: "לא ניתן להגיע לאתר". הקובץ לא נמחק. פשוט אין מי שיענה.</p></div>
+        <div class="card good"><span class="lbl mono">הקובץ</span><p>בלשונית של file הכל ממשיך לעבוד, כי שם אף פעם לא היה שרת.</p></div>
+      </div>
+      <p class="note"><b>הכלל:</b> אתר עובד רק כל עוד השרת שלו רץ. זה נכון במחשב שלך, וזה נכון גם לאתרים הכי גדולים בעולם.</p>
     </section>
 
     <!-- 14 -->
-    <section class="slide rule-slide">
-      <div class="kick">הכלל של היום</div>
-      <p class="huge">העובדות מהדף.<br><b>המשפט האישי ממך.</b></p>
+    <section class="slide">
+      <div class="kick">עושים ביחד · צעד 04 מתוך 06</div>
+      <h2>מוסיפים עמוד שני</h2>
       <div class="rule"></div>
-      <p class="lead">התבנית נותנת סדר. דף הנתונים נותן דיוק. אבל מה שהלקוח זוכר זה המשפט שרק אתה היית כותב לו.</p>
+      <p class="lead"><b>מה עושים:</b> הופכים את האתר מקובץ אחד לתיקייה עם שני עמודים, ובודקים שהמעבר ביניהם עובד דרך השרת.</p>
+      <div class="pbox"><p class="pcap">עמוד שני · להעתקה</p><button class="copy" type="button">העתקה</button><pre>הוסף לאתר עמוד שני: &quot;אודות&quot;, באותו עיצוב, עם אותו בר ואותו פוטר.
+בבר: הוסף קישור לעמוד &quot;אודות&quot;, ובעמוד &quot;אודות&quot; קישור חזרה לעמוד הראשי.
+בסוף הראה לי אילו קבצים יש עכשיו בתיקיית האתר.</pre></div>
+      <p class="note">שים לב לכתובת כשעוברים בין העמודים: השרת והפורט נשארים, ורק <b>הנתיב</b> שבסוף משתנה. כך בנוי כל אתר עם יותר מעמוד אחד.</p>
     </section>
 
     <!-- 15 -->
     <section class="slide">
-      <div class="kick">לפני ששולחים</div>
-      <h2>חמש בדיקות, חצי דקה</h2>
+      <div class="kick">עושים ביחד · צעד 05 מתוך 06</div>
+      <h2>חיבור ראשון: וואטסאפ ומייל</h2>
       <div class="rule"></div>
-      <ul class="num">
-        <li><b>הדירה הנכונה.</b> <span>מספר הדירה במייל הוא הדירה שהלקוח שאל עליה.</span></li>
-        <li><b>כל מספר מופיע בדף.</b> <span>Claude מסמן מה לא מופיע. את זה בודקים או מוחקים.</span></li>
-        <li><b>אין הבטחה שלא אמרת.</b> <span>לא מועד, לא תנאי, לא "מובטח".</span></li>
-        <li><b>קראת את התרגום לעברית.</b> <span>ככה אתה יודע בדיוק מה נשלח.</span></li>
-        <li><b>אתה שולח.</b> <span>מעתיקים ל-Outlook, ושולחים בעצמך.</span></li>
-      </ul>
+      <p class="lead"><b>מה עושים:</b> עד עכשיו הכפתורים באתר לא הובילו לשום מקום. עכשיו מחברים שניים.</p>
+      <div class="pbox"><p class="pcap">שני כפתורים · כל שורה היא בקשה נפרדת</p><button class="copy" type="button">העתקה</button><pre>בפוטר: הוסף כפתור וואטסאפ שפותח שיחה עם המספר [מספר לתרגול], עם הודעה מוכנה: &quot;היי, אשמח לפרטים&quot;.
+בסקשן &quot;צור קשר&quot;: הוסף כפתור שפותח מייל חדש לכתובת [כתובת לתרגול], עם נושא מוכן: &quot;פנייה מהאתר&quot;.</pre></div>
+      <p class="note"><b>מה קרה כאן:</b> זה החיבור הכי פשוט שיש. האתר לא שולח שום דבר בעצמו. הוא רק פותח לגולש את וואטסאפ או את תוכנת המייל, עם הפרטים כבר בפנים.</p>
     </section>
 
     <!-- 16 -->
     <section class="slide">
-      <div class="kick">מילים חדשות</div>
-      <h2>שתי מילים מהשיעור</h2>
+      <div class="kick">עושים ביחד · צעד 06 מתוך 06</div>
+      <h2>לבד: שינוי, רענון, בדיקה</h2>
       <div class="rule"></div>
-      <div class="grid2">
-        <div class="card hi"><span class="tag mono">Template</span><h3>תבנית</h3><p>שלד קבוע למסמך שחוזר. החלקים הקבועים כבר כתובים, והמקומות שמשתנים מסומנים בסוגריים מרובעים, למשל [שם הדירה].</p></div>
-        <div class="card hi"><span class="tag mono">Data sheet</span><h3>דף נתונים</h3><p>קובץ אחד לכל דירה, רק עם העובדות שלה. Claude כותב ממנו, ולא מהזיכרון. משהו השתנה בדירה? מעדכנים את הדף, וכל מייל מכאן והלאה מעודכן.</p></div>
-      </div>
+      <p class="lead"><b>מה עושים:</b> עכשיו בלי להעתיק. זה מעגל העבודה שילווה אותך מכאן והלאה.</p>
+      <ul class="num">
+        <li><b>מבקשים שינוי אחד</b> <span>לפי שם החלק, כמו בשיעור הקודם.</span></li>
+        <li><b>מרעננים את הלשונית של localhost</b> <span>השרת מגיש את הקובץ המעודכן.</span></li>
+        <li><b>בודקים שרק מה שביקשת השתנה</b> <span>ואם לא, אומרים ל-Claude מה רואים.</span></li>
+      </ul>
+      <p class="note"><b>אם העמוד לא נטען:</b> קודם כל שואלים את Claude "השרת עדיין רץ?". ברוב המקרים זו התשובה.</p>
     </section>
 
     <!-- 17 -->
     <section class="slide">
-      <div class="kick">המשימה לשבוע</div>
-      <h2>דף שלישי, ומייל אמיתי מתבנית</h2>
+      <div class="kick">חלק 3 · המפה</div>
+      <h2>ארכיטקטורה: מי מדבר עם מי</h2>
       <div class="rule"></div>
-      <p class="lead">בערך 25 דקות.</p>
-      <div class="tasks-h"><b>עד השיעור הבא</b><span class="tk-count"></span></div>
-      <div class="tasks" data-key="shemer-lesson5-tasks">
-        <label class="tk"><input type="checkbox"><span>דף נתונים שלישי, לדירה שהכי הרבה שואלים עליה. קראתי ובדקתי כל מספר</span></label>
-        <label class="tk"><input type="checkbox"><span>מייל אמיתי אחד מתוך תבנית, בבקשה הקצרה. קראתי את התרגום לעברית, תיקנתי, ושלחתי בעצמי</span></label>
-        <label class="tk"><input type="checkbox"><span>בתבנית שהשתמשתי בה, תיקנתי שורה אחת אם משהו הפריע לי</span></label>
-        <label class="tk"><input type="checkbox"><span>לשיעור הבא: מסמך ארוך אחד כ-PDF (מפרט, פרוטוקול או הצעת מחיר), ואם יש, טבלת אקסל של פניות. בלי חוזים חתומים ובלי מסמכים של השותפים</span></label>
+      <div class="wire">
+        <div class="w sec"><b>הדפדפן</b><span>מה שהגולש רואה: בר, הירו, סקשנים ופוטר</span><em>היום</em></div>
+        <div class="w sec"><b>השרת</b><span>מקבל בקשות ועונה. היום הוא רק מגיש קבצים</span><em>היום</em></div>
+        <div class="w bar"><b>מסד נתונים</b><span>הזיכרון של המערכת: לקוחות, דירות, מסמכים</span><em>בהמשך</em></div>
+        <div class="w bar"><b>שירותים חיצוניים</b><span>מייל, וואטסאפ, הנהלת חשבונות. מתחברים ב-API</span><em>בהמשך</em></div>
+        <div class="w bar"><b>סוכנים</b><span>פועלים בשמך בתוך המערכת הזאת</span><em>בהמשך</em></div>
       </div>
-      <p class="note">הסימונים נשמרים במחשב הזה בלבד.</p>
+      <p class="note">ארכיטקטורה היא התשובה לשאלה אחת: <b>אילו חלקים יש, ומי מבקש ממי.</b> היום הכרת את שני החלקים הראשונים ואת הקו שביניהם.</p>
     </section>
 
     <!-- 18 -->
-    <section class="slide title-slide">
-      <div class="kick">בשיעור הבא</div>
-      <h1 class="big">מסמכים,<br>PDF ואקסל</h1>
-      <p class="sub">Claude קורא מסמך ארוך ומסכם אותו בעמוד אחד, משווה בין שתי גרסאות, עונה על שאלות על טבלה, ובונה איתך טבלת מעקב פניות.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 06 · חלק ב</div>
+    <section class="slide">
+      <div class="kick">חלק 3 · המפה</div>
+      <h2>שני סוגים של שרת</h2>
+      <div class="rule"></div>
+      <div class="grid2">
+        <div class="card hi"><span class="tag">היום</span><h3>שרת שמגיש קבצים</h3><p>מבקשים עמוד, מקבלים את הקובץ כמו שהוא. כל גולש רואה בדיוק אותו דבר. מספיק לאתר תדמית.</p></div>
+        <div class="card"><span class="tag">בהמשך</span><h3>שרת שגם עושה דברים</h3><p>מקבל בקשה, בודק מי מבקש, שולף מידע ממסד נתונים ומרכיב תשובה. כך עובד אזור אישי לרוכשים.</p></div>
+      </div>
+      <p class="note">ההבדל ביניהם הוא מה קורה בין הבקשה לתשובה. הדפדפן, הכתובת והפורט נשארים אותו דבר.</p>
     </section>
 
+    <!-- 19 -->
+    <section class="slide">
+      <div class="kick">מילים חדשות</div>
+      <h2>שש מילים מהיום</h2>
+      <div class="rule"></div>
+      <div class="grid2">
+        <div class="card"><h3>שרת · Server</h3><p>תוכנה שמחכה לבקשות ועונה עליהן.</p></div>
+        <div class="card"><h3>לקוח · Client</h3><p>מי שמבקש. באתר, זה הדפדפן.</p></div>
+        <div class="card"><h3>localhost</h3><p>"המחשב הזה". כתובת שרק אתה יכול להגיע אליה.</p></div>
+        <div class="card"><h3>פורט · Port</h3><p>מספר הדלת של שרת מסוים במחשב. למשל 8000.</p></div>
+        <div class="card"><h3>בקשה ותשובה</h3><p>Request ו-Response. כל תקשורת באינטרנט בנויה מהזוג הזה.</p></div>
+        <div class="card"><h3>ארכיטקטורה</h3><p>אילו חלקים יש במערכת, ומי מבקש ממי.</p></div>
+      </div>
+    </section>
+
+    <!-- 20 -->
+    <section class="slide">
+      <div class="kick">המשימה לשבוע</div>
+      <h2>בערך 30 דקות, מתי שנוח לך</h2>
+      <div class="rule"></div>
+      <div class="do">
+        <div class="do-h"><b>המשימה עד השיעור הבא</b><span id="task-count" class="mono"></span></div>
+        <div class="tasks" id="task-list" data-key="shemer-lesson5-tasks">
+          <label><input type="checkbox"><span>ביקשתי מ-Claude להרים שרת מקומי לאתר שלי, לבד</span></label>
+          <label><input type="checkbox"><span>קראתי את הכתובת בקול: מה ה-localhost, מה הפורט ומה הנתיב</span></label>
+          <label><input type="checkbox"><span>עצרתי את השרת, ראיתי שהעמוד לא נטען, והרמתי אותו שוב</span></label>
+          <label><input type="checkbox"><span>הוספתי לאתר עמוד שלישי, עם קישור מהבר</span></label>
+          <label><input type="checkbox"><span>ביצעתי שלושה שינויים, ואחרי כל אחד רעננתי ובדקתי</span></label>
+          <label><input type="checkbox"><span>הסברתי למישהו במשפט אחד מה ההבדל בין קובץ לשרת מקומי</span></label>
+        </div>
+      </div>
+      <p class="note">לא הספקת הכל? מביאים לשיעור את מה שיש. הסימונים נשמרים במחשב הזה בלבד.</p>
+    </section>
+
+    <!-- 21 -->
+    <section class="slide title-slide">
+      <div class="kick">עד השיעור הבא</div>
+      <h1 class="big">האתר רץ.<br>עכשיו מתרגלים</h1>
+      <p class="sub">מרימים, משנים, מרעננים ועוצרים. משם ממשיכים, צעד אחרי צעד.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 05 · שרת מקומי</div>
+    </section>
   </main>
 
   <div class="navbar">
@@ -543,24 +542,27 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
 </script>
 <script>
 (function(){
-  /* המשימה לשבוע: הסימונים נשמרים במחשב הזה (מערך של מספרי השורות שסומנו) */
-  var list=document.querySelector('.tasks'); if(!list)return;
-  var key=list.getAttribute('data-key'),count=list.parentNode.querySelector('.tk-count'),
+  /* המשימה לשבוע: הסימונים נשמרים במחשב הזה, כמערך של מספרי הסעיפים שסומנו */
+  var list=document.getElementById('task-list'); if(!list)return;
+  var key=list.getAttribute('data-key'),count=document.getElementById('task-count'),
       boxes=[].slice.call(list.querySelectorAll('input[type=checkbox]')),saved=[];
   try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
-  function save(){
-    var on=[];boxes.forEach(function(c,k){if(c.checked)on.push(k)});
-    try{localStorage.setItem(key,JSON.stringify(on))}catch(e){}
-  }
-  function upd(){
-    var d=0;boxes.forEach(function(c){c.parentNode.classList.toggle('on',c.checked);if(c.checked)d++});
-    if(count)count.textContent=d===boxes.length?'הכול מוכן ✓':d+' / '+boxes.length;
-  }
   boxes.forEach(function(c,k){
-    c.checked=saved.indexOf(k)!==-1;
-    c.addEventListener('change',function(){save();upd()});
-    c.addEventListener('keydown',function(e){if(e.key===' ')e.stopPropagation()});
+    c.checked=saved.indexOf(k)>-1;
+    c.addEventListener('change',function(){
+      saved=[];boxes.forEach(function(b,j){if(b.checked)saved.push(j)});
+      try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
+      upd();
+    });
   });
+  function upd(){
+    var d=boxes.filter(function(c){return c.checked}).length;
+    if(count)count.textContent=d===boxes.length?'הכל מוכן ✓':d+' / '+boxes.length;
+  }
+  /* רווח או Enter על תיבת סימון מסמנים אותה, ולא מעבירים שקף */
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='INPUT'&&(e.key===' '||e.key==='Enter'))e.stopImmediatePropagation();
+  },true);
   upd();
 })();
 </script>
