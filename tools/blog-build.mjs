@@ -331,6 +331,12 @@ const ANALYTICS = `<script defer src="/assets/track.js"></script>
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-F8LHTWZEMN');
+  </script>
+  <!-- Meta Pixel (AI Lab), 10.12.2026: דפים ציבוריים בלבד, לא באזורים האישיים של תלמידים -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1494500642118868');
+    fbq('track', 'PageView');
   </script>`;
 const PUBLISHER = { "@type": "Organization", name: "AI Lab", url: "https://ai-lab.co.il", logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png` } };
 const AUTHOR = { "@type": "Person", name: "מאיר לביא", alternateName: "Meir Lavi", url: `${SITE}/`, jobTitle: "מנחה ומייסד AI Lab" };
