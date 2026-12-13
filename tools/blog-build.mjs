@@ -340,7 +340,7 @@ const ANALYTICS = `<script defer src="/assets/track.js"></script>
   </script>`;
 const PUBLISHER = { "@type": "Organization", name: "AI Lab", url: "https://ai-lab.co.il", logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png` } };
 const AUTHOR = { "@type": "Person", name: "מאיר לביא", alternateName: "Meir Lavi", url: `${SITE}/`, jobTitle: "מנחה ומייסד AI Lab" };
-const OG_IMAGE = `${SITE}/og-image.jpg`;
+const OG_IMAGE = `${SITE}/og-blog-2026-12.jpg`;
 
 function head({ title, description, canonical, ogType, extraMeta = "", ld = [] }) {
   return `<!DOCTYPE html>
