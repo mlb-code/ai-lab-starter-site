@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <script defer src="/assets/track.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8LHTWZEMN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F8LHTWZEMN');
+  </script>
+  <!-- Meta Pixel (AI Lab), 10.12.2026: דפים ציבוריים בלבד, לא באזורים האישיים של תלמידים -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1494500642118868');
+    fbq('track', 'PageView');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050605">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="generator" content="ai-lab-blog-build">
+  <link rel="canonical" href="https://starter.ai-lab.co.il/blog/ai-hallucinations-how-to-check/">
+
+  <title>הזיות של AI: איך בודקים תשובה לפני שמשתמשים בה | AI Lab Starter</title>
+  <meta name="description" content="למה כלי AI ממציאים לפעמים עובדות, איפה הסיכון הכי גבוה, ושיטה פשוטה לבדוק תשובה של Claude לפני שהיא מגיעה למייל, לדוח או ללקוח.">
+
+  <meta property="og:title" content="הזיות של AI: איך בודקים תשובה לפני שמשתמשים בה | AI Lab Starter">
+  <meta property="og:description" content="למה כלי AI ממציאים לפעמים עובדות, איפה הסיכון הכי גבוה, ושיטה פשוטה לבדוק תשובה של Claude לפני שהיא מגיעה למייל, לדוח או ללקוח.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://starter.ai-lab.co.il/blog/ai-hallucinations-how-to-check/">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="AI Lab">
+  <meta property="og:image" content="https://starter.ai-lab.co.il/og-blog-2026-12.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="הזיות של AI: איך בודקים תשובה לפני שמשתמשים בה | AI Lab Starter">
+  <meta name="twitter:description" content="למה כלי AI ממציאים לפעמים עובדות, איפה הסיכון הכי גבוה, ושיטה פשוטה לבדוק תשובה של Claude לפני שהיא מגיעה למייל, לדוח או ללקוח.">
+  <meta name="twitter:image" content="https://starter.ai-lab.co.il/og-blog-2026-12.jpg">
+  <meta name="geo.region" content="IL">
+  <meta name="author" content="מאיר לביא, AI Lab">
+  <meta property="article:published_time" content="2026-12-18T06:00:00Z">
+  <meta property="article:modified_time" content="2026-12-18T06:00:00Z">
+  <meta property="article:author" content="מאיר לביא">
+  <meta name="keywords" content="הזיות AI, AI ממציא עובדות, איך לבדוק תשובה של AI, אמינות בינה מלאכותית">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="AI Lab Starter — מאמרים" href="https://starter.ai-lab.co.il/blog/feed.xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wdth,wght@62.5..100,100..900&family=Noto+Sans+Hebrew:wdth,wght@62.5..100,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"הזיות של AI: איך בודקים תשובה לפני שמשתמשים בה","description":"למה כלי AI ממציאים לפעמים עובדות, איפה הסיכון הכי גבוה, ושיטה פשוטה לבדוק תשובה של Claude לפני שהיא מגיעה למייל, לדוח או ללקוח.","image":["https://starter.ai-lab.co.il/og-blog-2026-12.jpg"],"datePublished":"2026-12-18T06:00:00Z","dateModified":"2026-12-18T06:00:00Z","inLanguage":"he","author":{"@type":"Person","name":"מאיר לביא","alternateName":"Meir Lavi","url":"https://starter.ai-lab.co.il/","jobTitle":"מנחה ומייסד AI Lab"},"publisher":{"@type":"Organization","name":"AI Lab","url":"https://ai-lab.co.il","logo":{"@type":"ImageObject","url":"https://starter.ai-lab.co.il/apple-touch-icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://starter.ai-lab.co.il/blog/ai-hallucinations-how-to-check/"},"url":"https://starter.ai-lab.co.il/blog/ai-hallucinations-how-to-check/","isPartOf":{"@type":"Blog","@id":"https://starter.ai-lab.co.il/blog/#blog","name":"AI Lab Starter — מאמרים","url":"https://starter.ai-lab.co.il/blog/"},"keywords":"הזיות AI, AI ממציא עובדות, איך לבדוק תשובה של AI, אמינות בינה מלאכותית","audience":{"@type":"Audience","audienceType":"כולם"},"wordCount":947,"timeRequired":"PT6M"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ראשי","item":"https://starter.ai-lab.co.il/"},{"@type":"ListItem","position":2,"name":"מאמרים","item":"https://starter.ai-lab.co.il/blog/"},{"@type":"ListItem","position":3,"name":"הזיות של AI: איך בודקים תשובה לפני שמשתמשים בה","item":"https://starter.ai-lab.co.il/blog/ai-hallucinations-how-to-check/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מה זה הזיה של AI?","acceptedAnswer":{"@type":"Answer","text":"תשובה שנשמעת בטוחה ומשכנעת, אבל כוללת מידע לא נכון: מספר, תאריך, שם, ציטוט או מקור שלא קיימים או שגויים."}},{"@type":"Question","name":"איך מקטינים את הסיכוי להזיות?","acceptedAnswer":{"@type":"Answer","text":"נותנים ל-Claude את חומר המקור במקום לשאול מהזיכרון, מבקשים שיצטט מהמסמך, ומגדירים בהוראות שאם חסר מידע הוא ישאל במקום לנחש."}},{"@type":"Question","name":"באילו משימות צריך להיזהר במיוחד?","acceptedAnswer":{"@type":"Answer","text":"בכל מה שכולל מספרים, תאריכים, שמות, ציטוטים, קישורים, ושאלות משפטיות, רפואיות או של מס. שם בודקים כל פרט מול המקור."}}]}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="/" class="logo">AI Lab <small>STARTER</small></a>
+  <div class="right">
+    <a href="/">הקורס החי בזום</a>
+    <a href="/learn/">הקורסים המוקלטים</a>
+    <a href="/blog/" class="keep">מאמרים</a>
+    <a href="/learn/#price" class="cta">הקורסים והמחיר</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="פירורי לחם"><ol><li><a href="/">ראשי</a></li><li><a href="/blog/">מאמרים</a></li><li><span aria-current="page">הזיות של AI: איך בודקים תשובה לפני שמשתמשים בה</span></li></ol></nav>
+
+  <article class="article">
+    <header class="bhero">
+      <span class="k label acc">כולם · מאמר</span>
+      <h1>הזיות של AI: איך בודקים תשובה לפני שמשתמשים בה</h1>
+      <p class="lede">למה כלי AI ממציאים לפעמים עובדות, איפה הסיכון הכי גבוה, ושיטה פשוטה לבדוק תשובה של Claude לפני שהיא מגיעה למייל, לדוח או ללקוח.</p>
+      <div class="meta"><span><b>מאיר לביא</b></span><span>עודכן ב-<time datetime="2026-12-18">18 בדצמבר 2026</time></span><span><span class="num">6</span> דקות קריאה</span></div>
+    </header>
+
+    <div class="prose">
+<p>ביקשת מ-Claude לסכם חוזה, והסיכום נראה מצוין. מסודר, ברור, בדיוק מה שהיית צריך. רק שתאריך הסיום בסיכום הוא 31 בדצמבר, ובחוזה כתוב 30 בנובמבר. אם לא היית בודק, היית שולח ללקוח סיכום עם טעות, בביטחון מלא.</p>
+<p>לזה קוראים "הזיה". זה לא באג נדיר, וזה לא קורה רק לכלים זולים. זו תכונה של הדרך שבה כלי AI עובדים, וכל מי שמשתמש בהם בעבודה צריך לדעת איך להתמודד איתה.</p>
+<h2 id="s1">למה זה קורה</h2>
+<p>כלי כמו Claude לא "מחפש" תשובה במאגר. הוא מייצר טקסט שמתאים לשאלה ולהקשר. ברוב המקרים, הטקסט הזה נכון. אבל כשחסר לו מידע, או כשהשאלה מעורפלת, הוא עלול להשלים את הפער במשהו שנשמע סביר. והוא עושה את זה באותו טון בטוח שבו הוא אומר דברים נכונים.</p>
+<p>הבעיה היא לא שהוא טועה. גם אנשים טועים. הבעיה היא שקשה לזהות את הטעות, כי היא לא נראית כמו טעות. עובד אנושי שלא בטוח בדרך כלל מהסס, אומר "נדמה לי" או שואל. כלי AI, אם לא ביקשת ממנו במפורש, לא תמיד עושה את זה.</p>
+<h2 id="s2">איפה הסיכון הכי גבוה</h2>
+<p>לא כל משימה מסוכנת באותה מידה. ניסוח מחדש של מייל שכתבת? סיכון נמוך, כי כל העובדות כבר בטקסט שלך. אבל יש סוגי מידע שבהם צריך להיות ערני במיוחד:</p>
+<ul><li><strong>מספרים.</strong> סכומים, אחוזים, כמויות, חישובים.</li><li><strong>תאריכים.</strong> מועדים בחוזים, דדליינים, תאריכים היסטוריים.</li><li><strong>שמות.</strong> של אנשים, חברות, מוצרים, חוקים.</li><li><strong>ציטוטים.</strong> "כפי שנאמר בסעיף 4.2" כשאין סעיף 4.2.</li><li><strong>מקורות וקישורים.</strong> מחקר שלא קיים, קישור שלא עובד.</li><li><strong>שאלות מקצועיות.</strong> משפט, מס, רפואה, ביטוח. גם כשהתשובה נשמעת מקצועית מאוד.</li><li><strong>מידע עדכני.</strong> אירועים, מחירים או תקנות שהשתנו לאחרונה.</li></ul>
+<h2 id="s3">שבעה הרגלים שמקטינים את הסיכון</h2>
+<h3 id="s4">1. לתת חומר מקור, לא לשאול מהזיכרון</h3>
+<p>ההבדל הכי גדול. "מה תנאי הביטול בחוזה שכירות סטנדרטי?" תקבל תשובה כללית, אולי לא נכונה לך. "הנה החוזה שלי, מה תנאי הביטול בו?" תקבל תשובה שמבוססת על מסמך אמיתי, ואפשר לבדוק אותה.</p>
+<h3 id="s5">2. לבקש ציטוט</h3>
+<p>"תצטט את המשפט המדויק מהמסמך שעליו אתה מבסס את התשובה". ככה אפשר לחפש את המשפט במסמך ולוודא שהוא קיים ושהוא אומר את מה שנטען.</p>
+<h3 id="s6">3. לאפשר לו להגיד "לא יודע"</h3>
+<p>כתוב בהוראות הקבועות, בתוך ה-Project: "אם חסר לך מידע, תשאל אותי. אם אתה לא בטוח, תגיד. אל תשלים פרטים שלא נתתי". זה משנה את ההתנהגות באופן מורגש.</p>
+<h3 id="s7">4. לשאול מה הוא לא בטוח לגביו</h3>
+<p>אחרי תשובה חשובה: "על אילו חלקים בתשובה אתה פחות בטוח? מה כדאי שאבדוק?". לא תמיד הוא יזהה את הטעות, אבל לעיתים קרובות הוא יפנה אותך לנקודות החלשות.</p>
+<h3 id="s8">5. לבדוק מדגם</h3>
+<p>בטבלה עם מאה שורות, אי אפשר לבדוק הכול. אבל אפשר לבדוק שלוש שורות, סכום אחד וממוצע אחד מול הקובץ המקורי. אם המדגם נכון, הסיכוי טוב. אם לא, יודעים שצריך לבדוק עוד.</p>
+<h3 id="s9">6. לחשוד במה שנראה מושלם מדי</h3>
+<p>מספרים עגולים בדיוק, ציטוט שמתאים בול לטיעון, מקור שאומר בדיוק מה שרצית לשמוע. כל אלה סיבה לבדוק פעמיים.</p>
+<h3 id="s10">7. במקצועי, לבדוק מול מקור רשמי</h3>
+<p>בשאלה משפטית, מס או רפואה, Claude יכול לעזור להבין את השאלה, לנסח אותה טוב, ולהכין אותך לשיחה עם איש מקצוע. את התשובה הסופית בודקים במקור רשמי או אצל מי שזו העבודה שלו.</p>
+<h2 id="s11">כשהוא מסכים איתך מהר מדי</h2>
+<p>יש גם תופעה הפוכה. לפעמים תתקן אותו, והוא יסכים מיד ויתנצל, גם כשדווקא הוא צדק. כלי AI נוטים להסכים עם מי שמדבר איתם. לכן, כשאתה מתקן עובדה, אל תסתמך על זה שהוא "הודה בטעות". תבדוק מי צודק מול המקור. ואם אתה לא בטוח, תשאל אותו במפורש: "אל תסכים איתי רק כי תיקנתי אותך. מה כתוב במסמך?".</p>
+<h2 id="s12">דוגמאות מהעבודה</h2>
+<h3 id="s13">סיכום מסמך</h3>
+<p>ביקשת סיכום של מסמך ארוך. לפני שאתה משתמש בו: בדוק כל תאריך, סכום ושם בסיכום מול המסמך. זה לוקח כמה דקות, ותופס את רוב הטעויות.</p>
+<h3 id="s14">ניתוח טבלה</h3>
+<p>קיבלת "המכירות עלו ב-12%". תשאל: "איך חישבת? מאילו עמודות?". ותבדוק בעצמך את שני המספרים שמהם יצא האחוז. הרחבנו על זה במאמר <a href="/blog/excel-data-analysis-with-ai/">ניתוח אקסל עם AI</a>.</p>
+<h3 id="s15">שאלה על משהו עדכני</h3>
+<p>שאלת על תקנה חדשה או על מחיר של שירות. כלי AI לומד ממידע עד נקודת זמן מסוימת, ואם הוא לא מחפש באינטרנט באותו רגע, הוא עלול לענות לפי מצב ישן, בלי לציין את זה. במקרים כאלה, תשאל אותו במפורש מאיפה המידע ומאיזה תאריך, ותבדוק במקור הרשמי.</p>
+<h3 id="s16">מייל ללקוח</h3>
+<p>הטיוטה מצוינת, אבל כתוב בה "כפי שסיכמנו, האספקה ביום שני". סיכמתם יום שני? או שהוא הסיק את זה? כל התחייבות במייל צריכה לבוא ממך, לא מההשלמה שלו.</p>
+<h2 id="s17">רשימת בדיקה של דקה</h2>
+<p>לפני שתוצאה של AI יוצאת ממך החוצה, עבור על חמש השאלות האלה:</p>
+<ol><li>האם יש בה מספרים, תאריכים או שמות? אם כן, בדקתי אותם מול המקור?</li><li>האם יש בה התחייבות, הבטחה או מועד שלא אני קבעתי?</li><li>האם יש ציטוט או הפניה? מצאתי אותם במקור?</li><li>האם יש בה טענה מקצועית, משפטית, מס או רפואה, שמישהו עלול לפעול לפיה?</li><li>אם הטקסט הזה היה שגוי, מה המחיר?</li></ol>
+<p>אם התשובה לשאלה החמישית היא "לא הרבה", אפשר לבדוק קל. אם היא "לקוח כועס" או "כסף", בודקים לעומק.</p>
+<h2 id="s18">דוגמה: שיחת בדיקה</h2>
+<p>ככה זה נראה בפועל. ביקשת סיכום של הצעת מחיר מספק, וקיבלת. עכשיו אתה ממשיך באותה שיחה:</p>
+<ul><li>"מאיפה לקחת את הסכום הכולל? תצטט את השורה".</li><li>"יש במסמך תנאי תשלום? אם לא כתוב, תגיד שלא כתוב".</li><li>"מה בסיכום שלך לא מופיע במפורש במסמך, אלא הסקת בעצמך?"</li></ul>
+<p>שלוש שאלות, שתי דקות. ברוב המקרים הכול יתאשר. בפעם שלא, חסכת לעצמך טעות מביכה.</p>
+<h2 id="s19">האחריות נשארת אצלך</h2>
+<p>זה המשפט הכי חשוב במאמר: Claude מכין, אתה אחראי. כמו טיוטה של עובד חדש וחרוץ, שעושה עבודה טובה ברוב המקרים, אבל שאתה לא שולח ממנו כלום בלי לקרוא. זה לא אומר שאי אפשר לסמוך עליו. זה אומר שסומכים עליו בדיוק במידה שבה בדקת.</p>
+<p>ככל שתעבוד איתו יותר, תפתח תחושה טובה יותר לאיפה הוא חזק ואיפה צריך לבדוק. זה חלק מהמיומנות, לא פחות מלדעת לנסח בקשה.</p>
+<h2 id="s20">איך לומדים את זה</h2>
+<p>בדיקת תוצאות היא חלק מכל נושא ב-AI Lab Starter, ולא שיעור נפרד: במסמכים לומדים איך בודקים סיכום לפני ששולחים, באקסל איך מוודאים שהמספרים נכונים, ובאתר מה בודקים לפני שמעלים. בכל שיעור בקורס המוקלט יש דף עבודה שמפרט גם מה לבדוק בתוצאה. כל הפרטים ב<a href="/learn/">עמוד הקורסים המוקלטים</a>, ועל הקורס החי ב<a href="/">דף הבית</a>.</p>
+    </div>
+
+  <section class="faqs" id="faq" aria-label="שאלות נפוצות">
+    <h2>שאלות נפוצות</h2>
+    <div class="faq">
+      <details><summary>מה זה הזיה של AI?<i></i></summary><div class="a">תשובה שנשמעת בטוחה ומשכנעת, אבל כוללת מידע לא נכון: מספר, תאריך, שם, ציטוט או מקור שלא קיימים או שגויים.</div></details>
+      <details><summary>איך מקטינים את הסיכוי להזיות?<i></i></summary><div class="a">נותנים ל-Claude את חומר המקור במקום לשאול מהזיכרון, מבקשים שיצטט מהמסמך, ומגדירים בהוראות שאם חסר מידע הוא ישאל במקום לנחש.</div></details>
+      <details><summary>באילו משימות צריך להיזהר במיוחד?<i></i></summary><div class="a">בכל מה שכולל מספרים, תאריכים, שמות, ציטוטים, קישורים, ושאלות משפטיות, רפואיות או של מס. שם בודקים כל פרט מול המקור.</div></details>
+    </div>
+  </section>
+
+  <aside class="cta-box" id="cta" aria-label="הגרסה המוקלטת">
+    <span class="tag">הגרסה המוקלטת</span>
+    <h2>רוצה לעבור על זה צעד אחר צעד?</h2>
+    <p>ב-<b>Starter המוקלט</b> עוברים על הנושאים האלה בשיעורים קצרים: Claude ו-Projects, מסמכים וכתיבה, אקסל ונתונים, מצגות ואתר משלך. אחרי כל שיעור יש תרגיל על החומר שלך.</p>
+    <ul class="facts"><li><b>21</b> שיעורים קצרים</li><li>כ-<b>150</b> דקות</li><li><b>359 ₪</b></li><li>גישה לתמיד</li></ul>
+    <div class="acts">
+      <a href="/learn/" class="btn acc">לקורס המוקלט <span class="ar">←</span></a>
+      <a href="/" class="btn">או הקורס החי בזום</a>
+    </div>
+    <p class="fine">דרוש מנוי Claude Pro (כ-<bdi dir="ltr">$20</bdi> לחודש), נרכש ישירות מ-Anthropic ולא כלול במחיר.</p>
+  </aside>
+
+  <nav class="pn" aria-label="מאמרים נוספים">
+    <a href="/blog/claude-desktop-vs-browser/" rel="prev"><span>→ המאמר הקודם</span><b>Claude Desktop או Claude בדפדפן: מה ההבדל</b></a>
+    <span class="ph"></span>
+  </nav>
+    <a href="/blog/" class="back">→ לכל המאמרים</a>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="foot">
+    <div>
+      <div class="brand">AI Lab <small>STARTER</small></div>
+      <p>קורסי AI מעשיים למבוגרים, בעברית, בלי רקע טכני. חי בזום או מוקלט ללמידה עצמית. מנחה: מאיר לביא.</p>
+    </div>
+    <div>
+      <h4>יצירת קשר</h4>
+      <a href="tel:054-6500795">054-6500795</a>
+      <a href="mailto:meir@ai-lab.co.il">meir@ai-lab.co.il</a>
+      <a href="https://wa.me/972546500795?text=%D7%94%D7%99%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1" target="_blank" rel="noopener">וואטסאפ</a>
+    </div>
+    <div>
+      <h4>עוד</h4>
+      <a href="/">הקורס החי בזום, 2,100 ₪</a>
+      <a href="/learn/">הקורסים המוקלטים, מ-359 ₪</a>
+      <a href="/blog/">כל המאמרים</a>
+      <a href="https://my.starter.ai-lab.co.il/">כניסה לאזור האישי</a>
+      <a href="https://ai-lab.co.il" target="_blank" rel="noopener">AI Lab לילדים ונוער, <span class="nw">גילאי 9 עד 17</span></a>
+    </div>
+  </div>
+  <div class="foot-b">
+    <div>© <span id="year">2026</span> AI Lab · מאיר לביא</div>
+    <div class="mono">STARTER / BLOG / 2026</div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
