@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעור 07 · תוכניות: הערות מסודרות לאדריכלית | AI Lab</title>
+<title>שיעור 07 מתוך 12 · המוח של האתר | AI Lab</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,29 +160,45 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* המשימה לשבוע: תיבות סימון שנשמרות במחשב הזה */
-.do>p{margin:0;font-size:clamp(15px,1.9vw,17.5px);color:var(--txt)}
-.do>p b{font-weight:500;color:#fff}
-.task{border:1px solid var(--amber-soft);border-radius:4px;background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9);padding:15px 18px 12px}
-.task-h{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
-.task-h b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
-.task-count{font-family:var(--mono);font-size:11px;color:var(--txt-faint);margin-inline-start:auto}
-.task label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
-.task label:first-of-type{border-top:0}
-.task input{width:19px;height:19px;margin-top:5px;accent-color:var(--amber);flex:none;cursor:pointer}
-.task label:has(input:checked){color:var(--txt-faint);text-decoration:line-through}
-.task-foot{margin:8px 0 0;font-size:12.5px;color:var(--txt-faint)}
-.pbox>.pcap{min-height:26px;display:flex;align-items:center;padding-inline-start:78px}
-.pbox>.pcap+.copy{top:0}
-.pbox pre[dir=ltr]{direction:ltr;text-align:left;font-family:var(--mono);font-size:13px}
+.tasks{display:grid;margin-top:2px}
+.tasks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
+.tasks label:first-child{border-top:0;padding-top:2px}
+.tasks input{width:19px;height:19px;margin-top:4px;accent-color:var(--amber);flex:none;cursor:pointer}
+.tasks label:has(input:checked) span{color:var(--txt-faint);text-decoration:line-through}
+/* כפתור ההעתקה לא מסתיר את הכותרת של התיבה */
+.pbox .pcap{padding-inline-start:100px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;vertical-align:middle}
+.dot.g{background:#5f8f6a}.dot.y{background:#d9b23c}.dot.r{background:#c0584a}
+
+.wire{display:grid;gap:8px;max-width:760px;margin-top:6px}
+.wire .w{border:1px solid var(--amber-soft);border-radius:4px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.02)}
+.wire .w b{font-size:17px;font-weight:500}
+.wire .w span{font-size:14px;opacity:.7}
+.wire .w em{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--amber);white-space:nowrap}
+.wire .w.hero{padding:34px 16px}
+.wire .w.sec{padding:18px 16px}
+.wire .w.bar,.wire .w.foot{padding:9px 16px}
+@media(max-width:640px){.wire .w{flex-wrap:wrap}}
+
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;max-width:820px;margin-top:8px}
+.flow .bx{border:1px solid var(--amber-soft);border-radius:4px;padding:18px 16px;text-align:center;background:rgba(255,255,255,.02)}
+.flow .bx b{display:block;font-size:18px;font-weight:500}
+.flow .bx span{display:block;font-size:14px;opacity:.7;margin-top:4px}
+.flow .ar{font-family:var(--mono);font-size:12px;color:var(--amber);text-align:center;line-height:2}
+.addr{font-family:var(--mono);direction:ltr;text-align:left;font-size:clamp(14px,2vw,19px);border:1px solid var(--amber-soft);border-radius:4px;padding:14px 16px;margin-top:8px;max-width:820px;overflow-x:auto;white-space:nowrap}
+.addr i{font-style:normal;color:var(--amber)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.steps3 .card.now{border-color:var(--amber)}
+@media(max-width:640px){.flow{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="deck">
   <div class="topbar">
     <span class="b">AI Lab</span><span>· שיעור 07 מתוך 12</span>
-    <span class="tb-title">תוכניות: הערות מסודרות לאדריכלית</span>
+    <span class="tb-title">המוח של האתר</span>
     <a class="tb-back" href="index.html">חזרה לפורטל</a>
-    <span class="mono"><span id="cur">1</span> / <span id="tot">1</span></span>
+    <span class="mono"><span id="cur">1</span> / <span id="tot">19</span></span>
   </div>
   <div class="pbar"><div id="pfill"></div></div>
 
@@ -190,290 +206,274 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
 
     <!-- 1 -->
     <section class="slide title-slide active">
-      <div class="kick">שיעור 07 מתוך 12 · חלק ג · תוכניות והדמיות</div>
-      <h1 class="big">תוכניות: הערות<br>מסודרות לאדריכלית</h1>
-      <p class="sub">האדריכלית שולחת תוכנית, ויש לך הערות. היום אתה אומר אותן בחופשיות, ו-Claude מסדר אותן למסמך ממוספר וברור, מוכן לשליחה. ככה אתה "משחק" עם התוכנית בעצמך, ומגיע לאדריכלית עם הערות מסודרות במקום לחכות לסבב הבא.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 07 · חלק ג</div>
+      <div class="kick">שיעור 07 מתוך 12</div>
+      <h1 class="big">המוח<br>של האתר</h1>
+      <p class="sub">עד היום האתר שלך רק הציג. היום הוא מתחיל לזכור: מי נרשם, מתי, ומי מורשה להיכנס.</p>
+      <p class="note"><b>מה בונים היום, ביחד:</b> כפתור הרשמה וכפתור התחברות באתר, מחוברים למסד נתונים. בסוף רואים את המשתמש שנרשם מופיע במסד.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 07</div>
     </section>
 
     <!-- 2 -->
     <section class="slide">
       <div class="kick">היום נלמד</div>
-      <h2>חמישה דברים על תוכנית ו-Claude</h2>
+      <h2>ארבעה דברים</h2>
       <div class="rule"></div>
       <ul class="num">
-        <li><b>Claude רואה תמונות ו-PDF.</b> <span>מכניסים תוכנית קומה לתיקייה, והוא מתאר מה הוא רואה בה.</span></li>
-        <li><b>קודם תיאור, אחר כך הערות.</b> <span>ככה אתה יודע שהוא קרא את התוכנית נכון, לפני שהוא כותב משהו בשמך.</span></li>
-        <li><b>מהערות בחופשיות למסמך ממוספר.</b> <span>לכל הערה: איפה בתוכנית, מה ההערה, למה, ושאלה לאדריכלית.</span></li>
-        <li><b>חלופות לחלוקה, כרעיונות לדיון.</b> <span>עוזרות לך לחשוב ולשאול שאלות טובות.</span></li>
-        <li><b>מה Claude עושה עם תוכנית, ומה לא.</b> <span>הגבולות, בקצרה, בשקף משלהם בסוף השיעור.</span></li>
+        <li><b>איך אתר זוכר</b> <span>לאתר עצמו אין זיכרון. מחברים לו מוח, והמוח הזה נקרא מסד נתונים.</span></li>
+        <li><b>איך המוח חושב</b> <span>בטבלאות. שורות, עמודות, ושאלה אחת בכל פעם.</span></li>
+        <li><b>איפה שמים את הטבלאות</b> <span>Google Sheets או Supabase. מה מתאים למה.</span></li>
+        <li><b>הרשמה והתחברות</b> <span>מחברים, נרשמים, ובודקים שהמשתמש באמת נשמר.</span></li>
       </ul>
     </section>
 
     <!-- 3 -->
     <section class="slide">
-      <div class="kick">מה נעשה היום</div>
-      <h2>מסמך הערות ממוספר, על תוכנית אמיתית</h2>
+      <div class="kick">חימום · 5 דקות</div>
+      <h2>מרימים את השרת, לבד</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה בונים היום:</b> מסמך הערות ממוספר על תוכנית אמיתית, מוכן לשליחה, בתיקייה <bdi class="mono">תוכניות</bdi>.</p>
+      <p class="lead"><b>מה עושים:</b> פותחים ב-Cursor את השיחה של האתר, ומבקשים בעצמך. בלי להעתיק.</p>
       <ul class="num">
-        <li><b>פתיחה:</b> הסיכום וטבלת המעקב מהשבוע. מה עבד?</li>
-        <li><b>התוכנית נכנסת</b> לתיקייה <bdi class="mono">תוכניות</bdi>.</li>
-        <li><b>Claude מתאר</b>, ואתה מתקן.</li>
-        <li><b>אתה מדבר, הוא מסדר:</b> מסמך הערות ממוספר.</li>
-        <li><b>חלופות לדיון</b>, על חלל אחד שמטריד אותך.</li>
-        <li><b>בדיקה אחרונה, ומייל לאדריכלית.</b> <span>אתה שולח.</span></li>
+        <li><b>מבקשים מ-Claude להרים את השרת המקומי</b> <span>ולפתוח את האתר בדפדפן.</span></li>
+        <li><b>קוראים את הכתובת</b> <span>localhost, פורט, נתיב.</span></li>
+        <li><b>מבקשים לעצור, מרעננים, ומרימים שוב</b> <span>כשהשרת עצור העמוד לא נטען. הקובץ לא נמחק, פשוט אין מי שיענה.</span></li>
       </ul>
-      <p class="note"><b>להביא לשיעור:</b> תוכנית קומה אחת (PDF או תמונה) ושלוש הערות שיש לך עליה.</p>
+      <p class="note">כל מה שנבנה היום רץ על השרת המקומי. הרשמה והתחברות צריכות כתובת אמיתית, ולקובץ אין כתובת.</p>
     </section>
 
     <!-- 4 -->
     <section class="slide">
-      <div class="kick">הדרך</div>
-      <h2>חמישה צעדים, באותו סדר</h2>
+      <div class="kick">חלק 1 · התיאוריה</div>
+      <h2>לאתר אין זיכרון</h2>
       <div class="rule"></div>
-      <ul class="num">
-        <li><b>התוכנית נכנסת</b> לתיקייה <bdi class="mono">תוכניות</bdi>.</li>
-        <li><b>Claude מתאר</b> מה הוא רואה.</li>
-        <li><b>אתה מתקן</b> את התיאור, ומדבר בחופשיות.</li>
-        <li><b>Claude מסדר</b> מסמך הערות ממוספר.</li>
-        <li><b>אתה קורא ושולח.</b></li>
-      </ul>
-      <p class="note">נכנסים כמו תמיד: Cursor, ואז התיקייה <bdi class="mono">Shemer AI</bdi>, ואז Claude, ואז New Session. בכל צעד: מה עושים, למה זה חשוב, וממה נזהרים.</p>
+      <div class="compare">
+        <div class="card bad"><span class="lbl mono">האתר לבד</span><p>מציג את אותו דבר לכל מי שנכנס. הוא לא יודע מי אתה, לא זוכר שהיית כאן אתמול, ולא שומר שום דבר שכתבת בו.</p></div>
+        <div class="card good"><span class="lbl mono">אתר עם מוח</span><p>זוכר מי נרשם, בודק סיסמה, ומציג לכל אחד את מה ששייך לו. המוח הזה הוא מסד נתונים, Database.</p></div>
+      </div>
+      <p class="note">המוח לא יושב בתוך האתר. הוא שירות נפרד, והאתר פונה אליו בכל פעם שהוא צריך לזכור משהו או לבדוק משהו.</p>
     </section>
 
     <!-- 5 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 01 / 06</span> עושים ביחד</div>
-      <h2>התוכנית נכנסת לתיקייה</h2>
+      <div class="kick">חלק 1 · התיאוריה</div>
+      <h2>המוח חושב בטבלאות</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>אם עוד אין, מבקשים מ-Claude ליצור תת-תיקייה <bdi class="mono">תוכניות</bdi> בתוך <bdi class="mono">Shemer AI</bdi>. גוררים את קובץ התוכנית מ-Finder לתוך <bdi class="mono">תוכניות</bdi>, עם שם ברור: <bdi class="mono">קומה-3-גרסה-2.pdf</bdi>.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>שם עם קומה וגרסה חוסך בלבול כשמגיעה גרסה חדשה. ותיקייה קבועה אומרת שכל ההערות על כל התוכניות נמצאות במקום אחד.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> אם על התוכנית יש שם של רוכש או טבלה עם פרטים אישיים, מכסים את זה קודם. הכי פשוט: צילום מסך רק של התוכנית (<bdi class="mono">Command+Shift+4</bdi>, ומסמנים את האזור).</p>
+      <div class="scroll"><table class="tbl">
+        <tr><th>מייל</th><th>שם</th><th>דירה</th><th>נרשם בתאריך</th></tr>
+        <tr><td>dana@example.com</td><td>דנה</td><td>קומה 4</td><td>20.12.2026</td></tr>
+        <tr><td>yoav@example.com</td><td>יואב</td><td>קומה 5</td><td>20.12.2026</td></tr>
+      </table></div>
+      <ul class="num" style="margin-top:14px">
+        <li><b>טבלה</b> <span>נושא אחד. כאן: משתמשים. בטבלה אחרת: דירות. בשלישית: מסמכים.</span></li>
+        <li><b>שורה</b> <span>פריט אחד. כאן: אדם אחד שנרשם.</span></li>
+        <li><b>עמודה</b> <span>פרט אחד שיודעים על כל שורה.</span></li>
+      </ul>
+      <p class="note">זה נראה כמו אקסל, וזה לא במקרה. מחשב לא מבין סיפורים. הוא יודע לחפש שורה בטבלה, ולענות.</p>
     </section>
 
     <!-- 6 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 02 / 06</span> עושים ביחד</div>
-      <h2>Claude מתאר מה הוא רואה</h2>
+      <div class="kick">חלק 1 · התיאוריה</div>
+      <h2>מה קורה כשלוחצים "התחברות"</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>בקשה "תאר לי את התוכנית". כותבים <bdi class="mono">@</bdi> ומתחילים להקליד את שם הקובץ, כדי לסמן ל-Claude על איזה קובץ מדובר. הוא מתאר: אילו חללים יש, איפה הכניסה, מה ליד מה, ומה לא ברור לו.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>ככה אתה רואה אם הוא קרא נכון, לפני שהוא כותב משהו בשמך. טעות בתיאור תהפוך לטעות בהערות.</li></ul></div>
+      <div class="flow">
+        <div class="bx"><b>האתר</b><span>שואל: "יש שורה עם המייל הזה והסיסמה הזאת?"</span></div>
+        <div class="ar">שאלה ←<br>→ תשובה</div>
+        <div class="bx"><b>מסד הנתונים</b><span>מחפש בטבלה, ועונה: כן או לא</span></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> מה שלא נכון, מתקנים במשפט: "המטבח בצד הצפוני, לא הדרומי". ולא סומכים על מידות שהוא "קורא". מידה שחשובה לך, בודקים בעצמך.</p>
-      <div class="pbox"><p class="pcap">תאר לי את התוכנית · להעתקה</p><button class="copy" type="button">העתקה</button><pre>זו תוכנית קומה מהפרויקט שלי: @תוכניות/[שם הקובץ]
-לפני כל דבר אחר, תאר לי מה אתה רואה:
-1. אילו חללים יש, ואיך כל אחד מסומן בתוכנית.
-2. איפה הכניסה, ומה מחובר למה.
-3. כיוונים ומרפסות, אם הם מסומנים.
-4. מה לא ברור לך או קשה לקריאה.
-אל תכתוב מידות, אלא אם הן כתובות בתוכנית במפורש. ואז כתוב שקראת אותן מהתוכנית.
-אל תעיר הערות ואל תציע שינויים בשלב הזה.</pre></div>
-      <div class="pbox"><p class="pcap">תיקון התיאור · להעתקה</p><button class="copy" type="button">העתקה</button><pre>תיקונים לתיאור: [מה לא נכון. למשל: המטבח בצד הצפוני, ויש שני חדרי רחצה ולא אחד].
-עדכן את התיאור, ומעכשיו עבוד לפי התיאור המתוקן.</pre></div>
+      <ul class="num" style="margin-top:16px">
+        <li><b>ענה כן</b> <span>האתר מכניס אותך, ויודע מי אתה.</span></li>
+        <li><b>ענה לא</b> <span>האתר מציג "המייל או הסיסמה שגויים".</span></li>
+      </ul>
+      <p class="note">זו אותה בקשה ותשובה מהשיעור על השרת. רק שהפעם האתר הוא זה שמבקש, והמסד הוא זה שעונה.</p>
     </section>
 
     <!-- 7 -->
     <section class="slide">
-      <div class="kick">קודם תיאור</div>
-      <h2>למה לא ישר להערות</h2>
+      <div class="kick">חלק 1 · התיאוריה</div>
+      <h2>כל אחד רואה רק את השורה שלו</h2>
       <div class="rule"></div>
-      <div class="compare">
-        <div class="card bad"><span class="lbl mono">בלי תיאור</span><ul>
-          <li>Claude מבין לבד מה הוא רואה</li>
-          <li>טעות בקריאה נכנסת להערות</li>
-          <li>אתה מגלה רק אחרי שליחה</li></ul></div>
-        <div class="card good"><span class="lbl mono">עם תיאור</span><ul>
-          <li>אתה רואה מה הוא הבין</li>
-          <li>מתקנים במשפט אחד</li>
-          <li>ההערות נכתבות על התוכנית הנכונה</li></ul></div>
+      <div class="grid2">
+        <div class="card"><h3>הרוכשת מקומה 4</h3><p>נכנסת לאזור האישי, והאתר שולף מהטבלה רק את השורות ששייכות לה.</p></div>
+        <div class="card"><h3>הרוכש מקומה 5</h3><p>נכנס לאותו אתר, באותה כתובת, ורואה דברים אחרים לגמרי.</p></div>
       </div>
+      <p class="lead" style="margin-top:16px">האתר זהה לשניהם. מה שמשתנה הוא השורה שהמסד מחזיר.</p>
+      <p class="note">ועוד דבר על סיסמאות: המסד לא שומר את הסיסמה עצמה, אלא גרסה מעורבלת שלה. גם מי שמסתכל בטבלה לא יכול לקרוא אותה.</p>
     </section>
 
     <!-- 8 -->
-    <section class="slide">
-      <div class="kick"><span class="n">צעד 03 / 06</span> עושים ביחד</div>
-      <h2>אתה מדבר, בחופשיות</h2>
+    <section class="slide rule-slide">
+      <div class="kick">הרעיון הכי חשוב היום</div>
+      <p class="huge"><b>האתר מציג.</b><br>המסד זוכר.</p>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>כותבים או מכתיבים את כל ההערות, בלי סדר, כמו שהיית אומר לאדריכלית בטלפון. להכתבה: בהגדרות המערכת של המק, מקלדת, ואז מדליקים הכתבה. מעכשיו אפשר לדבר במקום להקליד, גם בחלון של Claude.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>לא צריך לנסח יפה. הרעיונות שלך הם החלק החשוב, ואת הסידור Claude עושה.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> הכתבה לפעמים טועה במילים. Claude בדרך כלל מבין את הכוונה, אבל בצעד הבא קוראים הכול.</p>
+      <ul class="b">
+        <li><b>שני חלקים נפרדים</b><span>אפשר להחליף עיצוב בלי לגעת בנתונים, ואפשר להוסיף נתונים בלי לגעת בעיצוב.</span></li>
+        <li><b>מי שחושב בטבלאות, מתכנן מערכת</b><span>לפני שבונים שואלים: אילו טבלאות צריך, ומה העמודות בכל אחת.</span></li>
+      </ul>
     </section>
 
     <!-- 9 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 04 / 06</span> עושים ביחד</div>
-      <h2>מסמך הערות ממוספר</h2>
+      <div class="kick">חלק 2 · איפה שמים את הטבלאות</div>
+      <h2>Google Sheets או Supabase</h2>
       <div class="rule"></div>
-      <div class="ex">
-        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span><span class="model mono">OPUS</span>
-          <h3>מההערות שלך למסמך מסודר</h3></div>
-        <p class="goal">מדביקים את הבקשה "מסמך הערות ממוספר" עם ההערות שלך. Claude מסדר לפי חלל: מספר, איפה בתוכנית, מה ההערה, למה, ושאלה לאדריכלית. הוא שומר קובץ <bdi class="mono">תוכניות/הערות-[קומה]-[תאריך].md</bdi>.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>מסמך ממוספר מאפשר לאדריכלית לענות "1 בוצע, 2 לא אפשרי, 3 נדבר". הרבה פחות הלוך ושוב.</li></ul></div>
-        <div class="pbox"><p class="pcap">מסמך הערות ממוספר · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אלה ההערות שלי על התוכנית, בלי סדר, כמו שהן בראש:
-[ההערות שלך, בחופשיות]
-
-סדר אותן למסמך הערות ממוספר לאדריכלית, בעברית:
-- כותרת: הערות על [קומה או דירה], גרסה [מספר], [תאריך].
-- מקובץ לפי חלל.
-- לכל הערה: מספר, איפה בתוכנית, מה ההערה, למה (אם אמרתי), ושאלה לאדריכלית (אם יש).
-- טון ענייני ומכבד, משפטים קצרים.
-אל תוסיף הערות משלך ואל תמציא מידות. אם הערה שלי לא ברורה לך, אל תנחש: כתוב אותה בסוף, תחת "לבדוק איתי".
-שמור את המסמך בתיקייה תוכניות, בשם הערות-[קומה]-[תאריך].md</pre></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> בודקים שכל הערה שלך נמצאת, ושהוא לא הוסיף הערות משלו. הבקשה "לא פספסת?" עושה את הבדיקה הזאת איתך.</p>
-      <div class="pbox"><p class="pcap">לא פספסת? · להעתקה</p><button class="copy" type="button">העתקה</button><pre>השווה בין ההערות שכתבתי לך בחופשיות לבין המסמך הממוספר. כתוב לי:
-1. הערה שלי שלא נכנסה למסמך, אם יש.
-2. משהו במסמך שלא אני אמרתי, אם יש.
-3. מקום שבו הניסוח שינה את הכוונה שלי.</pre></div>
+      <div class="scroll"><table class="tbl">
+        <tr><th></th><th>Google Sheets</th><th>Supabase</th></tr>
+        <tr><td>מה זה</td><td>גיליון שכבר מכירים</td><td>מסד נתונים אמיתי, בענן</td></tr>
+        <tr><td>מתאים ל</td><td>רשימה פשוטה: פניות מטופס "צור קשר", הרשמה לאירוע</td><td>מערכת: משתמשים, סיסמאות, אזור אישי</td></tr>
+        <tr><td>הרשמה והתחברות</td><td>אין. לא שומרים סיסמאות בגיליון</td><td>מובנה, כולל שמירה בטוחה של סיסמאות</td></tr>
+        <tr><td>מי רואה מה</td><td>מי שיש לו גישה לגיליון רואה הכל</td><td>כללים לכל שורה: כל אחד רק את שלו</td></tr>
+      </table></div>
+      <p class="note"><b>מתי בכל זאת Sheets:</b> כשרוצים רק לאסוף שורות ולקרוא אותן בעצמך. Claude יודע לחבר טופס באתר לגיליון. היום צריך התחברות, ולכן עובדים עם Supabase.</p>
     </section>
 
     <!-- 10 -->
     <section class="slide">
-      <div class="kick">מבנה של הערה</div>
-      <h2>ככה נראית הערה אחת</h2>
+      <div class="kick">חלק 2 · הכלי של היום</div>
+      <h2>מה זה Supabase</h2>
       <div class="rule"></div>
-      <div class="card hi">
-        <span class="tag mono">הערה 3 · סלון · הקיר המערבי</span>
-        <h3>להזיז את היציאה למרפסת לכיוון הפינה</h3>
-        <p><b>למה:</b> כדי שיהיה קיר רצוף לספה.</p>
-        <p><b>שאלה לאדריכלית:</b> זה אפשרי, ומה זה משנה בחזית?</p>
+      <div class="grid2">
+        <div class="card"><h3>מסד נתונים בענן</h3><p>הטבלאות יושבות אצלם, והאתר שלך פונה אליהן דרך האינטרנט.</p></div>
+        <div class="card"><h3>מסך ניהול</h3><p>רואים את הטבלאות בעיניים, כמו גיליון. אין צורך לכתוב קוד כדי להסתכל.</p></div>
+        <div class="card hi"><h3>Authentication</h3><p>החלק שמטפל בהרשמה, בהתחברות ובסיסמאות. בזה משתמשים היום.</p></div>
+        <div class="card"><h3>מסלול חינמי</h3><p>מספיק ללימוד ולפרויקט ראשון.</p></div>
       </div>
-      <p class="note">דוגמה בדויה. <b>מספר, איפה, מה, למה, שאלה.</b> ככה האדריכלית עונה לפי מספרים.</p>
     </section>
 
     <!-- 11 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 05 / 06</span> עושים ביחד</div>
-      <h2>חלופות לחלוקה, כרעיונות לדיון</h2>
+      <div class="kick">עושים ביחד · צעד 01 מתוך 06</div>
+      <h2>פותחים חשבון ופרויקט</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>על חלל אחד שמטריד אותך, בקשה "חלופות לדיון". Claude מציע שתיים או שלוש דרכים אחרות לחלק אותו, במילים, עם יתרון וחיסרון לכל אחת.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>זה עוזר לך לחשוב, ולהגיע לשיחה עם האדריכלית עם שאלות טובות.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> אלה רעיונות, לא תוכנית. Claude לא בודק תקנות, קונסטרוקציה או מידות. בכותרת כתוב "רעיונות לדיון", וככה הם גם נשלחים.</p>
-      <div class="pbox"><p class="pcap">חלופות לדיון · להעתקה</p><button class="copy" type="button">העתקה</button><pre>לגבי [החלל, למשל: המטבח ופינת האוכל] בתוכנית @תוכניות/[שם הקובץ]:
-הצע שתיים או שלוש דרכים אחרות לחלק אותו, במילים בלבד. לכל אחת: מה משתנה, יתרון אחד, חיסרון אחד, ומה לשאול את האדריכלית כדי לדעת אם זה אפשרי.
-בכותרת כתוב "רעיונות לדיון, לא תוכנית". אל תכתוב מידות, ואל תקבע אם משהו עומד בתקנות.</pre></div>
+      <ul class="num">
+        <li><b>נכנסים ל-supabase.com ופותחים חשבון</b> <span>עם המייל שלך.</span></li>
+        <li><b>לוחצים New project</b> <span>נותנים שם לפרויקט, למשל site-practice.</span></li>
+        <li><b>בוחרים סיסמה למסד</b> <span>ושומרים אותה במקום בטוח. זו לא הסיסמה של החשבון.</span></li>
+        <li><b>מחכים דקה או שתיים</b> <span>עד שהפרויקט מוכן.</span></li>
+      </ul>
+      <p class="note"><b>שים לב:</b> היום עובדים רק עם משתמשים לתרגול. לא מכניסים פרטים של רוכשים אמיתיים.</p>
     </section>
 
     <!-- 12 -->
     <section class="slide">
-      <div class="kick">חלופות לדיון</div>
-      <h2>איך מבקשים, ואיך שולחים</h2>
+      <div class="kick">עושים ביחד · צעד 02 מתוך 06</div>
+      <h2>שני פרטים שהאתר צריך</h2>
       <div class="rule"></div>
+      <p class="lead"><b>מה עושים:</b> במסך הפרויקט לוחצים Connect, או נכנסים ל-Settings ואז API, ומעתיקים שני דברים.</p>
       <div class="grid2">
-        <div class="card"><span class="tag mono">מבקשים</span><ul>
-          <li>חלל אחד בכל פעם</li>
-          <li>שתיים או שלוש דרכים, במילים</li>
-          <li>יתרון וחיסרון לכל אחת</li>
-          <li>מה לשאול את האדריכלית</li></ul></div>
-        <div class="card hi"><span class="tag mono">שולחים</span><ul>
-          <li>בכותרת: "רעיונות לדיון"</li>
-          <li>בלי מידות</li>
-          <li>כשאלה, לא כהוראה</li></ul></div>
+        <div class="card"><h3>Project URL</h3><p>הכתובת של המסד שלך. לפיה האתר יודע לאן לפנות.</p></div>
+        <div class="card"><h3>Publishable key</h3><p>מפתח ציבורי. מותר שיופיע בקוד של האתר. לפעמים הוא נקרא anon key.</p></div>
+      </div>
+      <div class="compare" style="margin-top:14px">
+        <div class="card good"><span class="lbl mono">מותר לתת ל-Claude</span><p>את ה-Project URL ואת ה-Publishable key.</p></div>
+        <div class="card bad"><span class="lbl mono">אסור, בשום מקום</span><p>את ה-Secret key (או service_role) ואת סיסמת המסד. לא באתר ולא בשיחה.</p></div>
       </div>
     </section>
 
     <!-- 13 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 06 / 06</span> עושים ביחד</div>
-      <h2>בדיקה אחרונה, ואתה שולח</h2>
+      <div class="kick">עושים ביחד · צעד 03 מתוך 06</div>
+      <h2>מחברים הרשמה והתחברות</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>קוראים את המסמך מההתחלה עד הסוף. אחר כך בקשה "מייל לאדריכלית": Claude מכין מייל קצר עם ההערות, בטקסט שנשאר מסודר כשמדביקים אותו. מעתיקים (<bdi class="mono">Command+C</bdi>) ל-Outlook, ושולחים.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>מה שיוצא בשמך עובר את העיניים שלך. AI מכין, אתה שולח.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> בודקים שהמספור נשאר אחרי ההדבקה, ושאין במייל מידה או התחייבות שלא אמרת.</p>
-      <div class="pbox"><p class="pcap">מייל לאדריכלית · להעתקה</p><button class="copy" type="button">העתקה</button><pre>הכן מתוך @תוכניות/[קובץ ההערות] מייל קצר לאדריכלית, בעברית: שתי שורות פתיחה, ואחריהן ההערות הממוספרות כמו שהן, בטקסט פשוט שנשאר מסודר כשמדביקים אותו בתוכנת מייל.
-בסוף: בקשה לחזור עם תשובה לפי המספרים.
-אל תשלח שום דבר. אני שולח.</pre></div>
+      <p class="lead"><b>מה עושים:</b> חוזרים לשיחה של האתר ב-Cursor, ממלאים את שני הפרטים, ושולחים.</p>
+      <div class="pbox"><p class="pcap">הפרומפט · להעתקה</p><button class="copy" type="button">העתקה</button><pre>האתר רץ על השרת המקומי. חבר אותו ל-Supabase.
+בבר: הוסף כפתור &quot;הרשמה&quot; וכפתור &quot;התחברות&quot;.
+הרשמה והתחברות עם מייל וסיסמה בלבד, דרך Supabase Auth.
+בלי התחברות עם Google ובלי Apple.
+אחרי התחברות: הצג בבר &quot;שלום&quot; ואת המייל של המשתמש, וכפתור &quot;התנתקות&quot;.
+אם המייל או הסיסמה שגויים, הצג הודעה ברורה בעברית.
+
+Project URL: [להדביק כאן]
+Publishable key: [להדביק כאן]
+
+בסוף תסביר לי בשלוש שורות מה הוספת, ואיך בודקים שזה עובד.</pre></div>
     </section>
 
     <!-- 14 -->
     <section class="slide">
-      <div class="kick">כשמגיעה גרסה חדשה</div>
-      <h2>גרסה חדשה מול ההערות</h2>
+      <div class="kick">עושים ביחד · צעד 04 מתוך 06</div>
+      <h2>נרשמים בפעם הראשונה</h2>
       <div class="rule"></div>
-      <p class="lead">האדריכלית שולחת גרסה מתוקנת. שומרים אותה בתיקייה <bdi class="mono">תוכניות</bdi> עם מספר גרסה חדש, ומבקשים מ-Claude לעבור על ההערות ששלחת, אחת אחת.</p>
-      <div class="pbox"><p class="pcap">גרסה חדשה מול ההערות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>הגיעה גרסה חדשה של התוכנית: @תוכניות/[הגרסה החדשה]
-ההערות ששלחתי על הגרסה הקודמת: @תוכניות/[קובץ ההערות]
-עבור על ההערות אחת אחת, וכתוב ליד כל אחת: נראה שבוצעה, נראה שלא בוצעה, או לא ברור לי. ולידה, איפה בתוכנית ראית את זה.
-זו קריאה שלך, לא בדיקה מקצועית. מה שחשוב, אבדוק עם האדריכלית.</pre></div>
-      <p class="note">מעתיקים, מדביקים בשיחה ב-Cursor, ומחליפים את מה שבסוגריים המרובעים.</p>
+      <p class="lead"><b>מה עושים:</b> מרעננים את האתר, לוחצים "הרשמה", ונרשמים עם מייל שיש לך גישה אליו וסיסמה לתרגול.</p>
+      <ul class="num">
+        <li><b>ממלאים מייל וסיסמה, ולוחצים הרשמה</b></li>
+        <li><b>פותחים את המייל</b> <span>Supabase שולח מייל אישור. לוחצים על הקישור שבו.</span></li>
+        <li><b>חוזרים לאתר ומתחברים</b></li>
+      </ul>
+      <p class="note"><b>אם הקישור במייל לא חוזר לאתר:</b> ב-Supabase, תחת Authentication ואז URL Configuration, מגדירים ב-Site URL את הכתובת של השרת המקומי. לתרגול אפשר גם לכבות את Confirm email בהגדרות של ספק ה-Email, ואז נכנסים בלי אישור במייל.</p>
     </section>
 
     <!-- 15 -->
-    <section class="slide rule-slide">
-      <div class="kick">הכלל של היום</div>
-      <p class="huge">Claude עוזר לנסח ולסדר.<br><b>המידות והתקנות אצל האדריכלית.</b></p>
+    <section class="slide">
+      <div class="kick">עושים ביחד · צעד 05 מתוך 06</div>
+      <h2>הבדיקה: האם זה באמת נשמר</h2>
       <div class="rule"></div>
-      <p class="lead">ככה כל אחד עושה את מה שהוא טוב בו: אתה יודע מה אתה רוצה, Claude מסדר את זה, והאדריכלית אחראית על התוכנית.</p>
+      <p class="lead"><b>מה עושים:</b> חוזרים ל-Supabase, פותחים Authentication, ואז Users.</p>
+      <ul class="num">
+        <li><b>יש שורה חדשה?</b> <span>עם המייל שנרשמת איתו.</span></li>
+        <li><b>מה כתוב בעמודות?</b> <span>מתי נוצר המשתמש, ומתי התחבר בפעם האחרונה.</span></li>
+        <li><b>איפה הסיסמה?</b> <span>היא לא מופיעה. גם אתה, בעל המסד, לא רואה אותה.</span></li>
+      </ul>
+      <p class="note"><b>זה הרגע של השיעור.</b> לחצת על כפתור באתר שרץ אצלך במחשב, ושורה נוספה בטבלה שיושבת בענן.</p>
     </section>
 
     <!-- 16 -->
     <section class="slide">
-      <div class="kick">הגבולות, בקצרה</div>
-      <h2>מה Claude לא עושה עם תוכנית</h2>
+      <div class="kick">עושים ביחד · צעד 06 מתוך 06</div>
+      <h2>מנסים לשבור</h2>
       <div class="rule"></div>
-      <p class="lead">זה לא חיסרון, ככה עובדים נכון: Claude עוזר לך לחשוב, לנסח ולסדר. התוכנית עצמה נשארת אצל האדריכלית.</p>
+      <p class="lead"><b>מה עושים:</b> בודקים שהמערכת מתנהגת נכון גם כשמשהו לא בסדר.</p>
       <ul class="num">
-        <li><b>Claude לא מודד.</b> <span>מידה שהוא כותב, הוא קרא מהתוכנית או ניחש. מידה שחשובה לך, בודקים בתוכנית או שואלים את האדריכלית.</span></li>
-        <li><b>Claude לא מחליף אדריכל.</b> <span>הוא לא בודק תקנות, היתרים או קונסטרוקציה.</span></li>
-        <li><b>Claude יכול לטעות בקריאת תוכנית.</b> <span>לבלבל בין חדרים, לפספס דלת, לקרוא מספר לא נכון. לכן מתחילים מתיאור, ואתה מאשר אותו.</span></li>
-        <li><b>המידות והתקנות אצל האדריכלית.</b> <span>החלופות שהוא מציע הן רעיונות לשיחה איתה, לא תוכנית.</span></li>
+        <li><b>מתנתקים ומתחברים שוב</b> <span>ב-Users, שעת ההתחברות האחרונה מתעדכנת.</span></li>
+        <li><b>מתחברים עם סיסמה שגויה</b> <span>צריכה להופיע הודעה, ולא כניסה.</span></li>
+        <li><b>נרשמים שוב עם אותו מייל</b> <span>לא אמורה להיווצר שורה שנייה.</span></li>
+        <li><b>מרעננים את הדף כשמחוברים</b> <span>האתר עדיין זוכר שאתה מחובר.</span></li>
+        <li><b>רושמים משתמש שני</b> <span>ורואים שתי שורות בטבלה.</span></li>
       </ul>
+      <p class="note">משהו לא עובד? מתארים ל-Claude מה עשית ומה ראית על המסך. הוא יודע לבדוק ולתקן.</p>
     </section>
 
     <!-- 17 -->
     <section class="slide">
-      <div class="kick">מילה חדשה</div>
-      <h2>הזיה <bdi class="mono" style="font-size:.55em;color:var(--txt-faint)">Hallucination</bdi></h2>
+      <div class="kick">מילים חדשות</div>
+      <h2>שש מילים מהיום</h2>
       <div class="rule"></div>
-      <p class="lead">כש-Claude כותב משהו לא נכון, <b>בביטחון מלא</b>. למשל "רואה" חלון שאין בתוכנית, או קורא מידה לא נכונה.</p>
-      <p class="note">זה קורה לכל כלי AI. לכן מבקשים תיאור קודם, ובודקים.</p>
+      <div class="grid2">
+        <div class="card"><h3>מסד נתונים · Database</h3><p>המוח של האתר. המקום שבו המידע נשמר.</p></div>
+        <div class="card"><h3>טבלה · Table</h3><p>נושא אחד במסד: משתמשים, דירות, מסמכים.</p></div>
+        <div class="card"><h3>שורה ועמודה</h3><p>שורה היא פריט אחד. עמודה היא פרט אחד על כל פריט.</p></div>
+        <div class="card"><h3>אימות · Authentication</h3><p>הבדיקה שאתה באמת מי שאתה אומר. הרשמה, התחברות וסיסמה.</p></div>
+        <div class="card"><h3>מפתח ציבורי</h3><p>Publishable key. מזהה את הפרויקט, ומותר שיופיע באתר.</p></div>
+        <div class="card"><h3>מפתח סודי</h3><p>Secret key. פותח הכל. לא שמים אותו באתר ולא בשיחה.</p></div>
+      </div>
     </section>
 
     <!-- 18 -->
     <section class="slide">
-      <div class="kick">המשימה לשבוע</div>
-      <h2>עד השיעור הבא</h2>
+      <div class="kick">סיכום</div>
+      <h2>מה עשינו היום, ביחד</h2>
       <div class="rule"></div>
-      <div class="task" data-key="shemer-lesson7-tasks">
-        <div class="task-h"><b>מסמנים כשסיימת</b><span class="task-count"></span></div>
-        <label><input type="checkbox"><span>תוכנית נוספת, או גרסה חדשה של אותה תוכנית, נכנסה לתיקייה תוכניות, עם שם ברור</span></label>
-        <label><input type="checkbox"><span>Claude תיאר אותה, ותיקנתי בתיאור לפחות דבר אחד (או בדקתי שהכול נכון)</span></label>
-        <label><input type="checkbox"><span>מסמך הערות ממוספר: קראתי אותו עד הסוף, ושלחתי לאדריכלית בעצמי</span></label>
-        <label><input type="checkbox"><span>לשיעור הבא: צילום אחד של חלל מהפרויקט, בלי אנשים, ושלוש מילים על האווירה שאתה רוצה בו</span></label>
-        <p class="task-foot">בערך 25 דקות. הסימונים נשמרים במחשב הזה.</p>
+      <div class="do">
+        <div class="do-h"><b>מסמנים תוך כדי השיעור</b><span id="task-count" class="mono"></span></div>
+        <div class="tasks" id="task-list" data-key="shemer-lesson7-tasks">
+          <label><input type="checkbox"><span>הרמתי ועצרתי את השרת המקומי לבד</span></label>
+          <label><input type="checkbox"><span>פתחתי חשבון ופרויקט ב-Supabase</span></label>
+          <label><input type="checkbox"><span>באתר יש כפתור הרשמה וכפתור התחברות, עם מייל וסיסמה בלבד</span></label>
+          <label><input type="checkbox"><span>נרשמתי, והמשתמש מופיע ב-Authentication, תחת Users</span></label>
+          <label><input type="checkbox"><span>התחברתי, התנתקתי, וניסיתי סיסמה שגויה</span></label>
+          <label><input type="checkbox"><span>אני יודע להסביר מה ההבדל בין האתר לבין מסד הנתונים</span></label>
+        </div>
       </div>
+      <p class="note">אין משימה לבית. הסימונים נשמרים במחשב הזה בלבד.</p>
     </section>
 
     <!-- 19 -->
     <section class="slide title-slide">
-      <div class="kick">בשיעור הבא · שיעור 08</div>
-      <h1 class="big">הדמיות ב-AI</h1>
-      <p class="sub">Claude כותב תדריך לתמונה, וכלי ההדמיות שנבחר ביחד מצייר הדמיית אווירה מצילום או מתוכנית. שלוש וריאציות לחלל אחד, ולמה זה להמחשה ולחשיבה.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 08 מתוך 12 · חלק ג</div>
+      <div class="kick">סיימנו</div>
+      <h1 class="big">האתר מציג.<br>המסד זוכר</h1>
+      <p class="sub">לאתר שלך יש עכשיו מוח, ומשתמש ראשון רשום בו.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 07 · המוח של האתר</div>
     </section>
-
-  </main>
+    </main>
 
   <div class="navbar">
     <button id="prev" type="button">הקודם</button>
@@ -501,7 +501,7 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
   }
   prev.onclick=function(){show(i-1)}; next.onclick=function(){show(i+1)};
   document.addEventListener('keydown',function(e){
-    if((e.target.tagName==='BUTTON'||e.target.tagName==='INPUT')&&(e.key===' '||e.key==='Enter'))return;
+    if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
     if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
     else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(i-1)}
     else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(slides.length-1)}
@@ -532,27 +532,34 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
     try{document.execCommand('copy');done()}catch(e){}
     document.body.removeChild(a);
   }
-  var tb=document.querySelector('.task[data-key]');
-  if(tb){
-    var tkey=tb.getAttribute('data-key'),cbs=[].slice.call(tb.querySelectorAll('input[type=checkbox]')),
-        tcnt=tb.querySelector('.task-count'),on=[];
-    try{on=JSON.parse(localStorage.getItem(tkey)||'[]');if(!Array.isArray(on))on=[]}catch(e){on=[]}
-    var tupd=function(){
-      var d=cbs.filter(function(c){return c.checked}).length;
-      tcnt.textContent=d===cbs.length?'הכול מוכן ✓':d+' / '+cbs.length;
-    };
-    cbs.forEach(function(c,k){
-      c.checked=on.indexOf(k)>-1;
-      c.addEventListener('change',function(){
-        on=cbs.map(function(x,j){return x.checked?j:-1}).filter(function(j){return j>-1});
-        try{localStorage.setItem(tkey,JSON.stringify(on))}catch(e){}
-        tupd();
-      });
-    });
-    tupd();
-  }
   var h=parseInt(location.hash.replace('#',''),10);
   show(isNaN(h)?0:h-1);
+})();
+</script>
+<script>
+(function(){
+  /* המשימה לשבוע: הסימונים נשמרים במחשב הזה, כמערך של מספרי הסעיפים שסומנו */
+  var list=document.getElementById('task-list'); if(!list)return;
+  var key=list.getAttribute('data-key'),count=document.getElementById('task-count'),
+      boxes=[].slice.call(list.querySelectorAll('input[type=checkbox]')),saved=[];
+  try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
+  boxes.forEach(function(c,k){
+    c.checked=saved.indexOf(k)>-1;
+    c.addEventListener('change',function(){
+      saved=[];boxes.forEach(function(b,j){if(b.checked)saved.push(j)});
+      try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
+      upd();
+    });
+  });
+  function upd(){
+    var d=boxes.filter(function(c){return c.checked}).length;
+    if(count)count.textContent=d===boxes.length?'הכל מוכן ✓':d+' / '+boxes.length;
+  }
+  /* רווח או Enter על תיבת סימון מסמנים אותה, ולא מעבירים שקף */
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='INPUT'&&(e.key===' '||e.key==='Enter'))e.stopImmediatePropagation();
+  },true);
+  upd();
 })();
 </script>
 </body>
