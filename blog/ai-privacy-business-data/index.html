@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <script defer src="/assets/track.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8LHTWZEMN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F8LHTWZEMN');
+  </script>
+  <!-- Meta Pixel (AI Lab), 10.12.2026: דפים ציבוריים בלבד, לא באזורים האישיים של תלמידים -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1494500642118868');
+    fbq('track', 'PageView');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050605">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="generator" content="ai-lab-blog-build">
+  <link rel="canonical" href="https://starter.ai-lab.co.il/blog/ai-privacy-business-data/">
+
+  <title>פרטיות ומידע עסקי ב-AI: מה מעלים ומה לא | AI Lab Starter</title>
+  <meta name="description" content="מה בטוח להעלות ל-Claude מהעבודה ומה עדיף להשאיר בחוץ: רמזור של סוגי מידע, איך מורידים פרטים מזהים, ומה בודקים בהגדרות ובמדיניות המעסיק.">
+
+  <meta property="og:title" content="פרטיות ומידע עסקי ב-AI: מה מעלים ומה לא | AI Lab Starter">
+  <meta property="og:description" content="מה בטוח להעלות ל-Claude מהעבודה ומה עדיף להשאיר בחוץ: רמזור של סוגי מידע, איך מורידים פרטים מזהים, ומה בודקים בהגדרות ובמדיניות המעסיק.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://starter.ai-lab.co.il/blog/ai-privacy-business-data/">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="AI Lab">
+  <meta property="og:image" content="https://starter.ai-lab.co.il/og-blog-2026-12.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="פרטיות ומידע עסקי ב-AI: מה מעלים ומה לא | AI Lab Starter">
+  <meta name="twitter:description" content="מה בטוח להעלות ל-Claude מהעבודה ומה עדיף להשאיר בחוץ: רמזור של סוגי מידע, איך מורידים פרטים מזהים, ומה בודקים בהגדרות ובמדיניות המעסיק.">
+  <meta name="twitter:image" content="https://starter.ai-lab.co.il/og-blog-2026-12.jpg">
+  <meta name="geo.region" content="IL">
+  <meta name="author" content="מאיר לביא, AI Lab">
+  <meta property="article:published_time" content="2026-12-23T06:00:00Z">
+  <meta property="article:modified_time" content="2026-12-23T06:00:00Z">
+  <meta property="article:author" content="מאיר לביא">
+  <meta name="keywords" content="פרטיות ב-AI, מידע עסקי ב-AI, האם בטוח להעלות מסמכים ל-AI, claude פרטיות">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="AI Lab Starter — מאמרים" href="https://starter.ai-lab.co.il/blog/feed.xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wdth,wght@62.5..100,100..900&family=Noto+Sans+Hebrew:wdth,wght@62.5..100,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"פרטיות ומידע עסקי ב-AI: מה מעלים ומה לא","description":"מה בטוח להעלות ל-Claude מהעבודה ומה עדיף להשאיר בחוץ: רמזור של סוגי מידע, איך מורידים פרטים מזהים, ומה בודקים בהגדרות ובמדיניות המעסיק.","image":["https://starter.ai-lab.co.il/og-blog-2026-12.jpg"],"datePublished":"2026-12-23T06:00:00Z","dateModified":"2026-12-23T06:00:00Z","inLanguage":"he","author":{"@type":"Person","name":"מאיר לביא","alternateName":"Meir Lavi","url":"https://starter.ai-lab.co.il/","jobTitle":"מנחה ומייסד AI Lab"},"publisher":{"@type":"Organization","name":"AI Lab","url":"https://ai-lab.co.il","logo":{"@type":"ImageObject","url":"https://starter.ai-lab.co.il/apple-touch-icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://starter.ai-lab.co.il/blog/ai-privacy-business-data/"},"url":"https://starter.ai-lab.co.il/blog/ai-privacy-business-data/","isPartOf":{"@type":"Blog","@id":"https://starter.ai-lab.co.il/blog/#blog","name":"AI Lab Starter — מאמרים","url":"https://starter.ai-lab.co.il/blog/"},"keywords":"פרטיות ב-AI, מידע עסקי ב-AI, האם בטוח להעלות מסמכים ל-AI, claude פרטיות","audience":{"@type":"Audience","audienceType":"שכירים ובעלי עסקים"},"wordCount":938,"timeRequired":"PT6M"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ראשי","item":"https://starter.ai-lab.co.il/"},{"@type":"ListItem","position":2,"name":"מאמרים","item":"https://starter.ai-lab.co.il/blog/"},{"@type":"ListItem","position":3,"name":"פרטיות ומידע עסקי ב-AI: מה מעלים ומה לא","item":"https://starter.ai-lab.co.il/blog/ai-privacy-business-data/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"זה בטוח להעלות ל-Claude מסמכים מהעבודה?","acceptedAnswer":{"@type":"Answer","text":"תלוי במסמך ובמדיניות המעסיק. חומר כללי, טיוטות ונהלים בדרך כלל אפשר. פרטים מזהים של לקוחות, מידע רפואי או פיננסי רגיש עדיף להוריד לפני שמעלים, או לא להעלות בכלל."}},{"@type":"Question","name":"איך מורידים פרטים מזהים ממסמך לפני שמעלים?","acceptedAnswer":{"@type":"Answer","text":"מחליפים שמות ב'לקוח א' ו'לקוח ב', מוחקים תעודות זהות, טלפונים, כתובות ומספרי חשבון, ושומרים אצלך את המפתח. לרוב המשימות זה לא משנה את התוצאה."}},{"@type":"Question","name":"השיחות שלי עם Claude משמשות לאימון המודל?","acceptedAnswer":{"@type":"Answer","text":"בהגדרות החשבון יש אפשרות להחליט על כך. כדאי להיכנס להגדרות הפרטיות פעם אחת ולבחור בעצמך. המדיניות המעודכנת מפורסמת באתר של Anthropic."}},{"@type":"Question","name":"איפה לומדים מה מתאים להעלות ומה לא?","acceptedAnswer":{"@type":"Answer","text":"בקורס Starter זה חלק מהנושא הראשון, ובקורס המוקלט יש שיעור ייעודי: מה שמים בפרויקט ומה לא, פרטיות ונתונים."}}]}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="/" class="logo">AI Lab <small>STARTER</small></a>
+  <div class="right">
+    <a href="/">הקורס החי בזום</a>
+    <a href="/learn/">הקורסים המוקלטים</a>
+    <a href="/blog/" class="keep">מאמרים</a>
+    <a href="/learn/#price" class="cta">הקורסים והמחיר</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="פירורי לחם"><ol><li><a href="/">ראשי</a></li><li><a href="/blog/">מאמרים</a></li><li><span aria-current="page">פרטיות ומידע עסקי ב-AI: מה מעלים ומה לא</span></li></ol></nav>
+
+  <article class="article">
+    <header class="bhero">
+      <span class="k label acc">שכירים ובעלי עסקים · מאמר</span>
+      <h1>פרטיות ומידע עסקי ב-AI: מה מעלים ומה לא</h1>
+      <p class="lede">מה בטוח להעלות ל-Claude מהעבודה ומה עדיף להשאיר בחוץ: רמזור של סוגי מידע, איך מורידים פרטים מזהים, ומה בודקים בהגדרות ובמדיניות המעסיק.</p>
+      <div class="meta"><span><b>מאיר לביא</b></span><span>עודכן ב-<time datetime="2026-12-23">23 בדצמבר 2026</time></span><span><span class="num">6</span> דקות קריאה</span></div>
+    </header>
+
+    <div class="prose">
+<p>השאלה הראשונה שהרבה אנשים שואלים, עוד לפני "איך משתמשים", היא "זה בטוח?". ובצדק. אם אתה מעלה ל-Claude הסכם עם לקוח, טבלת שכר או סיכום פגישה פנימית, אתה רוצה לדעת לאן זה הולך ומה קורה עם זה.</p>
+<p>המאמר הזה לא יגיד לך ש"הכול בסדר" וגם לא ש"אסור לגעת". הוא ייתן לך דרך פשוטה לחשוב על זה, כדי שתוכל להשתמש בכלים בעבודה בלי לסכן את מה שלא צריך לסכן.</p>
+<h2 id="s1">עיקרון אחד שפותר את רוב השאלות</h2>
+<p><strong>אם המידע לא נחוץ למשימה, הוא לא צריך להיות שם.</strong></p>
+<p>כדי לנסח מייל תשובה ללקוח, Claude לא צריך את תעודת הזהות שלו. כדי לנתח מגמות מכירה, הוא לא צריך את שמות הלקוחות. כדי לסכם פרוטוקול, הוא לא צריך את מספרי הטלפון של המשתתפים. ברוב המשימות, המידע הרגיש הוא בכלל לא החלק שעליו עובדים.</p>
+<h2 id="s2">רמזור: מה מעלים, מה מנקים, מה משאירים בחוץ</h2>
+<h3 id="s3">ירוק: בדרך כלל אפשר</h3>
+<ul><li>טיוטות של מיילים ומסמכים שכתבת.</li><li>נהלים, תבניות ומחירונים כלליים.</li><li>תוכן שיווקי, תיאורי שירותים, שאלות נפוצות.</li><li>חומר שכבר פורסם, כמו אתר העסק או מצגת שהוצגה בפומבי.</li><li>טבלאות עם מספרים בלבד, בלי פרטים מזהים.</li></ul>
+<h3 id="s4">צהוב: מנקים קודם</h3>
+<ul><li>סיכומי פגישות עם שמות של לקוחות.</li><li>הסכמים וחוזים.</li><li>טבלאות מכירות עם שמות לקוחות.</li><li>התכתבויות עם ספקים.</li></ul>
+<p>כאן הפתרון הוא להוריד או להחליף את מה שמזהה, ואז להעלות.</p>
+<h3 id="s5">אדום: לא מעלים</h3>
+<ul><li>סיסמאות, קודי גישה ומפתחות. אף פעם.</li><li>פרטי כרטיסי אשראי וחשבונות בנק.</li><li>מידע רפואי של אנשים.</li><li>תעודות זהות וצילומי מסמכים אישיים של אחרים.</li><li>מסמכים שהמעסיק אסר במפורש להעלות לכלים חיצוניים.</li><li>מידע שקיבלת בהתחייבות לסודיות, אם ההתחייבות לא מאפשרת זאת.</li></ul>
+<h2 id="s6">איך מורידים פרטים מזהים, בפועל</h2>
+<p>זה פחות מסובך ממה שנשמע:</p>
+<ol><li><strong>מחליפים שמות.</strong> "דנה כהן" הופכת ל"לקוחה א". "חברת אלפא" הופכת ל"חברה 1".</li><li><strong>מוחקים מספרים מזהים.</strong> תעודות זהות, טלפונים, מספרי חשבון, מספרי רכב.</li><li><strong>מכלילים כתובות.</strong> "רחוב הרצל 12, רמת גן" הופך ל"רמת גן", אם המיקום חשוב בכלל.</li><li><strong>שומרים מפתח אצלך.</strong> רשימה קטנה בצד: לקוח א זו דנה, חברה 1 זו אלפא. כשהתוצאה חוזרת, אתה מחזיר את השמות.</li></ol>
+<p>באקסל, הדרך הכי פשוטה היא למחוק את העמודות המזהות לפני שמעלים, או להחליף אותן בעמודה של מספר סידורי.</p>
+<p>והפתעה נעימה: ברוב המשימות התוצאה זהה לגמרי. Claude כותב מייל טוב ל"לקוחה א" בדיוק כמו לדנה.</p>
+<h2 id="s7">דוגמה: אותה משימה, לפני ואחרי ניקוי</h2>
+<p>נניח שאתה רכז שירות לקוחות, ואתה רוצה עזרה בניסוח תשובה לתלונה. המייל המקורי כולל את השם המלא של הלקוח, מספר הטלפון, מספר החשבון, ואת הכתובת שאליה הגיע המשלוח.</p>
+<p>לפני שמדביקים, מחליפים: השם הופך ל"הלקוח", הטלפון והחשבון נמחקים, והכתובת הופכת ל"כתובת המשלוח". נשאר מה שחשוב: מה הוזמן, מה השתבש, מה הלקוח מבקש, ומה מדיניות החברה.</p>
+<p>Claude מנסח תשובה טובה, בדיוק כמו שהיה מנסח עם הפרטים המלאים. אתה מדביק אותה במערכת, מוסיף את השם, ושולח. הפרטים האישיים לא יצאו מהמערכת של החברה בכלל.</p>
+<h3 id="s8">וצילומי מסך?</h3>
+<p>צילום מסך הוא מסמך לכל דבר. לפני שמעלים צילום של מערכת, של טבלה או של שיחה, כדאי להסתכל מה עוד רואים בו: שמות בצד, מספרים בפינה, לשוניות פתוחות עם מידע אחר. אם צריך, חותכים את התמונה רק לחלק הרלוונטי.</p>
+<h2 id="s9">שלושה דברים לבדוק לפני שמתחילים</h2>
+<h3 id="s10">מדיניות המעסיק</h3>
+<p>אם אתה שכיר, זה הדבר הראשון. יש חברות שיש להן כלי AI מאושר ונוהל מסודר. יש שאוסרות שימוש בכלים חיצוניים עם חומר של העבודה. ויש שעוד לא החליטו. אל תנחש. תשאל את המנהל או את מחלקת המחשוב. ואם אין נוהל, אפשר להתחיל מחומר מהרשימה הירוקה בלבד.</p>
+<h3 id="s11">הגדרות החשבון</h3>
+<p>בהגדרות של Claude יש אפשרויות שקשורות לפרטיות, כולל השאלה אם השיחות שלך ישמשו לשיפור המודלים. תיכנס להגדרות פעם אחת, תקרא, ותחליט בעצמך. המדיניות המעודכנת מפורסמת באתר של Anthropic, וכדאי לבדוק אותה שם ולא להסתמך על מה שמישהו כתב בפוסט.</p>
+<h3 id="s12">מה כבר נמצא בחשבון</h3>
+<p>עבור על ה-Projects ועל הקבצים שהעלית. יש שם משהו שלא היית רוצה שיהיה? מחירון ישן עם שמות לקוחות? קובץ שהעלית "רק לרגע"? תמחק. Project צריך להכיל את מה שנחוץ, ולא יותר.</p>
+<h3 id="s13">חשבון אישי או חשבון של העבודה</h3>
+<p>אם אתה משתמש ב-Claude גם לעבודה וגם לדברים אישיים, כדאי לפחות להפריד ביניהם ב-Projects שונים. ואם המעסיק מספק חשבון ארגוני, עדיף לעבוד בו על חומר של העבודה, ולהשאיר את החשבון הפרטי לדברים שלך. ככה ברור תמיד איפה כל דבר נמצא, ומי אחראי עליו.</p>
+<h2 id="s14">Connectors: לחשוב פעמיים</h2>
+<p>Claude יכול להתחבר ליומן, לדרייב ולמייל דרך Connectors. זה שימושי מאוד, וגם פותח גישה רחבה יותר. לפני שמחברים, כדאי לשאול:</p>
+<ul><li><strong>מה אני צריך שהוא יראה?</strong> אם רק את היומן, לא צריך לחבר גם את המייל.</li><li><strong>זה חשבון אישי או של העבודה?</strong> בחשבון של העבודה, שוב, המדיניות של המעסיק קובעת.</li><li><strong>אני יודע איך לנתק?</strong> כדאי לבדוק את זה כבר בהתחלה.</li></ul>
+<h2 id="s15">הקלטות ותמלולים של פגישות</h2>
+<p>הקלטה של פגישה, או תמלול שלה, הם מידע של כל מי שהשתתף בה. לפני שמעלים תמלול, כדאי שהמשתתפים יידעו שהפגישה הוקלטה, ולעבור על הטקסט ולהוריד ממנו מה שלא נחוץ: שמות של לקוחות, מספרים, הערות אישיות. הרחבנו על זה במאמר <a href="/blog/meeting-recording-to-action-items/">מהקלטת פגישה לרשימת משימות</a>.</p>
+<h2 id="s16">בעלי עסקים: אחריות כלפי הלקוחות</h2>
+<p>אם אתה בעל עסק, המידע של הלקוחות שלך הוא באחריותך. זה נכון גם בלי AI, אבל כלי חדש הוא הזדמנות טובה לעצור ולחשוב: איזה מידע אני מחזיק, איפה הוא, ומה אני עושה איתו. אם יש לך עסק שמחזיק מידע רגיש במיוחד, כמו מידע רפואי או פיננסי, כדאי להתייעץ עם איש מקצוע בתחום הפרטיות לפני שמכניסים כלי AI לתהליכים.</p>
+<h2 id="s17">הרגל אחד שכדאי לאמץ</h2>
+<p>לפני כל העלאה, שאלה אחת: <strong>אם המסמך הזה היה נשלח בטעות לאדם הלא נכון, זו בעיה?</strong></p>
+<p>אם לא, תעלה. אם כן, תנקה או תשאיר בחוץ. זה לוקח שנייה, ואחרי שבוע זה הופך לאוטומטי.</p>
+<h2 id="s18">איך לומדים את זה</h2>
+<p>פרטיות היא לא נושא נפרד ב-AI Lab Starter, אלא חלק מהנושא הראשון, ממש בהתחלה. בקורס המוקלט יש שיעור ייעודי: "מה שמים בפרויקט ומה לא (פרטיות ונתונים)", ובקורס החי עוסקים בזה כבר במפגש הראשון. מי שמעדיף, עובד בקורס על חומר לדוגמה במקום על חומר של העבודה. הפרטים ב<a href="/learn/">עמוד הקורסים המוקלטים</a>.</p>
+<p>ואם אתה רוצה להבין איך מארגנים את כל זה בתוך Project, עם הוראות וקבצים שאתה שולט בהם, יש לנו מאמר על <a href="/blog/claude-projects-explained/">מה זה Project ב-Claude</a>.</p>
+    </div>
+
+  <section class="faqs" id="faq" aria-label="שאלות נפוצות">
+    <h2>שאלות נפוצות</h2>
+    <div class="faq">
+      <details><summary>זה בטוח להעלות ל-Claude מסמכים מהעבודה?<i></i></summary><div class="a">תלוי במסמך ובמדיניות המעסיק. חומר כללי, טיוטות ונהלים בדרך כלל אפשר. פרטים מזהים של לקוחות, מידע רפואי או פיננסי רגיש עדיף להוריד לפני שמעלים, או לא להעלות בכלל.</div></details>
+      <details><summary>איך מורידים פרטים מזהים ממסמך לפני שמעלים?<i></i></summary><div class="a">מחליפים שמות ב'לקוח א' ו'לקוח ב', מוחקים תעודות זהות, טלפונים, כתובות ומספרי חשבון, ושומרים אצלך את המפתח. לרוב המשימות זה לא משנה את התוצאה.</div></details>
+      <details><summary>השיחות שלי עם Claude משמשות לאימון המודל?<i></i></summary><div class="a">בהגדרות החשבון יש אפשרות להחליט על כך. כדאי להיכנס להגדרות הפרטיות פעם אחת ולבחור בעצמך. המדיניות המעודכנת מפורסמת באתר של Anthropic.</div></details>
+      <details><summary>איפה לומדים מה מתאים להעלות ומה לא?<i></i></summary><div class="a">בקורס Starter זה חלק מהנושא הראשון, ובקורס המוקלט יש שיעור ייעודי: מה שמים בפרויקט ומה לא, פרטיות ונתונים.</div></details>
+    </div>
+  </section>
+
+  <aside class="cta-box" id="cta" aria-label="הגרסה המוקלטת">
+    <span class="tag">הגרסה המוקלטת</span>
+    <h2>רוצה לעבור על זה צעד אחר צעד?</h2>
+    <p>ב-<b>Starter המוקלט</b> עוברים על הנושאים האלה בשיעורים קצרים: Claude ו-Projects, מסמכים וכתיבה, אקסל ונתונים, מצגות ואתר משלך. אחרי כל שיעור יש תרגיל על החומר שלך.</p>
+    <ul class="facts"><li><b>21</b> שיעורים קצרים</li><li>כ-<b>150</b> דקות</li><li><b>359 ₪</b></li><li>גישה לתמיד</li></ul>
+    <div class="acts">
+      <a href="/learn/" class="btn acc">לקורס המוקלט <span class="ar">←</span></a>
+      <a href="/" class="btn">או הקורס החי בזום</a>
+    </div>
+    <p class="fine">דרוש מנוי Claude Pro (כ-<bdi dir="ltr">$20</bdi> לחודש), נרכש ישירות מ-Anthropic ולא כלול במחיר.</p>
+  </aside>
+
+  <nav class="pn" aria-label="מאמרים נוספים">
+    <a href="/blog/ai-hallucinations-how-to-check/" rel="prev"><span>→ המאמר הקודם</span><b>הזיות של AI: איך בודקים תשובה לפני שמשתמשים בה</b></a>
+    <span class="ph"></span>
+  </nav>
+    <a href="/blog/" class="back">→ לכל המאמרים</a>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="foot">
+    <div>
+      <div class="brand">AI Lab <small>STARTER</small></div>
+      <p>קורסי AI מעשיים למבוגרים, בעברית, בלי רקע טכני. חי בזום או מוקלט ללמידה עצמית. מנחה: מאיר לביא.</p>
+    </div>
+    <div>
+      <h4>יצירת קשר</h4>
+      <a href="tel:054-6500795">054-6500795</a>
+      <a href="mailto:meir@ai-lab.co.il">meir@ai-lab.co.il</a>
+      <a href="https://wa.me/972546500795?text=%D7%94%D7%99%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1" target="_blank" rel="noopener">וואטסאפ</a>
+    </div>
+    <div>
+      <h4>עוד</h4>
+      <a href="/">הקורס החי בזום, 2,100 ₪</a>
+      <a href="/learn/">הקורסים המוקלטים, מ-359 ₪</a>
+      <a href="/blog/">כל המאמרים</a>
+      <a href="https://my.starter.ai-lab.co.il/">כניסה לאזור האישי</a>
+      <a href="https://ai-lab.co.il" target="_blank" rel="noopener">AI Lab לילדים ונוער, <span class="nw">גילאי 9 עד 17</span></a>
+    </div>
+  </div>
+  <div class="foot-b">
+    <div>© <span id="year">2026</span> AI Lab · מאיר לביא</div>
+    <div class="mono">STARTER / BLOG / 2026</div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

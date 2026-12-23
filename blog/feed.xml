@@ -6,7 +6,15 @@
     <atom:link href="https://starter.ai-lab.co.il/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>מדריכים מעשיים בעברית על עבודה עם Claude ובינה מלאכותית, למבוגרים בלי רקע טכני.</description>
     <language>he</language>
-    <lastBuildDate>Fri, 18 Dec 2026 06:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 06:00:00 +0000</lastBuildDate>
+    <item>
+      <title>פרטיות ומידע עסקי ב-AI: מה מעלים ומה לא</title>
+      <link>https://starter.ai-lab.co.il/blog/ai-privacy-business-data/</link>
+      <guid isPermaLink="true">https://starter.ai-lab.co.il/blog/ai-privacy-business-data/</guid>
+      <pubDate>Wed, 23 Dec 2026 06:00:00 +0000</pubDate>
+      <dc:creator>מאיר לביא</dc:creator>
+      <description>מה בטוח להעלות ל-Claude מהעבודה ומה עדיף להשאיר בחוץ: רמזור של סוגי מידע, איך מורידים פרטים מזהים, ומה בודקים בהגדרות ובמדיניות המעסיק.</description>
+    </item>
     <item>
       <title>הזיות של AI: איך בודקים תשובה לפני שמשתמשים בה</title>
       <link>https://starter.ai-lab.co.il/blog/ai-hallucinations-how-to-check/</link>
