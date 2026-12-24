@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעור 08 מתוך 12 · כל אחד רואה רק את שלו | AI Lab</title>
+<title>שיעור 08 מתוך 12 · Claude מבפנים, ומה חדש בו | AI Lab</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -196,7 +196,7 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
 <div class="deck">
   <div class="topbar">
     <span class="b">AI Lab</span><span>· שיעור 08 מתוך 12</span>
-    <span class="tb-title">כל אחד רואה רק את שלו</span>
+    <span class="tb-title">Claude מבפנים, ומה חדש בו</span>
     <a class="tb-back" href="index.html">חזרה לפורטל</a>
     <span class="mono"><span id="cur">1</span> / <span id="tot">19</span></span>
   </div>
@@ -207,238 +207,266 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
     <!-- 1 -->
     <section class="slide title-slide active">
       <div class="kick">שיעור 08 מתוך 12</div>
-      <h1 class="big">כל אחד רואה<br>רק את שלו</h1>
-      <p class="sub">בשיעור הקודם האתר למד לזהות מי נכנס. היום הוא לומד מה מותר לכל אחד לראות.</p>
-      <p class="note"><b>מה בונים היום, ביחד:</b> טבלת דירות ראשונה, שני משתמשים לתרגול, ואזור אישי באתר שבו כל אחד רואה רק את הדירה שלו.</p>
+      <h1 class="big">Claude מבפנים,<br>ומה חדש בו</h1>
+      <p class="sub">שבעה שיעורים עבדת עם Claude. היום עוצרים רגע לבנות, ומבינים איך הוא בנוי ומה התחדש בו בדצמבר.</p>
+      <p class="note"><b>היום לא נוגעים באתר.</b> שיעור של הבנה, עם כמה ניסויים קצרים על המחשב ועל הטלפון.</p>
       <div class="meta">AI LAB · מאיר לביא · שיעור 08</div>
     </section>
 
     <!-- 2 -->
     <section class="slide">
       <div class="kick">היום נלמד</div>
-      <h2>ארבעה דברים</h2>
+      <h2>שלושה חלקים</h2>
       <div class="rule"></div>
       <ul class="num">
-        <li><b>בדיקת פתיחה</b> <span>מוודאים שההרשמה וההתחברות מהשיעור הקודם עובדות.</span></li>
-        <li><b>טבלה ראשונה משלך</b> <span>עד היום Supabase ניהל את טבלת המשתמשים. היום מוסיפים טבלה שאתה מתכנן.</span></li>
-        <li><b>מנעול על כל שורה</b> <span>כלל אחד במסד שקובע מי רואה איזו שורה.</span></li>
-        <li><b>אזור אישי באתר</b> <span>מתחברים, ורואים רק את מה ששייך לך.</span></li>
+        <li><b>תיאוריה</b> <span>שלושת ה-Claude שכבר יש לך, מה זה מודל, איך Claude מתחבר לעולם, ומה זה סוכן.</span></li>
+        <li><b>חדשות דצמבר</b> <span>מה התחדש ב-Claude בשבועיים האחרונים, ומה מזה נוגע לעבודה שלך.</span></li>
+        <li><b>ניסוי אחד משלך</b> <span>בוחרים חידוש אחד, ומנסים אותו על משהו אמיתי.</span></li>
       </ul>
     </section>
 
     <!-- 3 -->
     <section class="slide">
-      <div class="kick">בדיקת פתיחה · 5 דקות</div>
-      <h2>איפה עצרנו</h2>
+      <div class="kick">חלק 1 · התיאוריה</div>
+      <h2>שלושה Claude שכבר יש לך</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> פותחים ב-Cursor את השיחה של האתר, ובודקים שלושה דברים. בלי להעתיק.</p>
-      <ul class="num">
-        <li><b>מרימים את השרת המקומי</b> <span>ופותחים את האתר בדפדפן.</span></li>
-        <li><b>מתחברים</b> <span>עם המייל והסיסמה מהשיעור הקודם. בבר מופיע המייל שלך.</span></li>
-        <li><b>פותחים את Supabase</b> <span>Authentication, ואז Users. המשתמש שלך מופיע שם.</span></li>
-      </ul>
-      <p class="note"><b>אם משהו מהשלושה לא עובד:</b> משלימים קודם את השלב החסר מהשיעור הקודם, ורק אז ממשיכים. בלי התחברות אין הרשאות.</p>
+      <div class="scroll"><table class="tbl">
+        <tr><th></th><th>Claude</th><th>Claude Code</th><th>Claude Duet</th></tr>
+        <tr><td>איפה הוא</td><td>האפליקציה, במחשב ובטלפון</td><td>בתוך Cursor</td><td>אפליקציה נפרדת, במק ובאייפון</td></tr>
+        <tr><td>מה הוא רואה</td><td>מה שכתבת או העלית לשיחה, והחיבורים שלך</td><td>התיקייה שפתוחה במחשב</td><td>המייל, היומן והחיבורים שלך</td></tr>
+        <tr><td>מה הוא עושה</td><td>עונה, כותב, מנתח</td><td>בונה ומשנה קבצים, מריץ שרת</td><td>עוקב, מזכיר, מכין טיוטות</td></tr>
+        <tr><td>מי מתחיל</td><td>אתה</td><td>אתה</td><td>גם הוא</td></tr>
+      </table></div>
+      <p class="note">זה אותו Claude בשלושה מקומות עבודה. מה שמשתנה הוא מה מונח לפניו, ומה מותר לו לעשות.</p>
     </section>
 
     <!-- 4 -->
     <section class="slide">
       <div class="kick">חלק 1 · התיאוריה</div>
-      <h2>שתי טבלאות, ועמודה אחת שמחברת</h2>
+      <h2>מה זה מודל</h2>
       <div class="rule"></div>
+      <p class="lead">המודל הוא המנוע. האפליקציה היא הרכב. אפשר להחליף מנוע בלי להחליף רכב.</p>
       <div class="grid2">
-        <div class="card"><h3>משתמשים</h3><p>Supabase מנהל אותה בשבילך. לכל משתמש יש מספר זיהוי ארוך וייחודי, שנקרא UID.</p></div>
-        <div class="card hi"><h3>דירות</h3><p>הטבלה שלך. בכל שורה דירה אחת, ועמודה אחת נוספת: של מי הדירה.</p></div>
+        <div class="card"><h3>Opus</h3><p>המנוע החזק. למשימות ארוכות, מסובכות, עם הרבה שלבים.</p></div>
+        <div class="card"><h3>Sonnet</h3><p>המנוע של היום-יום. מהיר יותר, ומתאים לרוב העבודה.</p></div>
+        <div class="card"><h3>Haiku</h3><p>הקטן והמהיר. לשאלות קצרות ולמשימות פשוטות.</p></div>
+        <div class="card hi"><h3>המספר שליד השם</h3><p>הדור של המנוע. כשיוצא דור חדש, השם נשאר והמספר עולה.</p></div>
       </div>
-      <div class="scroll" style="margin-top:14px"><table class="tbl">
-        <tr><th>קומה</th><th>חדרים</th><th>סטטוס</th><th>תשלום הבא</th><th>של מי (UID)</th></tr>
-        <tr><td>4</td><td>4</td><td>בבנייה</td><td>15.01</td><td>המשתמש הראשון</td></tr>
-        <tr><td>5</td><td>5</td><td>בבנייה</td><td>01.02</td><td>המשתמש השני</td></tr>
-      </table></div>
-      <p class="note">העמודה "של מי" היא הקישור בין שתי הטבלאות. בלעדיה המסד לא יודע למי שייכת כל שורה, ואין לו לפי מה להחליט.</p>
+      <p class="note">לכן "Claude נהיה טוב יותר" לא דורש ממך התקנה. המנוע מתחלף מאחורי הקלעים, והאפליקציה נשארת.</p>
     </section>
 
     <!-- 5 -->
     <section class="slide">
       <div class="kick">חלק 1 · התיאוריה</div>
-      <h2>למה צריך מנעול</h2>
+      <h2>רמת מאמץ</h2>
       <div class="rule"></div>
-      <p class="lead">המפתח הציבורי מופיע בקוד של האתר, וכל מי שפותח את האתר יכול לראות אותו. לכן השאלה היא מה המפתח הזה פותח.</p>
+      <p class="lead">מעבר למודל, אפשר לקבוע כמה Claude חושב לפני שהוא עונה. זו רמת המאמץ, Effort.</p>
       <div class="compare">
-        <div class="card bad"><span class="lbl mono">טבלה בלי מנעול</span><p>מי שמחזיק את המפתח הציבורי יכול לבקש את כל הטבלה, ולקבל את הדירות של כולם.</p></div>
-        <div class="card good"><span class="lbl mono">טבלה עם מנעול</span><p>המסד בודק כל שורה בנפרד, ומחזיר רק את השורות שמותרות למי שמחובר.</p></div>
+        <div class="card good"><span class="lbl mono">מאמץ נמוך</span><p>תשובה מהירה. מתאים לניסוח מייל, לסיכום קצר, לשאלה פשוטה.</p></div>
+        <div class="card good"><span class="lbl mono">מאמץ גבוה</span><p>חושב יותר, בודק את עצמו, ולוקח יותר זמן. מתאים לחוזה, לחישוב, לתכנון מערכת.</p></div>
       </div>
-      <p class="note">להסתיר כפתור או עמוד באתר זה לא מנעול. מי שיודע איך, פונה ישר למסד ועוקף את האתר.</p>
+      <p class="note"><b>המחיר של מאמץ גבוה:</b> הוא איטי יותר, ומנצל את המכסה של המנוי מהר יותר.</p>
     </section>
 
     <!-- 6 -->
-    <section class="slide">
-      <div class="kick">חלק 1 · התיאוריה</div>
-      <h2>המנעול: כלל על כל שורה</h2>
+    <section class="slide rule-slide">
+      <div class="kick">הרעיון הכי חשוב היום</div>
+      <p class="huge"><b>בוחרים מנוע</b><br>לפי המשימה.</p>
       <div class="rule"></div>
-      <div class="flow">
-        <div class="bx"><b>האתר</b><span>שואל: "תן לי את הדירות"</span></div>
-        <div class="ar">שאלה ←<br>→ תשובה</div>
-        <div class="bx"><b>מסד הנתונים</b><span>בודק מי מחובר, ומחזיר רק את השורות שלו</span></div>
-      </div>
-      <ul class="num" style="margin-top:16px">
-        <li><b>השם המקצועי: RLS</b> <span>Row Level Security, אבטחה ברמת השורה.</span></li>
-        <li><b>הכלל עצמו נקרא Policy</b> <span>אצלנו: "מותר לקרוא שורה רק אם העמודה 'של מי' שווה למשתמש המחובר".</span></li>
-        <li><b>מי שלא מחובר</b> <span>לא מקבל אף שורה.</span></li>
+      <ul class="b">
+        <li><b>משימה קשה</b><span>מודל חזק ומאמץ גבוה. שווה לחכות.</span></li>
+        <li><b>משימה שגרתית</b><span>מודל יומיומי ומאמץ רגיל. מהיר, וחוסך מכסה.</span></li>
       </ul>
     </section>
 
     <!-- 7 -->
-    <section class="slide rule-slide">
-      <div class="kick">הרעיון הכי חשוב היום</div>
-      <p class="huge"><b>הכלל יושב במסד.</b><br>לא באתר.</p>
+    <section class="slide">
+      <div class="kick">חלק 1 · התיאוריה</div>
+      <h2>איך Claude מתחבר לעולם</h2>
       <div class="rule"></div>
-      <ul class="b">
-        <li><b>האתר רק מבקש</b><span>הוא לא מחליט מי רואה מה. גם אם יש בו טעות, המסד לא מחזיר שורה שאסור לראות.</span></li>
-        <li><b>שאלה שתמיד שואלים</b><span>בכל טבלה חדשה: מי רשאי לקרוא כל שורה, ומי רשאי לשנות אותה.</span></li>
+      <div class="flow">
+        <div class="bx"><b>Claude</b><span>מבקש: "תן לי את המיילים מהיום"</span></div>
+        <div class="ar">בקשה ←<br>→ תשובה</div>
+        <div class="bx"><b>חיבור · Connector</b><span>פונה ל-Outlook בשמך, ומחזיר את התשובה</span></div>
+      </div>
+      <ul class="num" style="margin-top:16px">
+        <li><b>בלי חיבור</b> <span>Claude יודע רק מה שכתבת לו. הוא לא רואה מייל, יומן או קבצים.</span></li>
+        <li><b>עם חיבור</b> <span>הוא רואה רק את מה שאישרת, ורק דרך החשבון שלך.</span></li>
+        <li><b>אצלך</b> <span>החיבור ל-Microsoft 365 הוא הסיבה ש-Duet רואה את ה-Outlook שלך.</span></li>
       </ul>
+      <p class="note">זו אותה בקשה ותשובה מהשיעורים על השרת ועל מסד הנתונים. רק שהפעם Claude הוא זה שמבקש.</p>
     </section>
 
     <!-- 8 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 01 מתוך 06</div>
-      <h2>מבקשים מ-Claude את הטבלה</h2>
+      <div class="kick">חלק 1 · התיאוריה</div>
+      <h2>עונה, או פועל</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> בשיחה של האתר ב-Cursor שולחים את הבקשה. Claude מחזיר קטע בשפה של מסדי נתונים, שנקראת SQL.</p>
-      <div class="pbox"><p class="pcap">הפרומפט · להעתקה</p><button class="copy" type="button">העתקה</button><pre>האתר כבר מחובר ל-Supabase עם הרשמה והתחברות.
-כתוב לי קטע SQL אחד, שאדביק בעצמי ב-SQL Editor של Supabase:
-1. טבלה בשם apartments עם העמודות: קומה, מספר חדרים, סטטוס, תאריך התשלום הבא.
-2. עמודה user_id שמקשרת כל שורה למשתמש ב-Supabase Auth.
-3. הפעל RLS על הטבלה.
-4. כלל אחד: משתמש מחובר רשאי לקרוא רק שורות שה-user_id שלהן הוא שלו.
-בלי כללים לכתיבה, לעדכון או למחיקה.
-
-אחרי הקטע תסביר לי בשלוש שורות מה כל חלק עושה.</pre></div>
-      <p class="note">אתה לא צריך לדעת לכתוב SQL. מספיק לקרוא את ההסבר של Claude ולזהות את ארבעת החלקים שביקשת.</p>
+      <div class="compare">
+        <div class="card"><span class="lbl mono">Claude שעונה</span><p>שאלת, קיבלת תשובה, והשיחה מחכה לך. כל צעד מתחיל ממך.</p></div>
+        <div class="card good"><span class="lbl mono">סוכן · Agent</span><p>מקבל מטרה, מחלק אותה לצעדים, משתמש בכלים, בודק את התוצאה, וממשיך לצעד הבא.</p></div>
+      </div>
+      <ul class="num" style="margin-top:14px">
+        <li><b>Claude Code הוא סוכן</b> <span>ביקשת אתר, והוא יצר קבצים, הרים שרת ובדק שהעמוד נטען.</span></li>
+        <li><b>Claude Duet הוא סוכן</b> <span>הוא רץ בענן, ולכן ממשיך לעבוד גם כשהמחשב והטלפון סגורים.</span></li>
+      </ul>
+      <p class="note">הכלל מהשיעור על Duet עדיין בתוקף: הוא מכין, אתה מאשר.</p>
     </section>
 
     <!-- 9 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 02 מתוך 06</div>
-      <h2>מריצים במסד</h2>
+      <div class="kick">חלק 2 · חדשות</div>
+      <h2>מה התחדש בדצמבר</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> ב-Supabase פותחים SQL Editor, מדביקים את הקטע, ולוחצים Run.</p>
-      <ul class="num">
-        <li><b>מחכים להודעת הצלחה</b> <span>אם מופיעה שגיאה, מעתיקים אותה ל-Claude כמו שהיא.</span></li>
-        <li><b>פותחים Table Editor</b> <span>הטבלה apartments מופיעה, ריקה, עם העמודות שביקשת.</span></li>
-        <li><b>בודקים שה-RLS פעיל</b> <span>ב-Authentication, ואז Policies, מופיע הכלל שנוצר על הטבלה.</span></li>
-      </ul>
-      <p class="note"><b>למה מדביקים בעצמך:</b> ל-Claude יש רק את המפתח הציבורי, והמפתח הזה לא רשאי ליצור טבלאות. מבנה המסד משתנה רק דרך מסך הניהול שלך.</p>
+      <div class="scroll"><table class="tbl">
+        <tr><th>תאריך</th><th>מה יצא</th><th>איפה</th></tr>
+        <tr><td>11.12</td><td>Claude Duet יצא מתקופת הניסיון, בלי רשימת המתנה</td><td>Duet</td></tr>
+        <tr><td>17.12</td><td>הכתבה בקול לתוך תוכנות אחרות, ומצב קולי שבונה מסמכים</td><td>האפליקציה</td></tr>
+        <tr><td>21.12</td><td>מודלים חדשים: Opus 5.6 ו-Sonnet 5.6</td><td>בכל מקום</td></tr>
+        <tr><td>21.12</td><td>בחירת מודל ורמת מאמץ ב-Duet</td><td>Duet</td></tr>
+        <tr><td>21.12</td><td>3D Builds: מודל תלת-ממד מתוך שיחה, בבטא</td><td>האפליקציה</td></tr>
+      </table></div>
+      <p class="note"><b>בטא</b> פירושו גרסת ניסיון. הפיצ'ר עובד, אבל עוד משתנה, ולפעמים מגיע לחשבונות בהדרגה. אם משהו עוד לא מופיע אצלך, זו כנראה הסיבה.</p>
     </section>
 
     <!-- 10 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 03 מתוך 06</div>
-      <h2>שני משתמשים, שתי דירות</h2>
+      <div class="kick">חדשות · 01 מתוך 05</div>
+      <h2>מודלים חדשים: Opus 5.6 ו-Sonnet 5.6</h2>
       <div class="rule"></div>
+      <p class="lead"><b>מה יצא:</b> דור חדש של שני המנועים, מ-21.12. לפי Anthropic הם חזקים יותר בקוד, בניתוח ובעבודה עם תמונות.</p>
       <ul class="num">
-        <li><b>יוצרים משתמש שני</b> <span>ב-Authentication, ואז Users, לוחצים Add user. מייל לתרגול, סיסמה לתרגול, ומסמנים Auto Confirm User.</span></li>
-        <li><b>מעתיקים את ה-UID של כל משתמש</b> <span>הוא מופיע בעמודה UID ברשימת המשתמשים.</span></li>
-        <li><b>מוסיפים שתי שורות</b> <span>ב-Table Editor, בטבלה apartments, לוחצים Insert ואז Insert row. קומה 4 עם ה-UID של הראשון, קומה 5 עם ה-UID של השני.</span></li>
+        <li><b>פותחים את האפליקציה של Claude</b> <span>ולוחצים על שם המודל, ליד תיבת הכתיבה.</span></li>
+        <li><b>קוראים את הרשימה</b> <span>מזהים את Opus, את Sonnet ואת המספר של כל אחד.</span></li>
+        <li><b>בודקים גם ב-Cursor</b> <span>שואלים את Claude Code: "באיזה מודל אתה עובד עכשיו?"</span></li>
       </ul>
-      <p class="note"><b>נתונים מומצאים בלבד.</b> לא מכניסים שם, דירה או תשלום של רוכש אמיתי. המערכת עדיין לתרגול.</p>
+      <p class="note">לא צריך להתקין כלום. שיחות חדשות עוברות למודל החדש, והאתר שבנית ממשיך לעבוד כמו שהוא.</p>
     </section>
 
     <!-- 11 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 04 מתוך 06</div>
-      <h2>בונים את האזור האישי</h2>
+      <div class="kick">חדשות · 02 מתוך 05</div>
+      <h2>בוחרים מודל ומאמץ ב-Duet</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> חוזרים לשיחה של האתר ב-Cursor, ושולחים.</p>
-      <div class="pbox"><p class="pcap">הפרומפט · להעתקה</p><button class="copy" type="button">העתקה</button><pre>יצרתי ב-Supabase טבלה בשם apartments, עם RLS:
-כל משתמש רשאי לקרוא רק את השורות שלו.
-הוסף לאתר סקשן בשם &quot;הדירה שלי&quot;.
-למשתמש מחובר: קרא מהטבלה והצג את הקומה, מספר החדרים, הסטטוס ותאריך התשלום הבא.
-למי שלא מחובר: הצג במקום זה &quot;התחברו כדי לראות את הדירה שלכם&quot;.
-אם למשתמש אין דירה בטבלה, הצג &quot;עוד לא שויכה לך דירה&quot;.
-אל תסנן לפי משתמש בקוד של האתר. המסד עושה את זה.
-
-בסוף תסביר לי בשלוש שורות מה הוספת, ואיך בודקים שזה עובד.</pre></div>
+      <p class="lead"><b>מה יצא:</b> מ-21.12 אפשר לקבוע בהגדרות של Duet באיזה מודל ובאיזו רמת מאמץ הוא עובד. הבחירה חלה על השיחה ועל המשימות שאתה מתחיל.</p>
+      <ul class="num">
+        <li><b>פותחים את Duet במק</b> <span>ונכנסים ל-Settings.</span></li>
+        <li><b>מוצאים את בחירת המודל ואת רמת המאמץ</b> <span>וקוראים מה מסומן כרגע.</span></li>
+        <li><b>מחליטים יחד</b> <span>לפי הכלל של היום: מה Duet עושה אצלך רוב הזמן, ומה מתאים לזה.</span></li>
+      </ul>
+      <p class="note"><b>שים לב:</b> מאמץ גבוה מנצל את המכסה של המנוי מהר יותר, ו-Duet עובד גם ברקע. לא מעלים בלי סיבה.</p>
     </section>
 
     <!-- 12 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 05 מתוך 06</div>
-      <h2>הבדיקה: שני אנשים, אותו אתר</h2>
+      <div class="kick">חדשות · 03 מתוך 05</div>
+      <h2>3D Builds: מודל תלת-ממד מתוך שיחה</h2>
       <div class="rule"></div>
-      <ul class="num">
-        <li><b>מתחברים כמשתמש הראשון</b> <span>ב"הדירה שלי" מופיעה קומה 4.</span></li>
-        <li><b>מתנתקים</b> <span>הסקשן מציג "התחברו כדי לראות את הדירה שלכם".</span></li>
-        <li><b>מתחברים כמשתמש השני</b> <span>באותה כתובת, באותו אתר, מופיעה קומה 5.</span></li>
-      </ul>
-      <p class="note"><b>זה הרגע של השיעור.</b> לא נבנו שני אתרים ולא שני עמודים. האתר שאל את אותה שאלה פעמיים, והמסד ענה לכל אחד את שלו.</p>
+      <p class="lead"><b>מה יצא:</b> מתארים חפץ במילים, או מעלים תמונה או סקיצה, ו-Claude בונה מודל תלת-ממד שאפשר לסובב ולתקן בשיחה. בבטא, כלול במנוי Pro.</p>
+      <div class="compare">
+        <div class="card good"><span class="lbl mono">למה זה מתאים</span><p>חפצים: רהיט, אי למטבח, מעקה, דגם פשוט של מבנה. אפשר לייצא קובץ להדפסה בתלת-ממד או לתוכנת תכנון.</p></div>
+        <div class="card bad"><span class="lbl mono">למה זה לא מתאים</span><p>זה לא כלי לתוכניות אדריכליות ולא תחליף לאדריכל. הוא מיועד לחפצים, לא לדירה שלמה.</p></div>
+      </div>
+      <p class="note"><b>ניסוי של שתי דקות:</b> מבקשים דגם פשוט מהעולם שלך, למשל אי למטבח במידות שתבחר, ומבקשים תיקון אחד. כל מודל מנצל מהמכסה יותר משיחה רגילה.</p>
     </section>
 
     <!-- 13 -->
     <section class="slide">
-      <div class="kick">עושים ביחד · צעד 06 מתוך 06</div>
-      <h2>מנסים לעקוף את המנעול</h2>
+      <div class="kick">חדשות · 04 מתוך 05</div>
+      <h2>קול: מדברים במקום להקליד</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה עושים:</b> בודקים שהמנעול נמצא במסד, ולא רק באתר.</p>
-      <ul class="num">
-        <li><b>מבקשים מ-Claude לנסות</b> <span>"נסה לקרוא את כל הטבלה apartments עם המפתח הציבורי בלבד, בלי להתחבר, ותגיד לי מה חזר." התשובה הנכונה: אפס שורות.</span></li>
-        <li><b>משנים שורה במסך הניהול</b> <span>ב-Table Editor מעדכנים את הסטטוס של קומה 4, מרעננים את האתר, והשינוי מופיע.</span></li>
-        <li><b>רושמים משתמש שלישי, בלי דירה</b> <span>הוא מתחבר ורואה "עוד לא שויכה לך דירה".</span></li>
+      <div class="grid2">
+        <div class="card"><h3>הכתבה לכל תוכנה</h3><p>Quick write, בבטא באפליקציה של Claude במחשב. מדברים, והטקסט נכתב בתוכנה שפתוחה: מייל, מסמך, הודעה.</p></div>
+        <div class="card"><h3>מצב קולי שבונה</h3><p>תוך כדי שיחה בקול, Claude יוצר או מעדכן מסמך, מצגת או גיליון.</p></div>
+      </div>
+      <ul class="num" style="margin-top:14px">
+        <li><b>בודקים אם זה כבר אצלך</b> <span>ההפצה הדרגתית. מחפשים את ההגדרה באפליקציה של Claude במק.</span></li>
+        <li><b>בודקים עברית</b> <span>ההכתבה תומכת בעשרות שפות, וכל שפה שאינה אנגלית עוד בבטא. מנסים משפט אחד בעברית ורואים מה יוצא.</span></li>
       </ul>
-      <p class="note">אם Claude הצליח לקרוא שורות בלי להתחבר, ה-RLS לא פעיל על הטבלה. עוצרים ומתקנים לפני שממשיכים.</p>
+      <p class="note">טקסט שהוכתב קוראים לפני ששולחים. שמות, מספרים וכתובות הם המקומות שבהם הכתבה טועה.</p>
     </section>
 
     <!-- 14 -->
     <section class="slide">
-      <div class="kick">מה המשמעות אצלך</div>
-      <h2>מהתרגול לפרויקט אמיתי</h2>
+      <div class="kick">חדשות · 05 מתוך 05</div>
+      <h2>ועוד שלושה, בקצרה</h2>
       <div class="rule"></div>
-      <div class="grid2">
-        <div class="card"><h3>מה יש לך עכשיו</h3><p>השלד של אזור אישי לרוכשים: התחברות, טבלה, וכלל שמפריד בין רוכש לרוכש.</p></div>
-        <div class="card"><h3>מה עוד חסר</h3><p>מסמכים, לוח תשלומים מלא, מסך ניהול בשבילך, ועלייה לאוויר עם כתובת אמיתית.</p></div>
-      </div>
-      <p class="note">עד שהמערכת באוויר ועברה בדיקת אבטחה, עובדים רק עם נתונים מומצאים.</p>
+      <ul class="num">
+        <li><b>פרויקטים שמדברים זה עם זה</b> <span>בבטא. פרויקט אחד ב-Claude יכול להעביר הודעה לפרויקט אחר, למשל מפרויקט של בניין אחד לפרויקט של שיווק.</span></li>
+        <li><b>Claude בשעון</b> <span>שיחה בקול עם Claude מתוך Apple Watch.</span></li>
+        <li><b>ווידג'ט למסך הבית</b> <span>בבטא, באייפון. מידע מ-Claude על מסך הבית, בלי לפתוח את האפליקציה.</span></li>
+      </ul>
+      <p class="note">לא כל חידוש שווה את הזמן שלך. השאלה שתמיד שואלים: איזו פעולה שאני עושה היום הוא מקצר.</p>
     </section>
 
     <!-- 15 -->
+    <section class="slide">
+      <div class="kick">חלק 2 · חדשות</div>
+      <h2>איך נשארים מעודכנים, בלי לרדוף</h2>
+      <div class="rule"></div>
+      <p class="lead"><b>מה עושים:</b> נותנים ל-Duet לעקוב בשבילך. כותבים לו את הבקשה, והוא קובע שגרה.</p>
+      <div class="pbox"><p class="pcap">הבקשה ל-Duet · להעתקה</p><button class="copy" type="button">העתקה</button><pre>כל יום ראשון בבוקר, בדוק מה התחדש ב-Claude בשבוע האחרון.
+המקור: claude.com/changelog
+שלח לי עד חמש שורות בעברית: מה יצא, ומה מזה נוגע ליזם נדל&quot;ן
+שעובד עם Claude, עם Claude Code ועם Claude Duet.
+אם לא יצא שום דבר שנוגע לי, כתוב את זה בשורה אחת.</pre></div>
+      <p class="note">המקור הרשמי הוא עמוד העדכונים של Claude. כתבות ורשתות חברתיות מקדימות לפעמים, ולפעמים טועות.</p>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide">
+      <div class="kick">חלק 3 · ניסוי אחד משלך</div>
+      <h2>בוחרים חידוש אחד, ומנסים</h2>
+      <div class="rule"></div>
+      <p class="lead"><b>מה עושים:</b> בוחרים אחד מהשלושה, ומנסים אותו על משהו אמיתי מהשבוע שלך.</p>
+      <div class="grid2">
+        <div class="card"><h3>קול</h3><p>מכתיבים מייל אמיתי שצריך לצאת השבוע, קוראים, ומתקנים.</p></div>
+        <div class="card"><h3>מאמץ גבוה</h3><p>נותנים ל-Claude שאלה קשה מהעבודה, פעם במאמץ רגיל ופעם בגבוה, ומשווים.</p></div>
+        <div class="card"><h3>3D Builds</h3><p>דגם של פריט אחד מדירה לדוגמה, עם שני תיקונים בשיחה.</p></div>
+        <div class="card hi"><h3>אחרי הניסוי</h3><p>שאלה אחת: זה חסך לי זמן, או רק היה מעניין?</p></div>
+      </div>
+    </section>
+
+    <!-- 17 -->
     <section class="slide">
       <div class="kick">מילים חדשות</div>
       <h2>שש מילים מהיום</h2>
       <div class="rule"></div>
       <div class="grid2">
-        <div class="card"><h3>UID</h3><p>מספר הזיהוי של משתמש במסד. ארוך, ייחודי, ולא משתנה.</p></div>
-        <div class="card"><h3>עמודת קישור</h3><p>עמודה שמחברת שורה בטבלה אחת לשורה בטבלה אחרת. אצלנו: user_id.</p></div>
-        <div class="card"><h3>RLS</h3><p>Row Level Security. המנעול שבודק כל שורה בנפרד.</p></div>
-        <div class="card"><h3>כלל · Policy</h3><p>התנאי שקובע מי רשאי לקרוא או לשנות שורה.</p></div>
-        <div class="card"><h3>SQL</h3><p>השפה שבה מדברים עם מסד נתונים. Claude כותב, אתה קורא את ההסבר.</p></div>
-        <div class="card"><h3>הרשאה</h3><p>מה מותר למשתמש לעשות אחרי שהמערכת כבר יודעת מי הוא.</p></div>
+        <div class="card"><h3>מודל · Model</h3><p>המנוע של Claude. Opus, Sonnet ו-Haiku הם שלושה מנועים.</p></div>
+        <div class="card"><h3>רמת מאמץ · Effort</h3><p>כמה Claude חושב לפני שהוא עונה.</p></div>
+        <div class="card"><h3>חיבור · Connector</h3><p>הגשר בין Claude לשירות אחר, כמו Outlook או יומן.</p></div>
+        <div class="card"><h3>סוכן · Agent</h3><p>Claude שמקבל מטרה ומבצע כמה צעדים בעצמו, עם כלים.</p></div>
+        <div class="card"><h3>בטא · Beta</h3><p>גרסת ניסיון. עובדת, ועוד משתנה.</p></div>
+        <div class="card"><h3>Changelog</h3><p>עמוד העדכונים הרשמי: מה יצא, ומתי.</p></div>
       </div>
     </section>
 
-    <!-- 16 -->
+    <!-- 18 -->
     <section class="slide">
       <div class="kick">סיכום</div>
       <h2>מה עשינו היום, ביחד</h2>
       <div class="rule"></div>
       <div class="do">
         <div class="do-h"><b>מסמנים תוך כדי השיעור</b><span id="task-count" class="mono"></span></div>
-        <div class="tasks" id="task-list" data-key="shemer-lesson8-tasks">
-          <label><input type="checkbox"><span>התחברתי לאתר עם המשתמש מהשיעור הקודם</span></label>
-          <label><input type="checkbox"><span>יצרתי את הטבלה apartments, עם RLS וכלל קריאה</span></label>
-          <label><input type="checkbox"><span>יש שני משתמשים לתרגול, ולכל אחד שורה משלו</span></label>
-          <label><input type="checkbox"><span>באתר יש סקשן "הדירה שלי", וכל משתמש רואה בו רק את הדירה שלו</span></label>
-          <label><input type="checkbox"><span>בדקתי שבלי התחברות לא חוזרת אף שורה</span></label>
-          <label><input type="checkbox"><span>אני יודע להסביר למה הכלל יושב במסד ולא באתר</span></label>
+        <div class="tasks" id="task-list" data-key="shemer-lesson8-theory-tasks">
+          <label><input type="checkbox"><span>אני יודע להסביר מה ההבדל בין Claude, Claude Code ו-Claude Duet</span></label>
+          <label><input type="checkbox"><span>מצאתי את בחירת המודל באפליקציה, וזיהיתי את Opus ואת Sonnet</span></label>
+          <label><input type="checkbox"><span>קבעתי מודל ורמת מאמץ ב-Duet</span></label>
+          <label><input type="checkbox"><span>ניסיתי חידוש אחד על משהו אמיתי מהעבודה</span></label>
+          <label><input type="checkbox"><span>ביקשתי מ-Duet שגרה שבועית: מה חדש ב-Claude</span></label>
+          <label><input type="checkbox"><span>אני יודע להסביר מה זה חיבור, ומה זה סוכן</span></label>
         </div>
       </div>
       <p class="note">אין משימה לבית. הסימונים נשמרים במחשב הזה בלבד.</p>
     </section>
 
-    <!-- 17 -->
+    <!-- 19 -->
     <section class="slide title-slide">
       <div class="kick">סיימנו</div>
-      <h1 class="big">הכלל יושב<br>במסד</h1>
-      <p class="sub">שני אנשים נכנסו לאותו אתר, וכל אחד ראה רק את הדירה שלו.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 08 · כל אחד רואה רק את שלו</div>
+      <h1 class="big">בוחרים מנוע<br>לפי המשימה</h1>
+      <p class="sub">אותו Claude, בשלושה מקומות עבודה, עם מנוע שאתה בוחר.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 08 · Claude מבפנים, ומה חדש בו</div>
     </section>
     </main>
 
