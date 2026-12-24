@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעור 08 · הדמיות ב-AI | AI Lab</title>
+<title>שיעור 08 מתוך 12 · כל אחד רואה רק את שלו | AI Lab</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,29 +160,45 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* המשימה לשבוע: תיבות סימון שנשמרות במחשב הזה */
-.do>p{margin:0;font-size:clamp(15px,1.9vw,17.5px);color:var(--txt)}
-.do>p b{font-weight:500;color:#fff}
-.task{border:1px solid var(--amber-soft);border-radius:4px;background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9);padding:15px 18px 12px}
-.task-h{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
-.task-h b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
-.task-count{font-family:var(--mono);font-size:11px;color:var(--txt-faint);margin-inline-start:auto}
-.task label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
-.task label:first-of-type{border-top:0}
-.task input{width:19px;height:19px;margin-top:5px;accent-color:var(--amber);flex:none;cursor:pointer}
-.task label:has(input:checked){color:var(--txt-faint);text-decoration:line-through}
-.task-foot{margin:8px 0 0;font-size:12.5px;color:var(--txt-faint)}
-.pbox>.pcap{min-height:26px;display:flex;align-items:center;padding-inline-start:78px}
-.pbox>.pcap+.copy{top:0}
-.pbox pre[dir=ltr]{direction:ltr;text-align:left;font-family:var(--mono);font-size:13px}
+.tasks{display:grid;margin-top:2px}
+.tasks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
+.tasks label:first-child{border-top:0;padding-top:2px}
+.tasks input{width:19px;height:19px;margin-top:4px;accent-color:var(--amber);flex:none;cursor:pointer}
+.tasks label:has(input:checked) span{color:var(--txt-faint);text-decoration:line-through}
+/* כפתור ההעתקה לא מסתיר את הכותרת של התיבה */
+.pbox .pcap{padding-inline-start:100px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;vertical-align:middle}
+.dot.g{background:#5f8f6a}.dot.y{background:#d9b23c}.dot.r{background:#c0584a}
+
+.wire{display:grid;gap:8px;max-width:760px;margin-top:6px}
+.wire .w{border:1px solid var(--amber-soft);border-radius:4px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.02)}
+.wire .w b{font-size:17px;font-weight:500}
+.wire .w span{font-size:14px;opacity:.7}
+.wire .w em{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--amber);white-space:nowrap}
+.wire .w.hero{padding:34px 16px}
+.wire .w.sec{padding:18px 16px}
+.wire .w.bar,.wire .w.foot{padding:9px 16px}
+@media(max-width:640px){.wire .w{flex-wrap:wrap}}
+
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;max-width:820px;margin-top:8px}
+.flow .bx{border:1px solid var(--amber-soft);border-radius:4px;padding:18px 16px;text-align:center;background:rgba(255,255,255,.02)}
+.flow .bx b{display:block;font-size:18px;font-weight:500}
+.flow .bx span{display:block;font-size:14px;opacity:.7;margin-top:4px}
+.flow .ar{font-family:var(--mono);font-size:12px;color:var(--amber);text-align:center;line-height:2}
+.addr{font-family:var(--mono);direction:ltr;text-align:left;font-size:clamp(14px,2vw,19px);border:1px solid var(--amber-soft);border-radius:4px;padding:14px 16px;margin-top:8px;max-width:820px;overflow-x:auto;white-space:nowrap}
+.addr i{font-style:normal;color:var(--amber)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.steps3 .card.now{border-color:var(--amber)}
+@media(max-width:640px){.flow{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="deck">
   <div class="topbar">
     <span class="b">AI Lab</span><span>· שיעור 08 מתוך 12</span>
-    <span class="tb-title">הדמיות ב-AI</span>
+    <span class="tb-title">כל אחד רואה רק את שלו</span>
     <a class="tb-back" href="index.html">חזרה לפורטל</a>
-    <span class="mono"><span id="cur">1</span> / <span id="tot">1</span></span>
+    <span class="mono"><span id="cur">1</span> / <span id="tot">19</span></span>
   </div>
   <div class="pbar"><div id="pfill"></div></div>
 
@@ -190,297 +206,241 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
 
     <!-- 1 -->
     <section class="slide title-slide active">
-      <div class="kick">שיעור 08 מתוך 12 · חלק ג · תוכניות והדמיות</div>
-      <h1 class="big">הדמיות ב-AI</h1>
-      <p class="sub">עד היום, הדמיה אומרת לחכות לסטודיו. היום אתה מכין בעצמך הדמיית אווירה: Claude כותב את התדריך, וכלי ההדמיות שנבחר ביחד מצייר. ההדמיות האלה עוזרות לך לחשוב, לבחור כיוון, ולהסביר לאנשי המקצוע מה אתה רוצה.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 08 · חלק ג</div>
+      <div class="kick">שיעור 08 מתוך 12</div>
+      <h1 class="big">כל אחד רואה<br>רק את שלו</h1>
+      <p class="sub">בשיעור הקודם האתר למד לזהות מי נכנס. היום הוא לומד מה מותר לכל אחד לראות.</p>
+      <p class="note"><b>מה בונים היום, ביחד:</b> טבלת דירות ראשונה, שני משתמשים לתרגול, ואזור אישי באתר שבו כל אחד רואה רק את הדירה שלו.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 08</div>
     </section>
 
     <!-- 2 -->
     <section class="slide">
       <div class="kick">היום נלמד</div>
-      <h2>מתדריך במילים להדמיית אווירה</h2>
+      <h2>ארבעה דברים</h2>
       <div class="rule"></div>
       <ul class="num">
-        <li><b>איך עובד כלי ליצירת תמונות.</b> <span>אתה מתאר במילים, והוא מצייר תמונה חדשה. הוא לא מחשב מידות. הוא מצייר איך זה כנראה ייראה.</span></li>
-        <li><b>תדריך לתמונה.</b> <span>התיאור שהכלי מקבל. Claude כותב אותו בשבילך, באנגלית, עם תרגום לעברית.</span></li>
-        <li><b>מצילום או מתוכנית להדמיית אווירה.</b> <span>הדמיית אווירה מראה תחושה: אור, חומרים, סגנון. לא מידות.</span></li>
-        <li><b>וריאציות.</b> <span>משנים דבר אחד בכל פעם: חומרים, תאורה או סגנון. ככה אפשר להשוות.</span></li>
-        <li><b>קובץ תדריכים חוזר.</b> <span>כדי שבחלל הבא לא תתחיל מאפס.</span></li>
+        <li><b>בדיקת פתיחה</b> <span>מוודאים שההרשמה וההתחברות מהשיעור הקודם עובדות.</span></li>
+        <li><b>טבלה ראשונה משלך</b> <span>עד היום Supabase ניהל את טבלת המשתמשים. היום מוסיפים טבלה שאתה מתכנן.</span></li>
+        <li><b>מנעול על כל שורה</b> <span>כלל אחד במסד שקובע מי רואה איזו שורה.</span></li>
+        <li><b>אזור אישי באתר</b> <span>מתחברים, ורואים רק את מה ששייך לך.</span></li>
       </ul>
     </section>
 
     <!-- 3 -->
     <section class="slide">
-      <div class="kick">הגבולות, בקצרה</div>
-      <h2>ההדמיות שלך הן כלי עבודה</h2>
+      <div class="kick">בדיקת פתיחה · 5 דקות</div>
+      <h2>איפה עצרנו</h2>
       <div class="rule"></div>
-      <p class="lead">הן לא מחליפות את הסטודיו, את האדריכלית או את המעצבת.</p>
+      <p class="lead"><b>מה עושים:</b> פותחים ב-Cursor את השיחה של האתר, ובודקים שלושה דברים. בלי להעתיק.</p>
       <ul class="num">
-        <li><b>להמחשה ולחשיבה פנימית.</b> <span>הן עוזרות לך לבחור כיוון ולהסביר אותו.</span></li>
-        <li><b>לא מדויקות במידות.</b> <span>חלון יכול לזוז, קיר יכול להתקצר, תקרה יכולה לעלות.</span></li>
-        <li><b>לא חומר שיווקי מחייב.</b> <span>לפני שהדמיה כזאת מגיעה ללקוח או לפרסום, אנשי המקצוע בודקים אותה.</span></li>
-        <li><b>"המחשה" בשם הקובץ.</b> <span>כך היא לא מתבלבלת עם הדמיה של הסטודיו.</span></li>
+        <li><b>מרימים את השרת המקומי</b> <span>ופותחים את האתר בדפדפן.</span></li>
+        <li><b>מתחברים</b> <span>עם המייל והסיסמה מהשיעור הקודם. בבר מופיע המייל שלך.</span></li>
+        <li><b>פותחים את Supabase</b> <span>Authentication, ואז Users. המשתמש שלך מופיע שם.</span></li>
       </ul>
+      <p class="note"><b>אם משהו מהשלושה לא עובד:</b> משלימים קודם את השלב החסר מהשיעור הקודם, ורק אז ממשיכים. בלי התחברות אין הרשאות.</p>
     </section>
 
     <!-- 4 -->
     <section class="slide">
-      <div class="kick">מה נעשה היום</div>
-      <h2>שלוש וריאציות לחלל אחד</h2>
+      <div class="kick">חלק 1 · התיאוריה</div>
+      <h2>שתי טבלאות, ועמודה אחת שמחברת</h2>
       <div class="rule"></div>
-      <p class="lead"><b>מה בונים היום:</b> שלוש וריאציות לחלל אחד, וקובץ תדריכים חוזר בתיקייה <bdi class="mono">הדמיות</bdi>.</p>
-      <ul class="num">
-        <li><b>פתיחה:</b> מסמך ההערות לאדריכלית. נשלח? מה ענתה?</li>
-        <li><b>איך כלי תמונות עובד</b>, בחמש דקות.</li>
-        <li><b>Claude מתאר את החלל</b> מתוך הצילום או התוכנית.</li>
-        <li><b>תדריך, והדמיה ראשונה</b> בכלי ההדמיות שנבחר ביחד.</li>
-        <li><b>שלוש וריאציות:</b> חומרים, תאורה, סגנון.</li>
-        <li><b>קובץ התדריכים החוזר.</b></li>
-      </ul>
-      <p class="note"><b>להביא לשיעור:</b> צילום אחד של חלל מהפרויקט, בלי אנשים, או תוכנית של חלל אחד. ושלוש מילים על האווירה שאתה רוצה. את כלי ההדמיות נפתח ביחד בשיעור.</p>
+      <div class="grid2">
+        <div class="card"><h3>משתמשים</h3><p>Supabase מנהל אותה בשבילך. לכל משתמש יש מספר זיהוי ארוך וייחודי, שנקרא UID.</p></div>
+        <div class="card hi"><h3>דירות</h3><p>הטבלה שלך. בכל שורה דירה אחת, ועמודה אחת נוספת: של מי הדירה.</p></div>
+      </div>
+      <div class="scroll" style="margin-top:14px"><table class="tbl">
+        <tr><th>קומה</th><th>חדרים</th><th>סטטוס</th><th>תשלום הבא</th><th>של מי (UID)</th></tr>
+        <tr><td>4</td><td>4</td><td>בבנייה</td><td>15.01</td><td>המשתמש הראשון</td></tr>
+        <tr><td>5</td><td>5</td><td>בבנייה</td><td>01.02</td><td>המשתמש השני</td></tr>
+      </table></div>
+      <p class="note">העמודה "של מי" היא הקישור בין שתי הטבלאות. בלעדיה המסד לא יודע למי שייכת כל שורה, ואין לו לפי מה להחליט.</p>
     </section>
 
     <!-- 5 -->
     <section class="slide">
-      <div class="kick">איך זה עובד</div>
-      <h2>כלי תמונות, במשפט אחד</h2>
+      <div class="kick">חלק 1 · התיאוריה</div>
+      <h2>למה צריך מנעול</h2>
       <div class="rule"></div>
-      <p class="lead">אתה מתאר במילים, <b>והכלי מצייר תמונה חדשה</b> שנראית כמו מה שתיארת.</p>
-      <ul class="num">
-        <li><b>הוא לא מודד.</b> <span>הוא מצייר איך זה כנראה ייראה, לא איך זה בדיוק.</span></li>
-        <li><b>כל פעם יוצא קצת אחרת.</b> <span>גם עם אותו תדריך.</span></li>
-        <li><b>תדריך מדויק, פחות הפתעות.</b> <span>בשביל זה Claude כותב אותו.</span></li>
-      </ul>
+      <p class="lead">המפתח הציבורי מופיע בקוד של האתר, וכל מי שפותח את האתר יכול לראות אותו. לכן השאלה היא מה המפתח הזה פותח.</p>
+      <div class="compare">
+        <div class="card bad"><span class="lbl mono">טבלה בלי מנעול</span><p>מי שמחזיק את המפתח הציבורי יכול לבקש את כל הטבלה, ולקבל את הדירות של כולם.</p></div>
+        <div class="card good"><span class="lbl mono">טבלה עם מנעול</span><p>המסד בודק כל שורה בנפרד, ומחזיר רק את השורות שמותרות למי שמחובר.</p></div>
+      </div>
+      <p class="note">להסתיר כפתור או עמוד באתר זה לא מנעול. מי שיודע איך, פונה ישר למסד ועוקף את האתר.</p>
     </section>
 
     <!-- 6 -->
     <section class="slide">
-      <div class="kick">הדרך</div>
-      <h2>מצילום להדמיית אווירה</h2>
+      <div class="kick">חלק 1 · התיאוריה</div>
+      <h2>המנעול: כלל על כל שורה</h2>
       <div class="rule"></div>
-      <ul class="num">
-        <li><b>צילום או תוכנית</b> נכנסים לתיקיית החלל.</li>
-        <li><b>Claude מתאר</b> מה קבוע ומה אפשר לשנות.</li>
-        <li><b>Claude כותב תדריך</b> באנגלית, עם תרגום.</li>
-        <li><b>הכלי מצייר.</b> <span>כלי ההדמיות שנבחר ביחד.</span></li>
-        <li><b>אתה בודק ומתקן</b>, ושומר עם "המחשה" בשם.</li>
+      <div class="flow">
+        <div class="bx"><b>האתר</b><span>שואל: "תן לי את הדירות"</span></div>
+        <div class="ar">שאלה ←<br>→ תשובה</div>
+        <div class="bx"><b>מסד הנתונים</b><span>בודק מי מחובר, ומחזיר רק את השורות שלו</span></div>
+      </div>
+      <ul class="num" style="margin-top:16px">
+        <li><b>השם המקצועי: RLS</b> <span>Row Level Security, אבטחה ברמת השורה.</span></li>
+        <li><b>הכלל עצמו נקרא Policy</b> <span>אצלנו: "מותר לקרוא שורה רק אם העמודה 'של מי' שווה למשתמש המחובר".</span></li>
+        <li><b>מי שלא מחובר</b> <span>לא מקבל אף שורה.</span></li>
       </ul>
-      <p class="note">את התדריכים כותבים ב-Cursor, כמו תמיד: התיקייה <bdi class="mono">Shemer AI</bdi>, ואז Claude, ואז New Session. בכל צעד: מה עושים, למה זה חשוב, וממה נזהרים.</p>
     </section>
 
     <!-- 7 -->
-    <section class="slide">
-      <div class="kick"><span class="n">צעד 01 / 06</span> עושים ביחד</div>
-      <h2>תיקייה לחלל, וחומר גלם</h2>
+    <section class="slide rule-slide">
+      <div class="kick">הרעיון הכי חשוב היום</div>
+      <p class="huge"><b>הכלל יושב במסד.</b><br>לא באתר.</p>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>מבקשים מ-Claude ליצור תת-תיקייה <bdi class="mono">הדמיות</bdi> בתוך <bdi class="mono">Shemer AI</bdi>, ובתוכה תיקייה לחלל, למשל <bdi class="mono">הדמיות/סלון-דירה-3</bdi>. גוררים לשם את הצילום או את התוכנית.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>לכל חלל תיקייה אחת: חומר הגלם, התדריכים והתמונות. ככה גם בעוד חודש תדע מה יצא ממה.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> צילום בלי אנשים, בלי שלטים עם שמות ובלי פרטים של לקוחות.</p>
+      <ul class="b">
+        <li><b>האתר רק מבקש</b><span>הוא לא מחליט מי רואה מה. גם אם יש בו טעות, המסד לא מחזיר שורה שאסור לראות.</span></li>
+        <li><b>שאלה שתמיד שואלים</b><span>בכל טבלה חדשה: מי רשאי לקרוא כל שורה, ומי רשאי לשנות אותה.</span></li>
+      </ul>
     </section>
 
     <!-- 8 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 02 / 06</span> עושים ביחד</div>
-      <h2>Claude מתאר את החלל</h2>
+      <div class="kick">עושים ביחד · צעד 01 מתוך 06</div>
+      <h2>מבקשים מ-Claude את הטבלה</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>בקשה "תאר את החלל". Claude מתאר מה הוא רואה: איזה חלל, גודל משוער, חלונות, מאיפה האור, מה קבוע (קירות, חלונות, דלתות) ומה אפשר לשנות.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>תדריך טוב מתחיל ממה שקבוע. אם זה לא כתוב בו, הכלי עלול להזיז חלונות או להוסיף קירות.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> "גודל משוער" הוא ניחוש. מה שלא נכון בתיאור, מתקנים במשפט לפני שממשיכים.</p>
-      <div class="pbox"><p class="pcap">תאר את החלל · להעתקה</p><button class="copy" type="button">העתקה</button><pre>זה [צילום או תוכנית] של חלל בפרויקט שלי: @הדמיות/[תיקיית החלל]/[שם הקובץ]
-תאר לי את החלל, בשביל הדמיה:
-1. איזה חלל זה, וגודל משוער (וכתוב שזה משוער).
-2. מה קבוע ולא משתנה: קירות, חלונות, דלתות, גובה, מרפסת.
-3. מאיפה מגיע האור.
-4. מה אפשר לשנות: חומרים, ריהוט, תאורה.
-אם משהו לא ברור לך, כתוב "לא ברור" ואל תנחש.</pre></div>
+      <p class="lead"><b>מה עושים:</b> בשיחה של האתר ב-Cursor שולחים את הבקשה. Claude מחזיר קטע בשפה של מסדי נתונים, שנקראת SQL.</p>
+      <div class="pbox"><p class="pcap">הפרומפט · להעתקה</p><button class="copy" type="button">העתקה</button><pre>האתר כבר מחובר ל-Supabase עם הרשמה והתחברות.
+כתוב לי קטע SQL אחד, שאדביק בעצמי ב-SQL Editor של Supabase:
+1. טבלה בשם apartments עם העמודות: קומה, מספר חדרים, סטטוס, תאריך התשלום הבא.
+2. עמודה user_id שמקשרת כל שורה למשתמש ב-Supabase Auth.
+3. הפעל RLS על הטבלה.
+4. כלל אחד: משתמש מחובר רשאי לקרוא רק שורות שה-user_id שלהן הוא שלו.
+בלי כללים לכתיבה, לעדכון או למחיקה.
+
+אחרי הקטע תסביר לי בשלוש שורות מה כל חלק עושה.</pre></div>
+      <p class="note">אתה לא צריך לדעת לכתוב SQL. מספיק לקרוא את ההסבר של Claude ולזהות את ארבעת החלקים שביקשת.</p>
     </section>
 
     <!-- 9 -->
     <section class="slide">
-      <div class="kick">צעד 02 · אין צילום, רק תוכנית</div>
-      <h2>מתוכנית להדמיה</h2>
+      <div class="kick">עושים ביחד · צעד 02 מתוך 06</div>
+      <h2>מריצים במסד</h2>
       <div class="rule"></div>
-      <p class="lead">אין לך צילום של החלל? מתחילים מהתוכנית. Claude מתאר במילים איך החלל ייראה מגובה העיניים, ומזה כותב תדריך.</p>
-      <div class="pbox"><p class="pcap">מתוכנית להדמיה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>זו תוכנית של חלל אחד: @הדמיות/[תיקיית החלל]/[שם הקובץ]. אין לי צילום שלו.
-תאר במילים איך החלל ייראה מגובה העיניים, מהכניסה: מה רואים מקדימה, מימין ומשמאל, ומאיפה האור.
-אחר כך כתוב מזה תדריך באנגלית להדמיית אווירה, ומתחתיו תרגום לעברית.
-כתוב בתדריך שהפרופורציות משוערות. אל תוסיף חלונות או פתחים שלא מסומנים בתוכנית.</pre></div>
-      <p class="note">מעתיקים, מדביקים בשיחה ב-Cursor, ומחליפים את מה שבסוגריים המרובעים.</p>
+      <p class="lead"><b>מה עושים:</b> ב-Supabase פותחים SQL Editor, מדביקים את הקטע, ולוחצים Run.</p>
+      <ul class="num">
+        <li><b>מחכים להודעת הצלחה</b> <span>אם מופיעה שגיאה, מעתיקים אותה ל-Claude כמו שהיא.</span></li>
+        <li><b>פותחים Table Editor</b> <span>הטבלה apartments מופיעה, ריקה, עם העמודות שביקשת.</span></li>
+        <li><b>בודקים שה-RLS פעיל</b> <span>ב-Authentication, ואז Policies, מופיע הכלל שנוצר על הטבלה.</span></li>
+      </ul>
+      <p class="note"><b>למה מדביקים בעצמך:</b> ל-Claude יש רק את המפתח הציבורי, והמפתח הזה לא רשאי ליצור טבלאות. מבנה המסד משתנה רק דרך מסך הניהול שלך.</p>
     </section>
 
     <!-- 10 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 03 / 06</span> עושים ביחד</div>
-      <h2>תדריך לתמונה</h2>
+      <div class="kick">עושים ביחד · צעד 03 מתוך 06</div>
+      <h2>שני משתמשים, שתי דירות</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>אומרים בעברית איזו אווירה אתה רוצה. שלוש מילים מספיקות: <b>"חם, שקט, אור של אחר הצהריים"</b>. בקשה "תדריך להדמיית אווירה". Claude כותב תדריך באנגלית, ומתחתיו תרגום לעברית.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>כלי תמונות מבינים בדרך כלל אנגלית הכי טוב. ו-Claude יודע לכתוב תדריך מדויק: מה בתמונה, מאיזו זווית, איזה אור, אילו חומרים, ומה חייב להישאר.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> קוראים את התרגום. משהו שלא רצית, למשל "שטיח אדום", מבקשים למחוק לפני שמעתיקים.</p>
-      <div class="pbox"><p class="pcap">תדריך להדמיית אווירה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>על סמך התיאור, כתוב תדריך באנגלית לכלי ההדמיות, להדמיית אווירה של החלל.
-האווירה שאני רוצה: [שלוש מילים. למשל: חם, שקט, יוקרתי בלי להתאמץ].
-התדריך צריך לכלול: מה בתמונה, זווית מבט, אור (שעה ביום ומאיזה כיוון), חומרים וצבעים, סגנון, ומה חייב להישאר בדיוק כמו בצילום.
-בסוף התדריך: בלי אנשים, בלי טקסט, בלי לוגואים.
-מתחת לתדריך: תרגום לעברית, בשבילי.</pre></div>
+      <ul class="num">
+        <li><b>יוצרים משתמש שני</b> <span>ב-Authentication, ואז Users, לוחצים Add user. מייל לתרגול, סיסמה לתרגול, ומסמנים Auto Confirm User.</span></li>
+        <li><b>מעתיקים את ה-UID של כל משתמש</b> <span>הוא מופיע בעמודה UID ברשימת המשתמשים.</span></li>
+        <li><b>מוסיפים שתי שורות</b> <span>ב-Table Editor, בטבלה apartments, לוחצים Insert ואז Insert row. קומה 4 עם ה-UID של הראשון, קומה 5 עם ה-UID של השני.</span></li>
+      </ul>
+      <p class="note"><b>נתונים מומצאים בלבד.</b> לא מכניסים שם, דירה או תשלום של רוכש אמיתי. המערכת עדיין לתרגול.</p>
     </section>
 
     <!-- 11 -->
     <section class="slide">
-      <div class="kick">תדריך טוב</div>
-      <h2>חמישה דברים בכל תדריך</h2>
+      <div class="kick">עושים ביחד · צעד 04 מתוך 06</div>
+      <h2>בונים את האזור האישי</h2>
       <div class="rule"></div>
-      <div class="grid2">
-        <div class="card"><span class="tag mono">01</span><h3>מה קבוע</h3><p>קירות, חלונות, גובה. "בדיוק כמו בצילום".</p></div>
-        <div class="card"><span class="tag mono">02</span><h3>זווית</h3><p>מאיפה מסתכלים. למשל מגובה העיניים, מהכניסה.</p></div>
-        <div class="card"><span class="tag mono">03</span><h3>אור</h3><p>שעה ביום, ומאיזה כיוון.</p></div>
-        <div class="card"><span class="tag mono">04</span><h3>חומרים וסגנון</h3><p>ריצוף, קירות, ריהוט, צבעים.</p></div>
-        <div class="card"><span class="tag mono">05</span><h3>מה לא</h3><p>בלי אנשים, בלי טקסט, בלי לוגואים.</p></div>
-      </div>
+      <p class="lead"><b>מה עושים:</b> חוזרים לשיחה של האתר ב-Cursor, ושולחים.</p>
+      <div class="pbox"><p class="pcap">הפרומפט · להעתקה</p><button class="copy" type="button">העתקה</button><pre>יצרתי ב-Supabase טבלה בשם apartments, עם RLS:
+כל משתמש רשאי לקרוא רק את השורות שלו.
+הוסף לאתר סקשן בשם &quot;הדירה שלי&quot;.
+למשתמש מחובר: קרא מהטבלה והצג את הקומה, מספר החדרים, הסטטוס ותאריך התשלום הבא.
+למי שלא מחובר: הצג במקום זה &quot;התחברו כדי לראות את הדירה שלכם&quot;.
+אם למשתמש אין דירה בטבלה, הצג &quot;עוד לא שויכה לך דירה&quot;.
+אל תסנן לפי משתמש בקוד של האתר. המסד עושה את זה.
+
+בסוף תסביר לי בשלוש שורות מה הוספת, ואיך בודקים שזה עובד.</pre></div>
     </section>
 
     <!-- 12 -->
     <section class="slide">
-      <div class="kick">דוגמה</div>
-      <h2>ככה נראה תדריך</h2>
+      <div class="kick">עושים ביחד · צעד 05 מתוך 06</div>
+      <h2>הבדיקה: שני אנשים, אותו אתר</h2>
       <div class="rule"></div>
-      <div class="pbox"><p class="pcap">התדריך לדוגמה · באנגלית · לכלי ההדמיות</p><button class="copy" type="button">העתקה</button><pre dir="ltr">Interior visualization of a bright apartment living room.
-Keep the existing windows, doors and ceiling height exactly as in the reference photo.
-Eye-level view from the entrance.
-Warm late-afternoon light coming from the west windows.
-Light oak floor, lime-plaster walls, linen sofa, brass details.
-Calm, quiet and elegant.
-No people, no text, no logos.</pre></div>
-      <p class="note">דוגמה בדויה, לתרגול: אפשר לנסות איתה את הכלי לפני שיש לך תדריך משלך. <b>מתחת לכל תדריך Claude כותב תרגום לעברית</b>, כדי שתדע בדיוק מה ביקשת.</p>
+      <ul class="num">
+        <li><b>מתחברים כמשתמש הראשון</b> <span>ב"הדירה שלי" מופיעה קומה 4.</span></li>
+        <li><b>מתנתקים</b> <span>הסקשן מציג "התחברו כדי לראות את הדירה שלכם".</span></li>
+        <li><b>מתחברים כמשתמש השני</b> <span>באותה כתובת, באותו אתר, מופיעה קומה 5.</span></li>
+      </ul>
+      <p class="note"><b>זה הרגע של השיעור.</b> לא נבנו שני אתרים ולא שני עמודים. האתר שאל את אותה שאלה פעמיים, והמסד ענה לכל אחד את שלו.</p>
     </section>
 
     <!-- 13 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 04 / 06</span> עושים ביחד</div>
-      <h2>הדמיה ראשונה</h2>
+      <div class="kick">עושים ביחד · צעד 06 מתוך 06</div>
+      <h2>מנסים לעקוף את המנעול</h2>
       <div class="rule"></div>
-      <div class="ex">
-        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span>
-          <h3>מהתדריך לתמונה הראשונה</h3></div>
-        <p class="goal">פותחים את כלי ההדמיות שנבחר ביחד. מעלים את הצילום, אם הכלי מאפשר, ומדביקים את התדריך. כשהתמונה מוכנה, שומרים אותה בתיקיית החלל, עם "המחשה" בשם הקובץ.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>בפעם הראשונה רואים מה הכלי עושה עם התדריך. ממנה לומדים מה לתקן.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> בודקים מה הכלי שינה בלי שביקשת: חלון שזז, תקרה שעלתה, מרפסת שנעלמה. כותבים את זה ל-Claude, והוא מתקן את התדריך.</p>
-      <div class="pbox"><p class="pcap">תיקון אחרי הדמיה ראשונה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>הכלי יצר תמונה, ויש בה דברים שלא ביקשתי: [מה השתנה. למשל: החלון זז, התקרה גבוהה מדי, המרפסת נעלמה].
-תקן את התדריך כך שהדברים האלה יישארו כמו בצילום. שנה רק את מה שצריך, והראה לי מה שינית.</pre></div>
+      <p class="lead"><b>מה עושים:</b> בודקים שהמנעול נמצא במסד, ולא רק באתר.</p>
+      <ul class="num">
+        <li><b>מבקשים מ-Claude לנסות</b> <span>"נסה לקרוא את כל הטבלה apartments עם המפתח הציבורי בלבד, בלי להתחבר, ותגיד לי מה חזר." התשובה הנכונה: אפס שורות.</span></li>
+        <li><b>משנים שורה במסך הניהול</b> <span>ב-Table Editor מעדכנים את הסטטוס של קומה 4, מרעננים את האתר, והשינוי מופיע.</span></li>
+        <li><b>רושמים משתמש שלישי, בלי דירה</b> <span>הוא מתחבר ורואה "עוד לא שויכה לך דירה".</span></li>
+      </ul>
+      <p class="note">אם Claude הצליח לקרוא שורות בלי להתחבר, ה-RLS לא פעיל על הטבלה. עוצרים ומתקנים לפני שממשיכים.</p>
     </section>
 
     <!-- 14 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 05 / 06</span> עושים ביחד</div>
-      <h2>שלוש וריאציות</h2>
+      <div class="kick">מה המשמעות אצלך</div>
+      <h2>מהתרגול לפרויקט אמיתי</h2>
       <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>בקשה "שלוש וריאציות". Claude כותב שלושה תדריכים, ובכל אחד משתנה רק דבר אחד: חומרים, תאורה או סגנון. יוצרים את שלושתם בכלי, ושומרים: <bdi class="mono">המחשה-חומרים</bdi>, <bdi class="mono">המחשה-תאורה</bdi>, <bdi class="mono">המחשה-סגנון</bdi>.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>כשמשנים דבר אחד בכל פעם, אפשר להשוות באמת. ככה אתה מחליט מה אתה אוהב, ולמה.</li></ul></div>
+      <div class="grid2">
+        <div class="card"><h3>מה יש לך עכשיו</h3><p>השלד של אזור אישי לרוכשים: התחברות, טבלה, וכלל שמפריד בין רוכש לרוכש.</p></div>
+        <div class="card"><h3>מה עוד חסר</h3><p>מסמכים, לוח תשלומים מלא, מסך ניהול בשבילך, ועלייה לאוויר עם כתובת אמיתית.</p></div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> כל יצירה יוצאת קצת אחרת, גם עם אותו תדריך. זה טבעי בכלים האלה. אם משהו חשוב השתנה, מתקנים את התדריך. ולכלי יש מכסת שימוש: אראה לך איפה רואים כמה נשאר.</p>
-      <div class="pbox"><p class="pcap">שלוש וריאציות · להעתקה</p><button class="copy" type="button">העתקה</button><pre>מתוך התדריך שעבד, כתוב שלושה תדריכים חדשים. בכל אחד משתנה רק דבר אחד, וכל השאר נשאר בדיוק אותו דבר:
-1. חומרים: [למשל: אבן בהירה במקום עץ].
-2. תאורה: [למשל: ערב, תאורה פנימית חמה].
-3. סגנון: [למשל: יותר מינימליסטי].
-לכל תדריך: כותרת בעברית, התדריך באנגלית, ושורה אחת בעברית שאומרת מה בדיוק שונה מהבסיס.</pre></div>
+      <p class="note">עד שהמערכת באוויר ועברה בדיקת אבטחה, עובדים רק עם נתונים מומצאים.</p>
     </section>
 
     <!-- 15 -->
     <section class="slide">
-      <div class="kick">שלוש וריאציות</div>
-      <h2>דבר אחד משתנה, כל השאר נשאר</h2>
+      <div class="kick">מילים חדשות</div>
+      <h2>שש מילים מהיום</h2>
       <div class="rule"></div>
       <div class="grid2">
-        <div class="card"><span class="tag mono">המחשה · חומרים</span><h3>אבן במקום עץ</h3><p>אותו אור, אותה זווית, אותו סגנון.</p></div>
-        <div class="card"><span class="tag mono">המחשה · תאורה</span><h3>ערב, אור פנימי חם</h3><p>אותם חומרים, אותה זווית.</p></div>
-        <div class="card"><span class="tag mono">המחשה · סגנון</span><h3>יותר מינימליסטי</h3><p>אותו אור, אותם חלונות.</p></div>
+        <div class="card"><h3>UID</h3><p>מספר הזיהוי של משתמש במסד. ארוך, ייחודי, ולא משתנה.</p></div>
+        <div class="card"><h3>עמודת קישור</h3><p>עמודה שמחברת שורה בטבלה אחת לשורה בטבלה אחרת. אצלנו: user_id.</p></div>
+        <div class="card"><h3>RLS</h3><p>Row Level Security. המנעול שבודק כל שורה בנפרד.</p></div>
+        <div class="card"><h3>כלל · Policy</h3><p>התנאי שקובע מי רשאי לקרוא או לשנות שורה.</p></div>
+        <div class="card"><h3>SQL</h3><p>השפה שבה מדברים עם מסד נתונים. Claude כותב, אתה קורא את ההסבר.</p></div>
+        <div class="card"><h3>הרשאה</h3><p>מה מותר למשתמש לעשות אחרי שהמערכת כבר יודעת מי הוא.</p></div>
       </div>
     </section>
 
     <!-- 16 -->
     <section class="slide">
-      <div class="kick"><span class="n">צעד 06 / 06</span> עושים ביחד</div>
-      <h2>קובץ התדריכים החוזר</h2>
+      <div class="kick">סיכום</div>
+      <h2>מה עשינו היום, ביחד</h2>
       <div class="rule"></div>
       <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>בקשה "קובץ תדריכים". Claude שומר <bdi class="mono">הדמיות/תדריכים.md</bdi>: התיאור של החלל, התדריך שעבד, שלוש הווריאציות, מה עבד ומה לא, ותבנית ריקה לחלל הבא.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>בחלל הבא מתחילים מתדריך שכבר עובד, ומחליפים רק את מה שבסוגריים.</li></ul></div>
+        <div class="do-h"><b>מסמנים תוך כדי השיעור</b><span id="task-count" class="mono"></span></div>
+        <div class="tasks" id="task-list" data-key="shemer-lesson8-tasks">
+          <label><input type="checkbox"><span>התחברתי לאתר עם המשתמש מהשיעור הקודם</span></label>
+          <label><input type="checkbox"><span>יצרתי את הטבלה apartments, עם RLS וכלל קריאה</span></label>
+          <label><input type="checkbox"><span>יש שני משתמשים לתרגול, ולכל אחד שורה משלו</span></label>
+          <label><input type="checkbox"><span>באתר יש סקשן "הדירה שלי", וכל משתמש רואה בו רק את הדירה שלו</span></label>
+          <label><input type="checkbox"><span>בדקתי שבלי התחברות לא חוזרת אף שורה</span></label>
+          <label><input type="checkbox"><span>אני יודע להסביר למה הכלל יושב במסד ולא באתר</span></label>
+        </div>
       </div>
-      <p class="note"><b>ממה נזהרים:</b> ההדמיות האלה בשבילך. הן לא נשלחות ללקוח כמו שהן. אם תרצה להראות משהו כזה ללקוח, קודם אנשי המקצוע בודקים אותו.</p>
-      <div class="pbox"><p class="pcap">קובץ תדריכים · להעתקה</p><button class="copy" type="button">העתקה</button><pre>צור קובץ בשם הדמיות/תדריכים.md, ושמור בו מהשיחה הזאת:
-1. התיאור של החלל.
-2. התדריך הבסיסי שעבד.
-3. שלוש הווריאציות.
-4. מה עבד ומה לא, לפי מה שאמרתי לך.
-5. תבנית ריקה לחלל הבא, עם [להשלים] במקומות שמשתנים.
-בראש הקובץ כתוב: "הדמיות להמחשה ולחשיבה פנימית. לא מדויקות במידות. לא נשלחות ללקוח בלי בדיקה של אנשי המקצוע."</pre></div>
-      <div class="pbox"><p class="pcap">ובפעם הבאה: התדריך לחלל הבא · להעתקה</p><button class="copy" type="button">העתקה</button><pre>חלל חדש: [איזה חלל, ואיפה הצילום או התוכנית שלו].
-קח את התבנית מ-@הדמיות/תדריכים.md, תאר את החלל החדש, ומלא את התבנית.
-האווירה: [שלוש מילים].
-תדריך באנגלית, ומתחתיו תרגום לעברית.</pre></div>
+      <p class="note">אין משימה לבית. הסימונים נשמרים במחשב הזה בלבד.</p>
     </section>
 
     <!-- 17 -->
-    <section class="slide rule-slide">
-      <div class="kick">הכלל של היום</div>
-      <p class="huge">הדמיה של AI היא<br><b>להמחשה ולחשיבה.</b></p>
-      <div class="rule"></div>
-      <p class="lead">היא עוזרת לך לבחור כיוון ולהסביר אותו. המידות, ההחלטות והחומר השיווקי עוברים דרך אנשי המקצוע.</p>
-    </section>
-
-    <!-- 18 -->
-    <section class="slide">
-      <div class="kick">מילים חדשות</div>
-      <h2>שתי מילים מהשיעור</h2>
-      <div class="rule"></div>
-      <div class="grid2">
-        <div class="card"><span class="tag mono">Image prompt</span><h3>תדריך לתמונה</h3><p>התיאור במילים שכלי התמונות מקבל: מה רואים, מאיזו זווית, איזה אור, אילו חומרים, ומה חייב להישאר. ככל שהוא מדויק יותר, יש פחות הפתעות.</p></div>
-        <div class="card"><span class="tag mono">Variation</span><h3>וריאציה</h3><p>אותה תמונה, עם שינוי אחד מכוון. למשל אותו סלון, עם אבן במקום עץ.</p></div>
-      </div>
-    </section>
-
-    <!-- 19 -->
-    <section class="slide">
-      <div class="kick">המשימה לשבוע</div>
-      <h2>עד השיעור הבא</h2>
-      <div class="rule"></div>
-      <div class="task" data-key="shemer-lesson8-tasks">
-        <div class="task-h"><b>מסמנים כשסיימת</b><span class="task-count"></span></div>
-        <label><input type="checkbox"><span>חלל שני, מתוך קובץ התדריכים: תיאור, תדריך, ותמונה אחת</span></label>
-        <label><input type="checkbox"><span>וריאציה אחת שבחרתי בעצמי (חומר, אור או סגנון), שמורה עם "המחשה" בשם</span></label>
-        <label><input type="checkbox"><span>כתבתי בקובץ התדריכים שורה אחת: מה עבד, ומה לא</span></label>
-        <label><input type="checkbox"><span>לשיעור הבא: רשימה של הכלים שאני עובד איתם היום (מייל, יומן, וואטסאפ, אקסל, ומה עוד), בשביל "מפת החיבורים שלי"</span></label>
-        <p class="task-foot">בערך 25 דקות. הסימונים נשמרים במחשב הזה.</p>
-      </div>
-    </section>
-
-    <!-- 20 -->
     <section class="slide title-slide">
-      <div class="kick">בשיעור הבא · שיעור 9 · חלק ד</div>
-      <h1 class="big">תיאוריה: איך Claude<br>מתחבר לעולם</h1>
-      <p class="sub">Connector, MCP, API וסוכן, כל אחד במשפט ובדוגמה מהעולם שלך. חיבור ראשון, ו"מפת החיבורים שלי".</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 9 מתוך 12 · חלק ד</div>
+      <div class="kick">סיימנו</div>
+      <h1 class="big">הכלל יושב<br>במסד</h1>
+      <p class="sub">שני אנשים נכנסו לאותו אתר, וכל אחד ראה רק את הדירה שלו.</p>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 08 · כל אחד רואה רק את שלו</div>
     </section>
-
-  </main>
+    </main>
 
   <div class="navbar">
     <button id="prev" type="button">הקודם</button>
@@ -508,7 +468,7 @@ No people, no text, no logos.</pre></div>
   }
   prev.onclick=function(){show(i-1)}; next.onclick=function(){show(i+1)};
   document.addEventListener('keydown',function(e){
-    if((e.target.tagName==='BUTTON'||e.target.tagName==='INPUT')&&(e.key===' '||e.key==='Enter'))return;
+    if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
     if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
     else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(i-1)}
     else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(slides.length-1)}
@@ -539,27 +499,34 @@ No people, no text, no logos.</pre></div>
     try{document.execCommand('copy');done()}catch(e){}
     document.body.removeChild(a);
   }
-  var tb=document.querySelector('.task[data-key]');
-  if(tb){
-    var tkey=tb.getAttribute('data-key'),cbs=[].slice.call(tb.querySelectorAll('input[type=checkbox]')),
-        tcnt=tb.querySelector('.task-count'),on=[];
-    try{on=JSON.parse(localStorage.getItem(tkey)||'[]');if(!Array.isArray(on))on=[]}catch(e){on=[]}
-    var tupd=function(){
-      var d=cbs.filter(function(c){return c.checked}).length;
-      tcnt.textContent=d===cbs.length?'הכול מוכן ✓':d+' / '+cbs.length;
-    };
-    cbs.forEach(function(c,k){
-      c.checked=on.indexOf(k)>-1;
-      c.addEventListener('change',function(){
-        on=cbs.map(function(x,j){return x.checked?j:-1}).filter(function(j){return j>-1});
-        try{localStorage.setItem(tkey,JSON.stringify(on))}catch(e){}
-        tupd();
-      });
-    });
-    tupd();
-  }
   var h=parseInt(location.hash.replace('#',''),10);
   show(isNaN(h)?0:h-1);
+})();
+</script>
+<script>
+(function(){
+  /* המשימה לשבוע: הסימונים נשמרים במחשב הזה, כמערך של מספרי הסעיפים שסומנו */
+  var list=document.getElementById('task-list'); if(!list)return;
+  var key=list.getAttribute('data-key'),count=document.getElementById('task-count'),
+      boxes=[].slice.call(list.querySelectorAll('input[type=checkbox]')),saved=[];
+  try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
+  boxes.forEach(function(c,k){
+    c.checked=saved.indexOf(k)>-1;
+    c.addEventListener('change',function(){
+      saved=[];boxes.forEach(function(b,j){if(b.checked)saved.push(j)});
+      try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
+      upd();
+    });
+  });
+  function upd(){
+    var d=boxes.filter(function(c){return c.checked}).length;
+    if(count)count.textContent=d===boxes.length?'הכל מוכן ✓':d+' / '+boxes.length;
+  }
+  /* רווח או Enter על תיבת סימון מסמנים אותה, ולא מעבירים שקף */
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='INPUT'&&(e.key===' '||e.key==='Enter'))e.stopImmediatePropagation();
+  },true);
+  upd();
 })();
 </script>
 </body>
