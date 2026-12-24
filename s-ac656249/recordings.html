@@ -169,7 +169,7 @@ const TITLES = [
   "מי נגד מי",
 ];
 /* תאריך השיעור שהוקלט, לא חובה: { 1:"01.01.2027" } */
-const REC_DATES = {};
+const REC_DATES = { 1:"24.12.2026" };
 (function(){
   const box = document.getElementById("recs");
   const pad = n => String(n).padStart(2,"0");
@@ -179,7 +179,7 @@ const REC_DATES = {};
   TITLES.forEach((t,i)=>{
     const n=i, id=REC[n];
     const d=document.createElement("div"); d.id="l"+n; d.className="rec"+(id?" has":"");
-    const waitText = (REC_DATES[n] ? "ההקלטה בהעלאה, תופיע כאן בקרוב" : "עוד לא התקיים");
+    const waitText = n === 0 ? "מפגש התקנות, בלי הקלטה" : (REC_DATES[n] ? "ההקלטה בהעלאה, תופיע כאן בקרוב" : "עוד לא התקיים");
     d.innerHTML = `<div class="rec-h"><span class="un">${n === 0 ? "מפגש" : "שיעור"} ${pad(n)}</span><b>${t}</b>${REC_DATES[n]?`<span class="um">${REC_DATES[n]}</span>`:""}</div>` +
       (id ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&hl=he" title="${n === 0 ? "מפגש" : "שיעור"} ${n}" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
           : `<div class="wait">${waitText}</div>`);
