@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעור 9 · תיאוריה: איך Claude מתחבר לעולם | AI Lab</title>
+<title>שיעור 09 מתוך 12 · המחלקות של העסק: סשן לכל תחום | AI Lab</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,352 +160,221 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* המשימה לשבוע: תיבות סימון שנשמרות במחשב הזה */
-.do>p{margin:0;font-size:clamp(15px,1.9vw,17.5px);color:var(--txt)}
-.do>p b{font-weight:500;color:#fff}
-.task{border:1px solid var(--amber-soft);border-radius:4px;background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9);padding:15px 18px 12px}
-.task-h{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
-.task-h b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
-.task-count{font-family:var(--mono);font-size:11px;color:var(--txt-faint);margin-inline-start:auto}
-.task label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
-.task label:first-of-type{border-top:0}
-.task input{width:19px;height:19px;margin-top:5px;accent-color:var(--amber);flex:none;cursor:pointer}
-.task label:has(input:checked){color:var(--txt-faint);text-decoration:line-through}
-.task-foot{margin:8px 0 0;font-size:12.5px;color:var(--txt-faint)}
-.pbox>.pcap{min-height:26px;display:flex;align-items:center;padding-inline-start:78px}
-.pbox>.pcap+.copy{top:0}
-.pbox pre[dir=ltr]{direction:ltr;text-align:left;font-family:var(--mono);font-size:13px}
+.tasks{display:grid;margin-top:2px}
+.tasks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
+.tasks label:first-child{border-top:0;padding-top:2px}
+.tasks input{width:19px;height:19px;margin-top:4px;accent-color:var(--amber);flex:none;cursor:pointer}
+.tasks label:has(input:checked) span{color:var(--txt-faint);text-decoration:line-through}
+/* כפתור ההעתקה לא מסתיר את הכותרת של התיבה */
+.pbox .pcap{padding-inline-start:100px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;vertical-align:middle}
+.dot.g{background:#5f8f6a}.dot.y{background:#d9b23c}.dot.r{background:#c0584a}
+
+.wire{display:grid;gap:8px;max-width:760px;margin-top:6px}
+.wire .w{border:1px solid var(--amber-soft);border-radius:4px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.02)}
+.wire .w b{font-size:17px;font-weight:500}
+.wire .w span{font-size:14px;opacity:.7}
+.wire .w em{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--amber);white-space:nowrap}
+.wire .w.hero{padding:34px 16px}
+.wire .w.sec{padding:18px 16px}
+.wire .w.bar,.wire .w.foot{padding:9px 16px}
+@media(max-width:640px){.wire .w{flex-wrap:wrap}}
+
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;max-width:820px;margin-top:8px}
+.flow .bx{border:1px solid var(--amber-soft);border-radius:4px;padding:18px 16px;text-align:center;background:rgba(255,255,255,.02)}
+.flow .bx b{display:block;font-size:18px;font-weight:500}
+.flow .bx span{display:block;font-size:14px;opacity:.7;margin-top:4px}
+.flow .ar{font-family:var(--mono);font-size:12px;color:var(--amber);text-align:center;line-height:2}
+.addr{font-family:var(--mono);direction:ltr;text-align:left;font-size:clamp(14px,2vw,19px);border:1px solid var(--amber-soft);border-radius:4px;padding:14px 16px;margin-top:8px;max-width:820px;overflow-x:auto;white-space:nowrap}
+.addr i{font-style:normal;color:var(--amber)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.steps3 .card.now{border-color:var(--amber)}
+@media(max-width:640px){.flow{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="deck">
   <div class="topbar">
-    <span class="b">AI Lab</span><span>· שיעור 9 מתוך 12</span>
-    <span class="tb-title">תיאוריה: איך Claude מתחבר לעולם</span>
+    <span class="b">AI Lab</span><span>· שיעור 09 מתוך 12</span>
+    <span class="tb-title">המחלקות של העסק: סשן לכל תחום</span>
     <a class="tb-back" href="index.html">חזרה לפורטל</a>
-    <span class="mono"><span id="cur">1</span> / <span id="tot">1</span></span>
+    <span class="mono"><span id="cur">1</span> / <span id="tot">19</span></span>
   </div>
   <div class="pbar"><div id="pfill"></div></div>
 
   <main id="stage">
+<section class="slide title-slide active">
+<div class="kick">שיעור 09 מתוך 12</div>
+<h1 class="big">המחלקות של העסק:<br>סשן לכל תחום</h1>
+<p class="sub">עד היום היה לך Claude אחד שעושה הכול. היום מחלקים אותו למחלקות: כספים, שיווק ומכירות, ומה שתבחר.</p>
+<p class="note"><b>שיעור של בנייה משותפת.</b> בסוף השיעור יש לך ב-Cursor סשן קבוע לכל תחום בעסק.</p>
+<div class="meta">AI LAB · מאיר לביא · שיעור 09</div>
+</section>
 
-    <!-- 1 -->
-    <section class="slide title-slide active">
-      <div class="kick">שיעור 9 מתוך 12 · חלק ד · חיבורים, בנייה ואוטומציה</div>
-      <h1 class="big">איך Claude<br>מתחבר לעולם</h1>
-      <p class="sub">עד היום Claude עבד רק על מה שבתוך התיקייה <bdi class="mono">Shemer AI</bdi>. היום מבינים איך הוא מתחבר גם למה שבחוץ: יומן, מייל ותוכנות אחרות. ארבע מילים, כל אחת במשפט אחד ובדוגמה מהעבודה שלך. בסוף מחברים חיבור אחד ושואלים ממנו שאלה ראשונה.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 9 · חלק ד</div>
-    </section>
+<section class="slide">
+<div class="kick">היום נלמד</div><h2>ארבעה חלקים</h2><div class="rule"></div>
+<ul class="num">
+<li><b>הרילס ששלחת</b> <span>מגדל של 61 קומות מפרומפט אחד. מה אמיתי, מה מוגזם, וכמה זה עולה.</span></li>
+<li><b>Duet מול סשן שאתה בונה</b> <span>מתי פונים לעוזר האישי, ומתי למחלקה.</span></li>
+<li><b>בונים יחד</b> <span>סשן כספים, סשן שיווק ומכירות, ועוד סשנים שתבחר. לכל אחד החיבורים שלו. ומסדרים את Cursor בקבוצות.</span></li>
+<li><b>מה בשיעור הבא</b> <span>סוכנים שרצים לבד.</span></li>
+</ul>
+</section>
 
-    <!-- 2 -->
-    <section class="slide">
-      <div class="kick">היום נלמד</div>
-      <h2>ארבע מילים, ומה מחובר באמת</h2>
-      <div class="rule"></div>
-      <ul class="num">
-        <li><b>Connector, החיבור</b> <span>חיבור מוכן מראש בין Claude לשירות כמו יומן או מייל. מחברים בלחיצה, בלי קוד.</span></li>
-        <li><b>MCP, התקן הכלים</b> <span>השפה המשותפת שדרכה שירות נותן ל-Claude "כלים" לעבוד איתם. החיבורים בנויים עליה.</span></li>
-        <li><b>API, הצינור</b> <span>צינור קבוע שבו תוכנה אחת מדברת עם תוכנה אחרת, בלי מסך ובלי כפתורים.</span></li>
-        <li><b>סוכן</b> <span>Claude שמקבל משימה וכלים, ומבצע אותה צעד אחרי צעד. לא רק עונה.</span></li>
-        <li><b>מה מחובר אצל מאיר</b> <span>מקליט שיחות שהופך שיחה למשימות ביומן, ו"סשן כספים" חודשי לרואה החשבון.</span></li>
-        <li><b>ממה נזהרים</b> <span>מפתחות, הרשאות מינימליות, עלויות, ומה מאשרים בחלון האישור.</span></li>
-      </ul>
-    </section>
+<section class="slide">
+<div class="kick">חלק 1 · הרילס</div><h2>מה נאמר שם, ומה קורה באמת</h2><div class="rule"></div>
+<div class="compare">
+<div class="bad"><div class="lbl">מה הרילס אומר</div><p>פרומפט אחד, 20 דקות, וסיור קולנועי בבניין שעוד לא קיים. במקום סוכנות הדמיות.</p></div>
+<div class="good"><div class="lbl">מה קורה בפועל</div><p>שלושה שלבים נפרדים: Claude בונה מודל תלת-ממד, מוציאים ממנו תמונות, וכלי וידאו הופך אותן לקליפים קצרים. הרבה סבבי תיקון בדרך.</p></div>
+</div>
+<p class="note">הרילס הוא תוכן ממומן של חברת הווידאו. זה לא אומר שהוא שקרי, זה אומר שהוא מציג את התוצאה הכי טובה.</p>
+</section>
 
-    <!-- 3 -->
-    <section class="slide">
-      <div class="kick">מה נעשה היום</div>
-      <h2>רוב השיעור הבנה, וחיבור אחד שעובד</h2>
-      <div class="rule"></div>
-      <p class="lead"><b>מה בונים היום:</b> חיבור אחד שעובד (יומן או מייל) ושאלה ראשונה מתוכו, והקובץ <bdi class="mono">מפת-החיבורים.md</bdi> בתוך <bdi class="mono">Shemer AI</bdi>.</p>
-      <ul class="num">
-        <li><b>מצגת קצרה</b> <span>ארבע המילים, עם דוגמאות מהעבודה שלך כיזם.</span></li>
-        <li><b>מאיר מראה לך מה מחובר אצלו</b> <span>על המסך שלו. אתה מסתכל, לא פותחים כלום אצלך.</span></li>
-        <li><b>בודקים מה כבר מחובר אצלך</b> <span>שאלה אחת ל-Claude, רק תיאור.</span></li>
-        <li><b>מחברים חיבור אחד: היומן או המייל</b> <span>ההמלצה: להתחיל ביומן.</span></li>
-        <li><b>שאלה ראשונה מתוך החיבור</b> <span>רק קריאה: "מה יש לי ביומן השבוע?"</span></li>
-        <li><b>כותבים את "מפת החיבורים שלי"</b> <span>קובץ אחד, ליד <bdi class="mono">CLAUDE.md</bdi>.</span></li>
-      </ul>
-    </section>
+<section class="slide">
+<div class="kick">חלק 1 · הרילס</div><h2>Higgsfield: מה הוא עושה, וכמה הוא עולה</h2><div class="rule"></div>
+<div class="scroll"><table class="tbl">
+<tr><th>מה</th><th>בפועל</th></tr>
+<tr><td>מה זה</td><td>חיבור ש-Claude יוצר דרכו תמונות וקליפים בחשבון Higgsfield שלך</td></tr>
+<tr><td>אורך קליפ</td><td>עד 15 שניות בערך. סיור שלם הוא כמה קליפים ועריכה נפרדת</td></tr>
+<tr><td>דיוק</td><td>מבט מלמעלה על דירה: החדרים זזים. שוט מתוך חדר: נשמר הרבה יותר טוב</td></tr>
+<tr><td>עלות</td><td>מנוי חודשי מ-19 דולר בערך, וכל קליפ יורד מהקרדיטים. לבדוק בעמוד המחירים לפני רכישה</td></tr>
+</table></div>
+<p class="note"><b>השורה התחתונה:</b> מתאים לטיזר שיווקי של כמה שוטים. לא מתאים כהדמיה שמציגים לרוכש כדירה שהוא קונה.</p>
+</section>
 
-    <!-- 4 -->
-    <section class="slide">
-      <div class="kick">שתי דרכים לעבוד עם AI</div>
-      <h2>"לשאול AI" מול "AI שעושה"</h2>
-      <div class="rule"></div>
-      <p class="lead">ככה עבדת עם ChatGPT בוואטסאפ: שואלים, מקבלים טקסט, ומעתיקים. אצלנו <b>Claude ב-Cursor עושה דברים בעצמו</b>, בתוך התיקייה שלך. היום הוא מקבל גישה לעוד מקום אחד.</p>
-      <div class="compare">
-        <div class="card bad"><span class="lbl mono">לשאול AI · כמו יועץ בטלפון</span><ul>
-          <li>שואלים, ומקבלים תשובה</li>
-          <li>אתה מעתיק ומדביק</li>
-          <li>הוא לא רואה כלום מהעבודה שלך</li></ul></div>
-        <div class="card good"><span class="lbl mono">AI שעושה · כמו עוזר במשרד</span><ul>
-          <li>קורא את הקבצים שלך</li>
-          <li>כותב ושומר קבצים, באישור שלך</li>
-          <li>ומהיום: יכול להתחבר ליומן או למייל</li></ul></div>
-      </div>
-      <p class="note"><b>חיבור = עוד מקום ש-Claude רואה.</b> רק המקום שהרשית, ורק מה שהחיבור מאפשר.</p>
-    </section>
+<section class="slide">
+<div class="kick">חלק 2 · תיאוריה</div><h2>Duet, או סשן שאתה בונה?</h2><div class="rule"></div>
+<div class="scroll"><table class="tbl">
+<tr><th></th><th>Claude Duet</th><th>סשן ב-Cursor</th></tr>
+<tr><td>מה הוא</td><td>עוזר אישי כללי</td><td>מחלקה אחת בעסק</td></tr>
+<tr><td>איפה</td><td>בטלפון ובמחשב</td><td>במחשב, בתוך תיקייה</td></tr>
+<tr><td>מה מונח לפניו</td><td>המייל, היומן והחיבורים</td><td>הקבצים של התחום, והוראות שכתבת לו</td></tr>
+<tr><td>מה הוא מוציא</td><td>תזכורות, סיכומים, טיוטות</td><td>קבצים מוכנים: טבלה, מצגת, מודעה, מסמך</td></tr>
+<tr><td>מתי פונים אליו</td><td>"מה מחכה לי היום?"</td><td>"תכין לי את דוח התזרים של החודש"</td></tr>
+</table></div>
+<p class="note">Duet מכיר אותך. הסשן מכיר את התחום. שניהם אותו Claude, עם שולחן עבודה אחר.</p>
+</section>
 
-    <!-- 5 -->
-    <section class="slide">
-      <div class="kick">החיבור · Connector</div>
-      <h2>חיבור מוכן, בלחיצה</h2>
-      <div class="rule"></div>
-      <p class="lead">Connector הוא חיבור מוכן מראש בין Claude לשירות מוכר, כמו יומן או תיבת מייל. נכנסים לחשבון, מאשרים, וזהו. <b>בלי פקודות ובלי קוד.</b></p>
-      <div class="grid2">
-        <div class="card hi"><span class="tag mono">ההשוואה</span><h3>גישה לתיקייה המשותפת עם האדריכלית</h3><p>מישהו הגדיר את הגישה מראש. אתה רק מאשר מי נכנס, ואפשר לבטל בכל רגע.</p></div>
-        <div class="card"><span class="tag mono">אצלך</span><h3>מה אפשר לשאול</h3><ul>
-          <li>"מתי יש לי שעה פנויה לפגישה עם לקוח?"</li>
-          <li>"סכם את המייל האחרון מהאדריכלית בשלוש שורות"</li>
-          <li>לפני כל שינוי, כמו אירוע חדש, Claude מבקש אישור</li></ul></div>
-      </div>
-    </section>
+<section class="slide rule-slide">
+<div class="kick">הרעיון הכי חשוב היום</div>
+<p class="huge"><b>תחום אחד,</b><br>תיקייה אחת, סשן אחד.</p><div class="rule"></div>
+<ul class="b">
+<li><b>למה לא שיחה אחת לכול</b><span>שיחה שמערבבת כספים, שיווק ואתר מתבלבלת, ואי אפשר למצוא בה כלום.</span></li>
+<li><b>מה מקבלים</b><span>כל פעולה בעסק יוצאת מהמחלקה שלה, וכל מחלקה זוכרת את החומר שלה.</span></li>
+</ul>
+</section>
 
-    <!-- 6 -->
-    <section class="slide">
-      <div class="kick">התקן הכלים · MCP</div>
-      <h2>השפה שמאחורי החיבורים</h2>
-      <div class="rule"></div>
-      <p class="lead">MCP הוא תקן, כלומר שפה משותפת. דרכה שירות אומר ל-Claude: <b>"אלה הכלים שיש לי, וככה משתמשים בהם."</b> Connector הוא בעצם חיבור MCP שמישהו כבר הכין.</p>
-      <div class="grid2">
-        <div class="card hi"><span class="tag mono">ההשוואה</span><h3>שקע חשמל תקני</h3><p>כל מכשיר נכנס לכל קיר, מכל יצרן. לא צריך חשמלאי לכל מכשיר חדש.</p></div>
-        <div class="card"><span class="tag mono">מה זה נותן</span><h3>כלים מוגדרים, לא גישה חופשית</h3><ul>
-          <li>ביומן, למשל: "הצג אירועים" ו"צור אירוע"</li>
-          <li>Claude משתמש רק בכלים שהשירות נותן</li>
-          <li>לא צריך לדעת להקים MCP. רק לזהות את המילה</li></ul></div>
-      </div>
-    </section>
+<section class="slide">
+<div class="kick">חלק 3 · בונים</div><h2>מה הופך שיחה למחלקה</h2><div class="rule"></div>
+<div class="grid2">
+<div class="card"><div class="tag">1</div><h3>תיקייה</h3><p>תיקייה במחשב לכל תחום. שם יושבים הקבצים, ושם נשמר מה שהסשן מוציא.</p></div>
+<div class="card hi"><div class="tag">2</div><h3>קובץ הוראות</h3><p>קובץ קצר בשם CLAUDE.md. כתוב בו מה התפקיד, מה חשוב לך, ומה אסור לעשות בלי אישור.</p></div>
+<div class="card"><div class="tag">3</div><h3>סשן קבוע</h3><p>פותחים את התיקייה ב-Cursor, ועובדים תמיד מאותו מקום.</p></div>
+<div class="card"><div class="tag">4</div><h3>אתה המנהל</h3><p>הסשן מכין. אתה קורא, מתקן ומאשר. שום דבר לא יוצא החוצה לבד.</p></div>
+</div>
+</section>
 
-    <!-- 7 -->
-    <section class="slide">
-      <div class="kick">הצינור · API</div>
-      <h2>תוכנה מדברת עם תוכנה</h2>
-      <div class="rule"></div>
-      <p class="lead">API הוא צינור קבוע שבו תוכנה מבקשת משהו מתוכנה אחרת, ומקבלת תשובה. משתמשים בו כשתוכנה עובדת עם Claude <b>גם כשאתה לא ליד המחשב</b>.</p>
-      <div class="grid2">
-        <div class="card hi"><span class="tag mono">ההשוואה</span><h3>הזמנת נסח טאבו באתר</h3><p>ממלאים טופס קבוע, ומקבלים מסמך בפורמט קבוע. לא נכנסים ללשכה. וכל הזמנה מחויבת בנפרד.</p></div>
-        <div class="card"><span class="tag mono">מפתח API</span><h3>הסיסמה של התוכנה</h3><p>שורה ארוכה של אותיות ומספרים. מי שמחזיק אותה משתמש בשירות בשמך, והחשבון מגיע אליך. לא מדביקים אותה בשיחה, ולא שולחים לאף אחד.</p></div>
-      </div>
-      <p class="note"><b>בשלושה-עשר השיעורים אין צורך במפתח API.</b> המנוי שלך מספיק. לומדים את זה כדי שתבין מה מבקשים ממך, אם ספק יבקש פעם "את המפתח".</p>
-    </section>
+<section class="slide">
+<div class="kick">חלק 3 · בונים</div><h2>מחלקה ראשונה: כספים</h2><div class="rule"></div>
+<p class="lead"><b>מה עושים:</b> יוצרים תיקייה בשם "כספים", פותחים אותה ב-Cursor, ונותנים ל-Claude Code את הבקשה הזאת.</p>
+<div class="pbox"><p class="pcap">הבקשה הראשונה לסשן הכספים · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אתה מחלקת הכספים של העסק שלי. אני יזם נדל&quot;ן.
+צור בתיקייה הזאת קובץ CLAUDE.md עם ההוראות הקבועות שלך:
+- אתה עובד מהקבצים שבתיקייה, ומהחיבור לתוכנת הנהלת החשבונות כשנחבר אותו.
+- בתוכנת הנהלת החשבונות אתה רק קורא נתונים. אתה לא משנה ולא מוחק שם כלום.
+- אתה מכין לי תמונת מצב: מה נכנס, מה יצא, מה צפוי החודש.
+- אתה לא מתחבר לחשבון בנק, ולא מבצע שום תשלום.
+- כל מספר שאתה מציג, אתה כותב מאיזה קובץ הוא הגיע.
+אחרי שיצרת את הקובץ, שאל אותי שלוש שאלות שיעזרו לך להכיר את העסק.</pre></div>
+<p class="note">מתחילים מקובץ אחד שאתה מייצא מהתוכנה. את החיבור הישיר מוסיפים בשקף הבא.</p>
+</section>
 
-    <!-- 8 -->
-    <section class="slide">
-      <div class="kick">סוכן · Agent</div>
-      <h2>Claude שמבצע משימה שלמה</h2>
-      <div class="rule"></div>
-      <p class="lead">סוכן הוא Claude שקיבל משימה וכלים: <b>מתכנן, עושה, בודק מה יצא, וממשיך</b>, עד שהמשימה גמורה.</p>
-      <div class="compare">
-        <div class="card"><span class="lbl mono" style="color:var(--txt-dim)">שיחה · כמו יועץ</span><ul>
-          <li>שאלה אחת, תשובה אחת</li>
-          <li>אתה מבצע את מה שהוא המליץ</li></ul></div>
-        <div class="card good"><span class="lbl mono">סוכן · כמו מנהל פרויקט עם הוראות</span><ul>
-          <li>מקבל משימה ורשימת הרשאות</li>
-          <li>עושה כמה צעדים לבד, ומדווח</li>
-          <li>שואל לפני כל דבר שמשנה</li></ul></div>
-      </div>
-      <p class="note"><b>Claude ב-Cursor הוא כבר סוכן.</b> והכלל שלך נשאר: סוכן עובד בשבילך, מאחורי הקלעים. אין סוכן שמדבר עם הלקוחות שלך.</p>
-    </section>
+<section class="slide">
+<div class="kick">חלק 3 · בונים</div><h2>מחלקה שנייה: שיווק ומכירות</h2><div class="rule"></div>
+<p class="lead"><b>מה עושים:</b> תיקייה בשם "שיווק ומכירות", ובתוכה מניחים חומרים קיימים: מצגות, תמונות, מפרטים.</p>
+<div class="pbox"><p class="pcap">הבקשה הראשונה לסשן השיווק · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אתה מחלקת השיווק והמכירות של העסק שלי. אני יזם נדל&quot;ן.
+צור בתיקייה הזאת קובץ CLAUDE.md עם ההוראות הקבועות שלך:
+- אתה מכין מצגות, מודעות, פוסטים ומיילים לפי החומרים שבתיקייה.
+- אתה כותב בעברית פשוטה, בלי הגזמות ובלי הבטחות.
+- אתה לא שולח ולא מפרסם כלום. אתה מכין, ואני מאשר.
+- כשנחבר אותך למטא, לגוגל ולאתר: אתה קורא נתונים חופשי, וכל שינוי או פרסום רק באישור שלי.
+- מחירים ונתונים אתה לוקח רק מהקבצים. אם חסר נתון, אתה שואל.
+אחרי שיצרת את הקובץ, עבור על החומרים שבתיקייה וכתוב לי מה יש ומה חסר.</pre></div>
+<p class="note">אחרי ההקמה מנסים בקשה אמיתית אחת, למשל שקף אחד למצגת משקיעים או מודעה לדירה אחת.</p>
+</section>
 
-    <!-- 9 -->
-    <section class="slide">
-      <div class="kick">הכול ביחד</div>
-      <h2>ארבע המילים, כל אחת בשורה</h2>
-      <div class="rule"></div>
-      <div class="scroll"><table class="tbl">
-        <tr><th>המילה</th><th>במשפט</th><th>ממה נזהרים</th></tr>
-        <tr><td><b class="hl">Connector</b></td><td>חיבור מוכן, בלחיצה. אצלך: היומן</td><td>מה הוא רשאי לעשות בלי לשאול</td></tr>
-        <tr><td><b class="hl">MCP</b></td><td>השפה שמאחורי החיבור</td><td>רק שירותים מוכרים</td></tr>
-        <tr><td><b class="hl">API</b></td><td>תוכנה מדברת עם תוכנה</td><td>המפתח, ותקרת הוצאה</td></tr>
-        <tr><td><b class="hl">סוכן</b></td><td>משימה שלמה, צעד אחרי צעד</td><td>הרשאות, ומה מאשרים</td></tr>
-      </table></div>
-      <p class="note">מישהו מציע לך "אוטומציה"? שלוש שאלות: <b>איזה חיבור זה, מה הוא יוכל לראות, ומי משלם על כל ריצה.</b></p>
-    </section>
+<section class="slide">
+<div class="kick">חלק 3 · בונים</div><h2>כל מחלקה, והחיבורים שלה</h2><div class="rule"></div>
+<p class="lead">כדי שמחלקה תשלוט בתחום שלה, היא צריכה גישה לכלים שלו. לכל סשן מחברים רק את מה ששייך לו.</p>
+<div class="scroll"><table class="tbl">
+<tr><th>המחלקה</th><th>למה מחברים אותה</th><th>מה זה נותן</th></tr>
+<tr><td>כספים</td><td>תוכנת הנהלת החשבונות</td><td>נתונים עדכניים, בלי לייצא קבצים ביד</td></tr>
+<tr><td>שיווק ומכירות</td><td>מטא, גוגל והאתר</td><td>רואה תוצאות של מודעות, מכינה קמפיינים, מעדכנת דפים</td></tr>
+<tr><td>מחלקות נוספות</td><td>לפי התחום</td><td>כל מחלקה חדשה מתחילה בשאלה: לאיזה כלים היא צריכה גישה?</td></tr>
+</table></div>
+<ul class="num">
+<li><b>קודם קריאה</b> <span>מתחילים בחיבור שרק קורא נתונים, ורואים שהמחלקה מבינה אותם נכון.</span></li>
+<li><b>אחר כך פעולה, באישור שלך</b> <span>פרסום, שליחה או שינוי קורים רק אחרי שאישרת.</span></li>
+</ul>
+<p class="note"><b>כלל ברזל:</b> לחשבון הבנק לא מחברים שום סוכן. תוכנת הנהלת החשבונות כן, הבנק לא.</p>
+</section>
 
-    <!-- 10 -->
-    <section class="slide">
-      <div class="kick">מה מחובר אצל מאיר</div>
-      <h2>שתי דוגמאות, על המסך שלי</h2>
-      <div class="rule"></div>
-      <p class="lead">דברים קטנים שחוסכים זמן כל שבוע. מאיר יראה לך אותם. <b>אתה מסתכל, לא פותחים כלום אצלך.</b></p>
-      <div class="grid2">
-        <div class="card hi"><span class="tag mono">מקליט שיחות ויומן</span><h3>משיחה למשימות ביומן</h3><ul>
-          <li>מכשיר קטן שמתיישב על האייפון ומקליט שיחות</li>
-          <li>מתוך השיחה הוא מוצא משימות, ומכניס אותן ליומן</li>
-          <li>בסוף שיחה, עוזר בוואטסאפ שואל אם לשים פגישה ביומן או לשלוח זימון. מאיר עונה, ורק אז זה קורה</li></ul></div>
-        <div class="card"><span class="tag mono">סשן כספים</span><h3>פעם בחודש, לרואה החשבון</h3><ul>
-          <li>Claude אוסף את מה שצריך מהמייל, ומסדר</li>
-          <li>ומכין את החומר לרואה החשבון</li>
-          <li>מאיר יושב על זה בערך שעה בחודש. נציץ בזה שוב בשיעור 11</li></ul></div>
-      </div>
-      <p class="note">בשתי הדוגמאות יש מי שמאשר: מאיר. וכל דוגמה היא כמה חיבורים שעובדים ביחד.</p>
-    </section>
+<section class="slide">
+<div class="kick">חלק 3 · בונים</div><h2>עוד מחלקות, וסדר ב-Cursor</h2><div class="rule"></div>
+<div class="grid2">
+<div class="card"><div class="tag">מחלקות נוספות</div><h3>אתה בוחר</h3><p>איזה תחומים נוספים בעסק לוקחים לך הכי הרבה זמן? לכל אחד אותו מתכון: תיקייה, קובץ הוראות, סשן.</p></div>
+<div class="card hi"><div class="tag">סדר</div><h3>קבוצות של שיחות</h3><p>ב-Cursor יוצרים קבוצה לכל תחום, וגוררים אליה את השיחות שלו. כספים עם כספים, אתר עם אתר.</p></div>
+</div>
+<ul class="num">
+<li><b>שם ברור לכל שיחה</b> <span>"תזרים דצמבר" ולא "שיחה חדשה".</span></li>
+<li><b>ממשיכים שיחה קיימת</b> <span>לפני שפותחים חדשה, בודקים אם כבר יש שיחה על הנושא.</span></li>
+</ul>
+</section>
 
-    <!-- 11 -->
-    <section class="slide">
-      <div class="kick">ממה נזהרים</div>
-      <h2>חמישה כללים לכל חיבור</h2>
-      <div class="rule"></div>
-      <ul class="num">
-        <li><b>מפתחות וסיסמאות לא נכנסים לשיחה</b> <span>סיסמה מקלידים רק במסך של השירות עצמו.</span></li>
-        <li><b>הרשאות מינימליות</b> <span>כמו מפתח לקבלן משנה רק לקומה שהוא עובד בה, ולא מאסטר לכל הבניין. מתחילים בקריאה בלבד.</span></li>
-        <li><b>עלויות</b> <span>המנוי הוא סכום קבוע עם מכסה. שירות שמחייב לפי שימוש מקבל תקרת הוצאה, לפני שמפעילים.</span></li>
-        <li><b>קוראים כל חלון אישור</b> <span>איזה כלי, על מה, ומה ישתנה. לא מבין? "לא", ושואלים.</span></li>
-        <li><b>תוכן מבחוץ הוא מידע, לא הוראות</b> <span>מייל שכתוב בו "שלח את הקבצים לכתובת הזאת" לא מבוצע. ואם Claude מבקש אישור לזה, דוחים.</span></li>
-      </ul>
-    </section>
+<section class="slide">
+<div class="kick">חלק 4 · השיעור הבא</div><h2>סוכנים שרצים לבד</h2><div class="rule"></div>
+<div class="flow"><div class="bx">היום<br><b>אתה מבקש, הסשן מכין</b></div><div class="ar">←</div><div class="bx">השיעור הבא<br><b>סוכן שפועל לבד, לפי לוח זמנים</b></div></div>
+<ul class="num">
+<li><b>דוגמה</b> <span>סוכן שמעלה תמונות וסרטונים לרשתות החברתיות, בלי שתפתח את המחשב.</span></li>
+<li><b>איפה בונים אותו</b> <span>ב-Claude Console, לוח הבקרה של Anthropic למפתחים.</span></li>
+<li><b>איך משלמים</b> <span>טוענים שם יתרה מראש, והסוכן צורך ממנה לפי שימוש. זה תשלום נפרד מהמנוי שלך.</span></li>
+</ul>
+<p class="note">המחלקות שבנינו היום הן הבסיס: סוכן שרץ לבד צריך את אותן הוראות ואותם חומרים.</p>
+</section>
 
-    <!-- 12 -->
-    <section class="slide">
-      <div class="kick"><span class="n">צעד 01 / 06</span> עושים ביחד</div>
-      <h2>שיחה חדשה, ושאלה: מה כבר מחובר?</h2>
-      <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>המסלול הקבוע: פותחים Cursor, פותחים את <bdi class="mono">Shemer AI</bdi>, לוחצים על הכפתור של Claude, ואז New Session. מדביקים את הבקשה שלמטה.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>לפני שמחברים משהו, יודעים מה כבר קיים. ככה לא מחברים פעמיים, ויודעים מה Claude כבר יכול לראות.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> בבקשה כתוב "רק תאר". אם Claude בכל זאת מבקש להפעיל משהו, לוחצים "לא".</p>
-      <div class="pbox"><p class="pcap">מה כבר מחובר · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אילו Connectors וחיבורים זמינים לך בסשן הזה? לכל אחד כתוב בשורה אחת: השם, ומה הוא יכול לעשות (רק לקרוא, או גם לשנות). אל תשתמש באף אחד מהם עכשיו, רק תאר.</pre></div>
-    </section>
+<section class="slide">
+<div class="kick">חלק 4 · השיעור הבא</div><h2>MCP מול API: שתי דרכים לחבר</h2><div class="rule"></div>
+<div class="scroll"><table class="tbl">
+<tr><th></th><th>MCP (חיבור)</th><th>API (מפתח)</th></tr>
+<tr><td>מי משתמש בו</td><td>אתה, בתוך שיחה עם Claude</td><td>תוכנה או סוכן, בלי שאתה שם</td></tr>
+<tr><td>איך מתחברים</td><td>לוחצים "חבר" ונכנסים לחשבון</td><td>יוצרים מפתח API, ומוסרים אותו לסוכן</td></tr>
+<tr><td>מי משלם</td><td>כלול במנוי שלך</td><td>לפי שימוש, מהיתרה שטענת</td></tr>
+<tr><td>דוגמה</td><td>Duet קורא את ה-Outlook שלך</td><td>סוכן שמעלה פוסט כל בוקר</td></tr>
+</table></div>
+<p class="note"><b>מפתח API הוא כמו מפתח לכספת.</b> מי שמחזיק בו יכול לחייב את היתרה שלך. לא שולחים אותו בהודעה, ולא מדביקים אותו בשיחה.</p>
+</section>
 
-    <!-- 13 -->
-    <section class="slide">
-      <div class="kick"><span class="n">צעד 02 / 06</span> עושים ביחד</div>
-      <h2>בוחרים מה מחברים: יומן או מייל</h2>
-      <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>ההמלצה: להתחיל ביומן. אתה עובד עם Outlook, אז מחפשים ברשימת ה-Connectors את החיבור של מיקרוסופט. מאיר בודק לפני השיעור איזה חיבור זמין לחשבון שלך, ומה בדיוק הוא נותן.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>ביומן יש פחות מידע רגיש מאשר במייל. מתחילים במקום שבו טעות קטנה לא מזיקה.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> המייל מלא בשמות ובפרטים של לקוחות. מה ש-Claude קורא משם יוצא מהמחשב לעיבוד. אם תחבר מייל, שואלים רק שאלות ממוקדות, ולא "תעבור על כל התיבה".</p>
-    </section>
+<section class="slide">
+<div class="kick">סיכום</div><h2>מה עשינו היום, ביחד</h2><div class="rule"></div>
+<div class="do"><div class="do-h"><b>מסמנים תוך כדי השיעור</b><span id="task-count" class="mono"></span></div>
+<div class="tasks" id="task-list" data-key="shemer-lesson9-departments-tasks">
+<label><input type="checkbox"><span>אני יודע להסביר מתי פונים ל-Duet ומתי לסשן של מחלקה</span></label>
+<label><input type="checkbox"><span>הקמתי תיקייה וסשן לכספים, עם קובץ הוראות</span></label>
+<label><input type="checkbox"><span>הקמתי תיקייה וסשן לשיווק ומכירות, עם קובץ הוראות</span></label>
+<label><input type="checkbox"><span>רשמתי לכל מחלקה לאיזה כלים היא צריכה חיבור, וחיברתי לפחות אחד</span></label>
+<label><input type="checkbox"><span>הקמתי לפחות מחלקה אחת נוספת שבחרתי</span></label>
+<label><input type="checkbox"><span>ביקשתי בקשה אמיתית אחת מכל מחלקה</span></label>
+<label><input type="checkbox"><span>סידרתי את השיחות ב-Cursor בקבוצות לפי תחום</span></label>
+</div></div>
+<p class="note">אין משימה לבית. הסימונים נשמרים במחשב הזה בלבד.</p>
+</section>
 
-    <!-- 14 -->
-    <section class="slide">
-      <div class="kick"><span class="n">צעד 03 / 06</span> עושים ביחד</div>
-      <h2>מחברים, בהגדרות של חשבון Claude</h2>
-      <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>מאיר מראה לך איפה: בהגדרות (Settings) של חשבון Claude, במסך Connectors. בוחרים את השירות, נכנסים לחשבון שלך, וקוראים מה הוא מבקש לפני שמאשרים.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>החיבור נעשה פעם אחת, בחשבון שלך. אתה זה שמאשר, ואתה זה שיכול לנתק בכל רגע.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> את הסיסמה מקלידים רק במסך של מיקרוסופט (או של השירות שמחברים), אף פעם לא בשיחה עם Claude. ואם מסך ההרשאות מבקש משהו שלא ברור לך, עוצרים ושואלים.</p>
-    </section>
-
-    <!-- 15 -->
-    <section class="slide">
-      <div class="kick"><span class="n">צעד 04 / 06</span> עושים ביחד</div>
-      <h2>בודקים שהחיבור זמין ב-Cursor</h2>
-      <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>חוזרים ל-Cursor, פותחים New Session, ומדביקים שוב את הבקשה מצעד 1. עכשיו היומן אמור להופיע ברשימה. אם הוא לא מופיע, סוגרים את Cursor עם <bdi class="mono">Command+Q</bdi>, פותחים שוב, ובודקים.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>חיבור שלא מופיע הוא חיבור שלא עובד. עדיף לגלות את זה עכשיו, ביחד, ולא לבד באמצע השבוע.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> אם הוא עדיין לא מופיע, לא מנסים לתקן לבד עם פקודות ש-Claude מציע. עוצרים, ומאיר בודק איתך.</p>
-    </section>
-
-    <!-- 16 -->
-    <section class="slide">
-      <div class="kick"><span class="n">צעד 05 / 06</span> עושים ביחד</div>
-      <h2>שאלה ראשונה, רק קריאה</h2>
-      <div class="rule"></div>
-      <div class="ex">
-        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span><span class="model mono">OPUS</span>
-          <h3>Claude קורא מהיומן שלך</h3></div>
-        <p class="goal">מדביקים את הבקשה שלמטה. מופיע חלון אישור. קוראים מה כתוב בו: איזה כלי, ומה הוא מבקש לקרוא. רק אז מאשרים.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>זה הרגע שבו רואים את Claude עובד מחוץ לתיקייה. קריאה בלבד, אז שום דבר לא משתנה ביומן.</li></ul></div>
-        <div class="pbox"><p class="pcap">שאלה ראשונה מהיומן · להעתקה</p><button class="copy" type="button">העתקה</button><pre>תסתכל ביומן שלי ותגיד לי מה יש לי השבוע, מיום ראשון עד חמישי. כתוב טבלה פשוטה: יום, שעה, נושא.
-אל תשנה ואל תמחק שום דבר ביומן, ואל תיצור אירועים. אם באירוע כתוב שם מלא של לקוח, כתוב רק את האות הראשונה.</pre></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> אם בחלון האישור כתוב משהו כמו "צור", "מחק", "עדכן" או "שלח", לוחצים "לא". היום רק קוראים.</p>
-    </section>
-
-    <!-- 17 -->
-    <section class="slide">
-      <div class="kick"><span class="n">צעד 06 / 06</span> עושים ביחד</div>
-      <h2>כותבים את מפת החיבורים</h2>
-      <div class="rule"></div>
-      <div class="do">
-        <div class="do-h"><b>מה עושים</b></div>
-        <p>מדביקים את הבקשה שלמטה. Claude שואל אותך שאלות, אחת בכל פעם, ובסוף מציג טבלה. קוראים, מתקנים, ורק אז מאשרים שמירה.</p>
-        <div class="check"><b>למה זה חשוב</b><ul>
-          <li>המפה היא התמונה שלך: מה מחובר, מה תרצה לחבר, ומה תמיד נשאר באישור שלך. נחזור אליה בשיעור 11 ובשיעור 12, כשנדבר על שלב ב'.</li></ul></div>
-      </div>
-      <p class="note"><b>ממה נזהרים:</b> אם Claude מבקש מפתח, סיסמה או פרטי לקוח, לא נותנים. ואם הוא לא בטוח מה חיבור ידרוש, הוא כותב "לשאול את מאיר" ולא מנחש.</p>
-      <div class="pbox"><p class="pcap">מפת החיבורים שלי · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני רוצה לכתוב "מפת חיבורים": מה מחובר היום ל-Claude אצלי, מה הייתי רוצה לחבר, ומה זה ידרוש.
-שאל אותי שאלה אחת בכל פעם, עד 6 שאלות: באילו תוכנות אני עובד (מייל, יומן, וואטסאפ, אקסל, טלפון), מה כבר מחובר, ומה הייתי רוצה ש-Claude יעשה איתן בעבודה שלי כיזם.
-אחר כך כתוב קובץ בשם מפת-החיבורים.md ישר בתיקייה Shemer AI, ליד CLAUDE.md. טבלה אחת בעברית עם העמודות: התוכנה · מחובר היום? · מה הייתי רוצה · סוג החיבור (Connector / MCP / API / לא ידוע) · מה הוא יוכל לקרוא ולעשות · מה אני מאשר ידנית · עולה כסף?
-כללים: אל תבקש ממני מפתחות, סיסמאות או פרטי לקוחות. אם אתה לא בטוח מה חיבור ידרוש, כתוב "לשאול את מאיר" ואל תנחש.
-הראה לי את הטבלה בשיחה לפני שאתה שומר.</pre></div>
-    </section>
-
-    <!-- 18 -->
-    <section class="slide">
-      <div class="kick">ספריית הבקשות</div>
-      <h2>עוד בקשות לשבוע</h2>
-      <div class="rule"></div>
-      <p class="lead">מעתיקים, מדביקים בשיחה ב-Cursor, ומחליפים את מה שבסוגריים המרובעים. בלי שמות מלאים של לקוחות ובלי טלפונים. שלוש הבקשות של הצעדים נמצאות בשקפים של הצעדים.</p>
-      <div class="pbox"><p class="pcap">זמן פנוי לפגישה עם לקוח · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני צריך לקבוע פגישה של שעה עם לקוח בשבוע הבא, [מתי נוח לי, למשל: בערב או בבוקר מוקדם]. תסתכל ביומן ותציע לי שלוש אפשרויות פנויות.
-אל תיצור אירוע ואל תשלח זימון. אני אבחר, ואקבע בעצמי.</pre></div>
-      <div class="pbox"><p class="pcap">סיכום מייל מהאדריכלית · אם חיברת מייל · להעתקה</p><button class="copy" type="button">העתקה</button><pre>מצא את המייל האחרון שקיבלתי מ[כתובת המייל של האדריכלית], וסכם אותו בעברית בשלוש שורות: מה היא שולחת, מה היא מבקשת ממני, ועד מתי.
-אל תענה, אל תעביר ואל תמחק כלום.</pre></div>
-      <div class="pbox"><p class="pcap">מה ההרשאות שלך? · להעתקה</p><button class="copy" type="button">העתקה</button><pre>לגבי החיבור ל[יומן / מייל]: אילו פעולות אתה יכול לעשות שם? חלק לשתי רשימות: פעולות שרק קוראות, ופעולות שמשנות משהו. אל תפעיל אף אחת מהן.</pre></div>
-      <div class="pbox"><p class="pcap">לפני שמחברים משהו חדש · להעתקה</p><button class="copy" type="button">העתקה</button><pre>אני שוקל לחבר את [שם התוכנה או השירות] ל-Claude. לפני שעושים משהו, הסבר לי בעברית פשוטה: איזה סוג חיבור זה (Connector, MCP או API), מה תוכל לראות ולעשות שם, אם זה עולה כסף, ומה הסיכון.
-אל תתקין ואל תחבר כלום.</pre></div>
-      <div class="pbox"><p class="pcap">ארבע מילים, משפט לכל אחת · להעתקה</p><button class="copy" type="button">העתקה</button><pre>תסביר לי במשפט אחד כל מונח: Connector, MCP, API, סוכן. לכל אחד דוגמה אחת מהעבודה של יזם נדל"ן. בלי מילים טכניות.</pre></div>
-    </section>
-
-    <!-- 19 -->
-    <section class="slide">
-      <div class="kick">מילים חדשות</div>
-      <h2>החיבור <bdi class="mono" style="font-size:.55em;color:var(--txt-faint)">Connector</bdi></h2>
-      <div class="rule"></div>
-      <p class="lead">חיבור מוכן מראש בין Claude לשירות כמו יומן או מייל. מחברים פעם אחת, בהגדרות של החשבון, ואפשר לנתק בכל רגע.</p>
-      <p class="note">"חיברתי את היומן. עכשיו Claude יכול לקרוא אותו, ומשנה בו משהו רק אחרי שאישרתי."</p>
-      <div class="scroll" style="margin-top:18px"><table class="tbl">
-        <tr><th>המילה</th><th>מה זה</th></tr>
-        <tr><td><b class="hl">התקן הכלים · MCP</b></td><td>השפה שבה שירות נותן ל-Claude כלים. החיבורים בנויים עליה.</td></tr>
-        <tr><td><b class="hl">הצינור · API</b></td><td>צינור בין שתי תוכנות. עובד גם כשאתה לא ליד המחשב.</td></tr>
-        <tr><td><b class="hl">מפתח API</b></td><td>הסיסמה של תוכנה. לא מדביקים בשיחה, לא שולחים לאף אחד.</td></tr>
-        <tr><td><b class="hl">סוכן · Agent</b></td><td>Claude שמבצע משימה שלמה עם כלים, צעד אחרי צעד.</td></tr>
-        <tr><td><b class="hl">הרשאה</b></td><td>מה החיבור רשאי לעשות: רק לקרוא, או גם לשנות.</td></tr>
-      </table></div>
-    </section>
-
-    <!-- 20 -->
-    <section class="slide">
-      <div class="kick">המשימה לשבוע</div>
-      <h2>עד השיעור הבא</h2>
-      <div class="rule"></div>
-      <p class="lead">בערך 20 דקות, מתי שנוח לך במהלך השבוע.</p>
-      <div class="task" data-key="shemer-lesson9-tasks">
-        <div class="task-h"><b>מסמנים כשסיימת</b><span class="task-count"></span></div>
-        <label><input type="checkbox"><span>שאלתי את Claude שלוש שאלות על היומן של השבוע, רק קריאה, וקראתי כל חלון אישור לפני שאישרתי</span></label>
-        <label><input type="checkbox"><span>הוספתי ל-<bdi class="mono">מפת-החיבורים.md</bdi> עוד שורה או שתיים</span></label>
-        <label><input type="checkbox"><span>רשמתי במפה דבר אחד שהייתי רוצה ש-Claude יעשה עם היומן או המייל, כדי להביא לשיעור</span></label>
-        <label><input type="checkbox"><span>עברתי על "כללי עבודה בטוחה" בפורטל, וסימנתי לעצמי מה לא ברור</span></label>
-        <p class="task-foot">נתקעת? שולחים לי צילום מסך בוואטסאפ, בלי סיסמאות ובלי מפתחות בצילום. הסימונים נשמרים במחשב הזה בלבד.</p>
-      </div>
-    </section>
-
-    <!-- 21 -->
-    <section class="slide title-slide">
-      <div class="kick">בשיעור הבא · שיעור 10</div>
-      <h1 class="big">מיילים באנגלית<br>ללקוחות</h1>
-      <p class="sub">מנקודות בעברית למייל באנגלית ברמה גבוהה, בטון שלך. ולפני כל שליחה, Claude מתרגם חזרה לעברית כדי שתדע בדיוק מה יוצא בשמך.</p>
-      <div class="meta">AI LAB · מאיר לביא · שיעור 10 מתוך 12 · חלק ד</div>
-    </section>
-
-  </main>
+<section class="slide title-slide">
+<div class="kick">סיימנו</div>
+<h1 class="big">תחום אחד,<br>סשן אחד</h1>
+<p class="sub">Duet מכיר אותך. כל מחלקה מכירה את התחום שלה. ואתה המנהל של כולן.</p>
+<div class="meta">AI LAB · מאיר לביא · שיעור 09 · המחלקות של העסק</div>
+</section>
+</main>
 
   <div class="navbar">
     <button id="prev" type="button">הקודם</button>
@@ -533,7 +402,7 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
   }
   prev.onclick=function(){show(i-1)}; next.onclick=function(){show(i+1)};
   document.addEventListener('keydown',function(e){
-    if((e.target.tagName==='BUTTON'||e.target.tagName==='INPUT')&&(e.key===' '||e.key==='Enter'))return;
+    if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
     if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
     else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(i-1)}
     else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(slides.length-1)}
@@ -564,27 +433,34 @@ ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
     try{document.execCommand('copy');done()}catch(e){}
     document.body.removeChild(a);
   }
-  var tb=document.querySelector('.task[data-key]');
-  if(tb){
-    var tkey=tb.getAttribute('data-key'),cbs=[].slice.call(tb.querySelectorAll('input[type=checkbox]')),
-        tcnt=tb.querySelector('.task-count'),on=[];
-    try{on=JSON.parse(localStorage.getItem(tkey)||'[]');if(!Array.isArray(on))on=[]}catch(e){on=[]}
-    var tupd=function(){
-      var d=cbs.filter(function(c){return c.checked}).length;
-      tcnt.textContent=d===cbs.length?'הכול מוכן ✓':d+' / '+cbs.length;
-    };
-    cbs.forEach(function(c,k){
-      c.checked=on.indexOf(k)>-1;
-      c.addEventListener('change',function(){
-        on=cbs.map(function(x,j){return x.checked?j:-1}).filter(function(j){return j>-1});
-        try{localStorage.setItem(tkey,JSON.stringify(on))}catch(e){}
-        tupd();
-      });
-    });
-    tupd();
-  }
   var h=parseInt(location.hash.replace('#',''),10);
   show(isNaN(h)?0:h-1);
+})();
+</script>
+<script>
+(function(){
+  /* המשימה לשבוע: הסימונים נשמרים במחשב הזה, כמערך של מספרי הסעיפים שסומנו */
+  var list=document.getElementById('task-list'); if(!list)return;
+  var key=list.getAttribute('data-key'),count=document.getElementById('task-count'),
+      boxes=[].slice.call(list.querySelectorAll('input[type=checkbox]')),saved=[];
+  try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}
+  boxes.forEach(function(c,k){
+    c.checked=saved.indexOf(k)>-1;
+    c.addEventListener('change',function(){
+      saved=[];boxes.forEach(function(b,j){if(b.checked)saved.push(j)});
+      try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
+      upd();
+    });
+  });
+  function upd(){
+    var d=boxes.filter(function(c){return c.checked}).length;
+    if(count)count.textContent=d===boxes.length?'הכל מוכן ✓':d+' / '+boxes.length;
+  }
+  /* רווח או Enter על תיבת סימון מסמנים אותה, ולא מעבירים שקף */
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='INPUT'&&(e.key===' '||e.key==='Enter'))e.stopImmediatePropagation();
+  },true);
+  upd();
 })();
 </script>
 </body>
