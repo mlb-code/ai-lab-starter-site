@@ -148,12 +148,12 @@ footer{
   <section class="welcome">
     <div class="kicker mono">לצפייה חוזרת</div>
     <h1>הקלטות השיעורים</h1>
-    <p>כל שיעור בזום מוקלט ועולה לכאן אחרי השיעור. ההקלטות פרטיות: רק מי שיש לו את הקישור הזה רואה אותן. אפשר לצפות גם בטלפון, ולעצור כמה פעמים שצריך.</p>
+    <p>השיעורים בזום מוקלטים, וההקלטה עולה לכאן אחרי השיעור. ההקלטות פרטיות: רק מי שיש לו את הקישור הזה רואה אותן. אפשר לצפות גם בטלפון, ולעצור כמה פעמים שצריך.</p>
   </section>
   <section style="padding-top:8px">
     <div class="empty" id="empty" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 14.5v-9l7 4.5-7 4.5z"/></svg>
-      <div><b>עוד אין הקלטות, וזה בסדר</b><p>ההקלטה הראשונה תופיע כאן אחרי מפגש 0, שיעור הפתיחה. עד אז, מה שעושים בו כתוב ב<a href="lesson-0.html">דף המפגש</a>.</p></div>
+      <div><b>עוד אין כאן הקלטה לצפייה</b><p>הקלטה של שיעור עולה לכאן זמן קצר אחרי השיעור. עד אז, המצגות של השיעורים נמצאות ב<a href="index.html">פורטל</a>.</p></div>
     </div>
     <div class="rec-list" id="recs"></div>
   </section>
@@ -165,14 +165,17 @@ footer{
 <script src="recordings.js"></script>
 <script>
 const TITLES = [
-  "מפגש 0: מי נגד מי, ומה זה Claude",
-  "מדברים עם Claude",
-  "לקרוא ולהבין מסמכים ותוכניות",
-  "לכתוב מיילים ומסמכים",
-  "מצגת, עוזר קבוע, ומה הלאה",
+  "התקנות, ומה מתחבר למה",
+  "מי נגד מי, ומה זה Claude",
+  "מאקסל למערכת קטנה",
+  "ממשיכים לבנות",
 ];
-/* תאריך השיעור שהוקלט, לא חובה: { 1:"01.01.2027" } */
-const REC_DATES = {};
+/* תאריך של שיעור שכבר התקיים. שיעור עם תאריך ובלי מזהה יוטיוב מוצג כ"ההקלטה בהעלאה". */
+const REC_DATES = { 0:"שני 21.12", 1:"שני 28.12" };
+/* שיעור בלי הקלטה: שורת הסבר במקום סרטון. */
+const NOTES = {
+  0: 'השיעור הזה לא הוקלט במלואו, ולכן אין לו הקלטה. מה שעשינו בו מסוכם ב<a href="lesson-0.html">סיכום שיעור 0</a>.'
+};
 (function(){
   const box = document.getElementById("recs");
   const pad = n => String(n).padStart(2,"0");
@@ -180,11 +183,11 @@ const REC_DATES = {};
   const any = Object.keys(REC).some(k => REC[k]);
   document.getElementById("empty").hidden = any;
   TITLES.forEach((t,i)=>{
-    const n=i, id=REC[n];
+    const n=i, id=NOTES[n] ? "" : REC[n];
     const d=document.createElement("div"); d.id="l"+n; d.className="rec"+(id?" has":"");
-    const waitText = (REC_DATES[n] ? "ההקלטה בהעלאה, תופיע כאן בקרוב" : "עוד לא התקיים");
-    d.innerHTML = `<div class="rec-h"><span class="un">${n === 0 ? "מפגש" : "שיעור"} ${pad(n)}</span><b>${t}</b>${REC_DATES[n]?`<span class="um">${REC_DATES[n]}</span>`:""}</div>` +
-      (id ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&hl=he" title="${n === 0 ? "מפגש" : "שיעור"} ${n}" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+    const waitText = NOTES[n] || (REC_DATES[n] ? "ההקלטה בהעלאה, תופיע כאן בקרוב" : "עוד לא התקיים");
+    d.innerHTML = `<div class="rec-h"><span class="un">שיעור ${pad(n)}</span><b>${t}</b>${REC_DATES[n]?`<span class="um">${REC_DATES[n]}</span>`:""}</div>` +
+      (id ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&hl=he" title="שיעור ${n}" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
           : `<div class="wait">${waitText}</div>`);
     box.appendChild(d);
   });
