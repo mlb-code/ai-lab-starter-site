@@ -98,8 +98,8 @@
   {
     "slug": "presentation-from-existing-content",
     "order": 17,
-    "status": "draft",
-    "published_at": null
+    "status": "live",
+    "published_at": "2026-12-28"
   },
   {
     "slug": "meeting-recording-to-action-items",
