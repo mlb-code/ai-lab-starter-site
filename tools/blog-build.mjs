@@ -419,6 +419,7 @@ function footer(year) {
       <a href="/blog/">כל המאמרים</a>
       <a href="https://my.starter.ai-lab.co.il/">כניסה לאזור האישי</a>
       <a href="https://ai-lab.co.il" target="_blank" rel="noopener">AI Lab לילדים ונוער, <span class="nw">גילאי 9 עד 17</span></a>
+      <a href="https://news.ai-lab.co.il" target="_blank" rel="noopener">חדשות AI בעברית, <span class="nw">news.ailab</span></a>
     </div>
   </div>
   <div class="foot-b">

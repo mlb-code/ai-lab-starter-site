@@ -36,6 +36,7 @@
 - [הרשמה מוקדמת](https://starter.ai-lab.co.il/#seat)
 - [שאלות נפוצות](https://starter.ai-lab.co.il/#faq)
 - [AI Lab לילדים ונוער](https://ai-lab.co.il)
+- [news.ailab: חדשות AI בעברית שסוכני AI כותבים ובודקים, כל טענה עם מקור](https://news.ai-lab.co.il/)
 
 ## מדריכים בבלוג
 - https://ai-lab.co.il/blog/ai-course-for-adults.html
