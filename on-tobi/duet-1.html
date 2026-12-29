@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פרק 04 — Claude Duet | AI Lab</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0a0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d12;--bg-2:#0f131a;--panel:#12171f;--panel-2:#161c25;
+  --line:#232b36;--line-soft:#1b222c;
+  --txt:#dfe4ea;--txt-dim:#98a1ad;--txt-faint:#6d7783;
+  --amber:#d99b3c;--amber-soft:#8a6326;--amber-glow:rgba(217,155,60,.11);
+  --ok:#5f8f6a;--mono:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:"Heebo",-apple-system,"Segoe UI",Arial,sans-serif;font-weight:300;
+  line-height:1.65;-webkit-font-smoothing:antialiased;overflow:hidden;
+  background-image:
+    radial-gradient(1100px 620px at 88% -12%,rgba(217,155,60,.075),transparent 62%),
+    radial-gradient(900px 520px at 6% 108%,rgba(86,116,152,.07),transparent 62%),
+    linear-gradient(180deg,#0d1119 0%,#0a0d12 55%,#080b0f 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cg fill='none' stroke='%23d99b3c' stroke-opacity='.055'%3E%3Ccircle cx='450' cy='450' r='120'/%3E%3Ccircle cx='450' cy='450' r='230'/%3E%3Ccircle cx='450' cy='450' r='340'/%3E%3Ccircle cx='450' cy='450' r='440'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-opacity='.022'%3E%3Cpath d='M450 10v880M10 450h880'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:min(120vh,120vw) min(120vh,120vw);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);
+}
+h1,h2,h3{font-weight:500;line-height:1.28;margin:0}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+button{font-family:"Heebo",sans-serif;cursor:pointer;border-radius:4px;transition:border-color .15s,color .15s,background .15s}
+
+.deck{position:relative;z-index:1;display:flex;flex-direction:column;height:100dvh}
+.tb-back{color:var(--txt-faint);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:3px 10px;transition:color .15s,border-color .15s}
+.tb-back:hover{color:var(--amber);border-color:var(--amber-soft)}
+.topbar{display:flex;align-items:center;gap:14px;padding:11px 22px;border-bottom:1px solid var(--line);background:rgba(10,13,18,.72);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--txt-faint);flex:none}
+.topbar .b{color:var(--amber)}
+.tb-title{color:var(--txt-dim);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbar{height:2px;background:var(--line-soft);flex:none}
+.pbar div{height:100%;background:var(--amber);width:0;transition:width .25s ease}
+#stage{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;align-items:stretch;justify-content:center}
+.slide{
+  display:none;flex-direction:column;justify-content:center;justify-content:safe center;
+  width:100%;max-width:1150px;
+  padding:clamp(24px,4.5vh,60px) clamp(20px,4.5vw,58px) clamp(24px,4.5vh,54px);
+  animation:fade .22s ease;
+}
+.slide.active{display:flex}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:11px}
+.kick .n{border:1px solid var(--amber-soft);border-radius:2px;padding:2px 8px;letter-spacing:.1em}
+.slide h2{font-size:clamp(24px,4vw,36px);margin-bottom:8px}
+.rule{height:1px;background:linear-gradient(to left,var(--amber-soft),transparent 65%);margin:16px 0 22px}
+.lead{color:var(--txt-dim);font-size:clamp(15.5px,2vw,18.5px);max-width:66ch;margin:0 0 22px}
+
+ul.b{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.b li{position:relative;padding-inline-start:20px;font-size:clamp(15.5px,2vw,18.5px)}
+ul.b li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:6px;height:6px;background:var(--amber-soft);border-radius:1px}
+ul.b li b{font-weight:500;color:#fff}
+ul.b li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
+ul.num{list-style:none;margin:0;padding:0;display:grid;gap:13px;counter-reset:n}
+ul.num li{position:relative;padding-inline-start:38px;font-size:clamp(15px,1.9vw,17.5px);counter-increment:n}
+ul.num li::before{content:counter(n,decimal-leading-zero);position:absolute;inset-inline-start:0;top:.15em;font-family:var(--mono);font-size:12px;color:var(--amber);border:1px solid var(--amber-soft);border-radius:2px;padding:1px 5px}
+ul.num li b{font-weight:500;color:#fff}
+ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{border:1px solid var(--line);background:rgba(18,23,31,.86);border-radius:4px;padding:16px 17px}
+.card h3{font-size:15.5px;margin-bottom:6px}
+.card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.11em;color:var(--amber);display:block;margin-bottom:7px}
+.card p{margin:0;color:var(--txt-dim);font-size:14px}
+.card ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.card ul li{font-size:13.5px;color:var(--txt-dim);padding-inline-start:13px;position:relative}
+.card ul li::before{content:"·";position:absolute;inset-inline-start:2px;color:var(--amber)}
+
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.compare .bad{border-color:#4a3030}
+.compare .good{border-color:var(--amber-soft)}
+.compare .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;margin-bottom:8px;display:block}
+.bad .lbl{color:#c07a68}.good .lbl{color:var(--amber)}
+.compare p{font-size:14px;color:var(--txt);margin:0;white-space:pre-wrap}
+
+/* קופסת "מה עושים עכשיו" */
+.do{border:1px solid var(--line);background:rgba(18,23,31,.9);border-radius:4px;padding:17px 18px 16px;margin-top:6px}
+.do-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.do-h b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
+.do-h span{font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
+.do-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.check{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.check b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ok);display:block;margin-bottom:8px}
+.check ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.check li{font-size:13.5px;color:var(--txt-dim);padding-inline-start:19px;position:relative}
+.check li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--ok);font-size:12px}
+
+.ex{border:1px solid var(--amber-soft);background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9);border-radius:4px;padding:20px 20px 18px;margin-top:4px}
+.ex-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:6px}
+.ex-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px}
+.ex-time{font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
+.model{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;padding:3px 9px;border-radius:2px;border:1px solid var(--line);color:var(--txt-faint)}
+.model.fable{border-color:var(--amber-soft);color:var(--amber)}
+.model-note{border-inline-start:2px solid var(--line);padding-inline-start:11px;color:var(--txt-dim);font-size:13.5px;margin:0 0 14px}
+.model-note b{color:var(--txt);font-weight:500}
+.ex h3{font-size:clamp(17px,2.4vw,20px);width:100%}
+.ex .goal{color:var(--txt-dim);font-size:14.5px;margin:0 0 12px}
+
+.pbox{position:relative;margin:13px 0 0}
+.pbox pre{margin:0;background:rgba(10,13,18,.88);border:1px solid var(--line);border-radius:4px;padding:14px 15px;font-family:"Heebo",sans-serif;font-size:13.5px;line-height:1.6;color:var(--txt-dim);white-space:pre-wrap;direction:rtl;max-height:40vh;overflow:auto}
+.copy{position:absolute;top:8px;inset-inline-end:8px;background:var(--panel);border:1px solid var(--line);color:var(--txt-faint);font-family:var(--mono);font-size:11px;padding:4px 10px;z-index:2}
+.copy:hover{border-color:var(--amber-soft);color:var(--amber)}
+.copy.done{border-color:#3c5a44;color:var(--ok)}
+.pcap{font-family:var(--mono);font-size:11px;color:var(--txt-faint);letter-spacing:.05em;margin:0 0 6px}
+
+.note{border-inline-start:2px solid var(--amber-soft);padding-inline-start:12px;color:var(--txt-dim);font-size:14px;margin-top:18px}
+.note b{color:var(--txt);font-weight:500}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 11px;text-align:right;vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--amber);font-weight:400;background:var(--panel)}
+.tbl td{color:var(--txt-dim)}
+.tbl td:first-child{color:var(--txt)}
+.tbl .ui{font-family:var(--mono);font-size:11px;color:var(--txt-faint);display:block}
+.tbl b.hl{color:var(--amber);font-weight:500}
+.scroll{overflow-x:auto}
+
+.title-slide .big{font-size:clamp(30px,6vw,54px);line-height:1.18;margin:14px 0 18px}
+.title-slide .sub{color:var(--txt-dim);font-size:clamp(16px,2.2vw,20px);max-width:60ch}
+.title-slide .meta{margin-top:26px;font-family:var(--mono);font-size:11.5px;color:var(--txt-faint);letter-spacing:.1em;border-top:1px solid var(--line);padding-top:14px}
+
+.navbar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 22px 14px;border-top:1px solid var(--line);background:rgba(10,13,18,.72)}
+.navbar button{background:transparent;border:1px solid var(--line);color:var(--txt-dim);font-size:13.5px;padding:7px 17px}
+.navbar button:hover{border-color:var(--amber-soft);color:var(--amber);background:var(--amber-glow)}
+.navbar button:disabled{opacity:.32;cursor:default}
+.navbar button:disabled:hover{border-color:var(--line);color:var(--txt-dim);background:transparent}
+.navbar .sp{flex:1}
+.navbar .hint{font-family:var(--mono);font-size:10.5px;color:var(--txt-faint);letter-spacing:.06em}
+@media (max-width:640px){
+  .topbar{padding:9px 14px;gap:9px;font-size:10.5px}
+  .tb-title{display:none}
+  .slide{padding:20px 16px 34px}
+  .navbar{padding:9px 14px 12px}
+  .navbar .hint{display:none}
+  .pbox pre{max-height:44vh}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="topbar">
+    <span class="b">AI Lab</span><span>· פרק 04</span>
+    <span class="tb-title">סוכן אישי: Claude Duet</span>
+    <a class="tb-back" href="index.html">חזרה לפורטל</a>
+    <span class="mono"><span id="cur">1</span> / <span id="tot">11</span></span>
+  </div>
+  <div class="pbar"><div id="pfill"></div></div>
+
+  <main id="stage">
+
+    <!-- 1 -->
+    <section class="slide title-slide active">
+      <div class="kick">פרק 04 · יחידות 13–15 · סוכן אישי</div>
+      <h1 class="big">Claude Duet</h1>
+      <p class="sub">עד היום אתה פתחת שיחה וקלוד ענה. היום מכירים סוכן: קלוד שעובד בשבילך גם כשאתה לא מולו. מתקינים, מחברים יומן ומייל פרטיים, ונותנים לו משימה ראשונה.</p>
+      <div class="meta">AI LAB · מאיר לביא · CLAUDE DUET</div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide">
+      <div class="kick">10 דקות חזרה</div>
+      <h2>מה כבר יש לך</h2>
+      <div class="rule"></div>
+      <ul class="b">
+        <li><b>פרויקט עם חומר הגלם</b> <span>הסיכומים החודשיים נמצאים בתיקייה של הפרויקט, וקלוד עובד רק מהם.</span></li>
+        <li><b>Instructions</b> <span>כללים שכותבים פעם אחת: רק בעברית, בלי מידע מבחוץ, קיצורים נשארים כמו שהם.</span></li>
+        <li><b>קודם פרקים, אחר כך שלד, ורק אז מסמך</b> <span>קלוד מציע, אתה מאשר. שלד מתקנים בחמש דקות.</span></li>
+        <li><b>השלמות רק ב-Word, במחשב שלך</b> <span>קובץ שיש בו השלמות לא חוזר לקלוד.</span></li>
+      </ul>
+      <p class="note"><b>שאלה אליך:</b> מה מכל זה אתה כבר עושה לבד, בלי לפתוח את המצגת?</p>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide">
+      <div class="kick">שיעורי הבית</div>
+      <h2>מראים את המסמך ואת האינפוגרפיקה</h2>
+      <div class="rule"></div>
+      <p class="lead">פותחים את מה שהכנת מאז השיעור הקודם. אתה מראה, ואני שואל.</p>
+      <div class="do">
+        <div class="do-h"><b>עושים עכשיו</b><span>15 דקות</span></div>
+        <ul class="num">
+          <li><b>המסמך המאושר.</b> <span>מה תיקנת עם קלוד, וכמה סבבים זה לקח?</span></li>
+          <li><b>האינפוגרפיקה ב-Word.</b> <span>שלושת המסרים, ציר הזמן והמספרים: האם אלה מה שהיית בוחר בעצמך?</span></li>
+          <li><b>ההשלמות וה-PDF.</b> <span>כמה מקומות "להשלים" היו, וכמה זמן לקח למלא אותם ביד?</span></li>
+        </ul>
+      </div>
+      <p class="note"><b>נתקעת באמצע?</b> זה בסדר. פותחים את <a href="annual-1.html#12" style="color:var(--amber)">שקף שיעורי הבית</a> ומסיימים עכשיו ביחד, ואת Duet מקצרים.</p>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide">
+      <div class="kick"><span class="n">יחידה 13</span> הרעיון האחד של היום</div>
+      <h2>צ'אט עונה כשפונים אליו. סוכן עובד גם לבד</h2>
+      <div class="rule"></div>
+      <div class="compare">
+        <div class="card"><span class="lbl mono" style="color:var(--txt-faint)">צ'אט · מה שעשינו עד היום</span>
+          <p>אתה פותח שיחה, כותב בקשה, ומקבל תשובה.</p>
+          <ul><li>עובד רק כשאתה מולו</li><li>רואה רק את מה שהעלית לשיחה</li><li>לא עושה שום דבר מחוץ לשיחה</li></ul></div>
+        <div class="card good"><span class="lbl mono">סוכן · החידוש של היום</span>
+          <p>אתה נותן משימה או שגרה, והוא מבצע וחוזר אליך.</p>
+          <ul><li>עובד גם כשהאפליקציה סגורה</li><li>רואה את היומן והמייל שחיברת לו</li><li>מכין דברים, ומבקש אישור לפני פעולה חשובה</li></ul></div>
+      </div>
+      <p class="note"><b>במילה אחת:</b> צ'אט הוא יועץ שיושב מולך. סוכן הוא עוזר אישי שקיבל ממך מפתחות לחלק מהדברים.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide">
+      <div class="kick"><span class="n">יחידה 13</span> מה הוא עושה בפועל</div>
+      <h2>יום רגיל עם Claude Duet</h2>
+      <div class="rule"></div>
+      <ul class="b">
+        <li><b>תדריך בוקר</b> <span>כל בוקר: מה ביומן היום, ואילו מיילים מחכים לך.</span></li>
+        <li><b>בדיקה כל כמה שעות</b> <span>הוא עובר על מה שחיברת לו, ומעדכן אם משהו דורש אותך. הוא לא בודק כל דקה, אז דבר דחוף הוא עלול לראות באיחור.</span></li>
+        <li><b>משימות</b> <span>"תכין לי...", "תבדוק...", "תסכם...". הוא עובד, ואתה חוזר לתוצאה כשנוח לך.</span></li>
+        <li><b>שגרות</b> <span>בקשה שחוזרת בזמן קבוע. למשל: כל יום חמישי אחר הצהריים, רשימה של מה שהבטחת השבוע.</span></li>
+      </ul>
+      <p class="note"><b>מה הוא לא עושה:</b> לא מתקשר ולא שולח SMS לאנשים אחרים, לא מעביר כסף בין חשבונות, ולא נכנס לחשבון של מישהו אחר.</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide">
+      <div class="kick"><span class="n">יחידה 13</span> מי עוד בשוק</div>
+      <h2>ארבעה סוכנים אישיים, ולמה דווקא Duet</h2>
+      <div class="rule"></div>
+      <div class="scroll"><table class="tbl">
+        <tr><th>הסוכן</th><th>של מי</th><th>מה צריך כדי להשתמש</th></tr>
+        <tr><td><b class="hl">Claude Duet</b></td><td>Anthropic, החברה של קלוד</td><td>מנוי קלוד בתשלום. אין תוספת מחיר, וזמין בישראל.</td></tr>
+        <tr><td>Instinct</td><td>חברה עצמאית</td><td>אפליקציה נפרדת, או דרך טלגרם וסיגנל. באמצע דצמבר הוא ירד מוואטסאפ ברוב העולם.</td></tr>
+        <tr><td>ChatGPT dots</td><td>OpenAI</td><td>מנוי ChatGPT בתשלום.</td></tr>
+        <tr><td>Gemini Tasks</td><td>Google</td><td>חשבון גוגל. לפי הפרסומים, חלק מהיכולות פתוחות גם בלי תשלום.</td></tr>
+      </table></div>
+      <div class="grid2" style="margin-top:16px">
+        <div class="card"><span class="tag mono">למה Duet מתאים לך</span><ul>
+          <li>אתה כבר משלם על קלוד, אז הוא לא עולה לך עוד שקל</li>
+          <li>אותו חשבון, אותה צורת עבודה שכבר למדת</li>
+          <li>מה שכבר חיברת לקלוד עובר אליו אוטומטית</li></ul></div>
+        <div class="card"><span class="tag mono">ביושר</span><ul>
+          <li>כל הארבעה עושים דברים דומים</li>
+          <li>מי שחי בתוך Gmail ולא משלם על קלוד, יכול להתחיל אצל גוגל</li>
+          <li>התחום משתנה כל חודש. הטבלה נכונה לדצמבר 2026</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <div class="kick"><span class="n">יחידה 13</span> הקו האדום</div>
+      <h2>לפני שמחברים: מה נכנס, ומה נשאר בחוץ</h2>
+      <div class="rule"></div>
+      <p class="lead">סוכן רואה כל מה שמחברים אליו. לכן מחליטים <b>מראש</b> מה מחברים, ולא אחר כך.</p>
+      <div class="compare">
+        <div class="card good"><span class="lbl mono">מחברים</span>
+          <ul><li>המייל הפרטי שלך</li><li>היומן הפרטי שלך</li></ul></div>
+        <div class="card bad"><span class="lbl mono">לא מחברים</span>
+          <ul><li>מייל ויומן של העבודה</li><li>כל חשבון שיש בו חומר רגיש או מסווג</li><li>חשבון של מישהו אחר, גם אם יש לך סיסמה</li></ul></div>
+      </div>
+      <div class="do" style="margin-top:16px">
+        <div class="do-h"><b>מי מאשר מה</b><span>כך Duet בנוי</span></div>
+        <ul class="num">
+          <li><b>בלי לשאול:</b> דברים קטנים, כמו לשמור טיוטה של מייל או להוסיף ליומן אירוע בלי מוזמנים.</li>
+          <li><b>רק באישור שלך:</b> לשלוח מייל, לשלם, ופעולות חשובות אחרות. הוא מראה מה הוא עומד לעשות ומחכה.</li>
+        </ul>
+      </div>
+      <p class="note"><b>כלל שנשאר מהשיעורים הקודמים:</b> חומר מהעבודה לא עולה לשום חיבור. Duet הוא לדברים האישיים שלך.</p>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide">
+      <div class="kick"><span class="n">יחידה 14</span> התקנה</div>
+      <h2>מתקינים: קודם בטלפון, אחר כך במחשב</h2>
+      <div class="rule"></div>
+      <div class="do">
+        <div class="do-h"><b>עושים עכשיו</b><span>7 דקות</span></div>
+        <ul class="num">
+          <li><b>בטלפון:</b> נכנסים ל-<span class="mono">claude.com/product/claude-duet</span> ומורידים את האפליקציה. <span>יש לאייפון ולאנדרואיד.</span></li>
+          <li><b>נכנסים עם חשבון הקלוד שלך.</b> <span>אותו מייל שאיתו אתה נכנס לקלוד במחשב. לא פותחים חשבון חדש.</span></li>
+          <li><b>במחשב:</b> פותחים בדפדפן את <span class="mono">claude.ai/duet</span>. <span>במק יש גם אפליקציה. במחשב Windows עובדים דרך הדפדפן.</span></li>
+          <li><b>מדלגים בינתיים על החיבורים.</b> <span>אותם עושים בשקף הבא, ביחד.</span></li>
+        </ul>
+        <div class="check"><b>מה בודקים</b><ul>
+          <li>אותו שם משתמש מופיע בטלפון ובמחשב</li>
+          <li>נפתח מסך של Claude Duet, ולא הצ'אט הרגיל של קלוד</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide">
+      <div class="kick"><span class="n">יחידה 14</span> חיבורים</div>
+      <h2>מחברים יומן ומייל, ובודקים מה הוא רואה</h2>
+      <div class="rule"></div>
+      <div class="do">
+        <div class="do-h"><b>עושים עכשיו</b><span>8 דקות</span></div>
+        <ul class="num">
+          <li>מחברים את <b>היומן הפרטי</b>. <span>נפתח חלון של גוגל. בוחרים את החשבון הפרטי ומאשרים.</span></li>
+          <li>מחברים את <b>המייל הפרטי</b>, באותה דרך.</li>
+          <li>שולחים את שאלת הבדיקה.</li>
+        </ul>
+        <div class="pbox"><button class="copy" type="button">העתק</button><pre>אילו אפליקציות מחוברות אליך כרגע?
+ומה אתה רואה ביומן שלי למחר? ענה רק בעברית, בקצרה.</pre></div>
+        <div class="check"><b>מה בודקים</b><ul>
+          <li>ברשימה מופיעים רק היומן והמייל הפרטיים</li>
+          <li>מה שהוא כותב על מחר תואם ליומן שלך</li>
+          <li>מופיע חשבון שלא התכוונת לחבר? מנתקים אותו עכשיו, בהגדרות</li></ul></div>
+      </div>
+      <p class="note"><b>כמו ה-Instructions בפרויקט:</b> בהגדרות של Duet יש Rules. כותבים שם פעם אחת "ענה לי רק בעברית", ולא חוזרים על זה.</p>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide">
+      <div class="kick"><span class="n">יחידה 15</span> משימה ראשונה</div>
+      <h2>משימה אחת עכשיו, ושגרה אחת לכל שבוע</h2>
+      <div class="rule"></div>
+      <p class="pcap">משימה · מתחילה מיד</p>
+      <div class="pbox"><button class="copy" type="button">העתק</button><pre>עבור על המיילים שקיבלתי בשבוע האחרון.
+הכן לי רשימה קצרה: מה מחכה לתשובה שלי, ומה אפשר לארכב בלי לקרוא.
+אל תשלח, אל תמחק ואל תארכב שום דבר. רק רשימה.</pre></div>
+      <p class="pcap" style="margin-top:16px">שגרה · חוזרת כל שבוע</p>
+      <div class="pbox"><button class="copy" type="button">העתק</button><pre>כל יום חמישי ב-16:00 הכן לי רשימה של מה שהתחייבתי אליו השבוע במייל וביומן,
+ומה מתוכו עדיין פתוח. רק רשימה, בלי לשלוח כלום.</pre></div>
+      <div class="check"><b>מה בודקים</b><ul>
+        <li>הרשימה נכונה? פותחים שני מיילים ומשווים בעיניים</li>
+        <li>הוא ביקש אישור למשהו? קוראים מה בדיוק, ורק אז לוחצים Allow once</li>
+        <li>השגרה מופיעה ברשימת המשימות המתוזמנות</li></ul></div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide">
+      <div class="kick"><span class="n">יחידה 15</span> השליטה אצלך</div>
+      <h2>איך עוצרים, ואיך מוחקים</h2>
+      <div class="rule"></div>
+      <div class="scroll"><table class="tbl">
+        <tr><th>מה רוצים</th><th>איפה</th><th>מה קורה</th></tr>
+        <tr><td>הפסקה זמנית</td><td>בהגדרות של Duet <span class="ui">Pause all scheduled tasks</span></td><td>השגרות, הבדיקות ותדריך הבוקר נעצרים. המידע נשמר.</td></tr>
+        <tr><td>לנתק חיבור אחד</td><td>בהגדרות של קלוד, בחיבורים</td><td>הוא מפסיק לראות את החשבון הזה. מה שכבר קרא יכול להישאר בשיחות ובזיכרון.</td></tr>
+        <tr><td>לכבות לגמרי</td><td>בהגדרות <span class="ui">Turn off Claude Duet</span></td><td>Duet מפסיק לעבוד. הצ'אט הרגיל של קלוד ממשיך כרגיל.</td></tr>
+        <tr><td>למחוק את המידע</td><td>אחרי הכיבוי <span class="ui">Delete data</span></td><td>משאירים את האפליקציה פתוחה עד שהמחיקה מסתיימת.</td></tr>
+      </table></div>
+      <p class="note"><b>כדאי לדעת:</b> העבודה של Duet ברקע נספרת במכסה השבועית של המנוי שלך. אם קלוד נהיה איטי או נעצר באמצע השבוע, מכבים את תדריך הבוקר או את הבדיקות.</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide">
+      <div class="kick">סיכום</div>
+      <h2>מה יש לך, ומה עושים עד הפעם הבאה</h2>
+      <div class="rule"></div>
+      <div class="grid2">
+        <div class="card"><span class="tag mono">בידך עכשיו</span><h3>סוכן אישי שמחובר ליומן ולמייל</h3><ul>
+          <li>Claude Duet בטלפון ובמחשב</li>
+          <li>רק חשבונות פרטיים מחוברים</li>
+          <li>שגרה אחת שרצה כל יום חמישי</li></ul></div>
+        <div class="card"><span class="tag mono">עד השיעור הבא</span><h3>שבוע אחד עם Duet</h3><ul>
+          <li>קוראים את תדריך הבוקר שלוש פעמים לפחות</li>
+          <li>נותנים לו שלוש משימות קטנות מהחיים שלך</li>
+          <li>רושמים: מה חסך לך זמן, ומה לא עבד</li></ul></div>
+      </div>
+      <p class="note"><b>ולא לשכוח:</b> חומר מהעבודה נשאר בפרויקט ובמחשב שלך, לפי הכללים שכבר קבענו. Duet הוא לדברים האישיים.</p>
+    </section>
+
+  </main>
+
+  <div class="navbar">
+    <button id="prev" type="button">הקודם</button>
+    <button id="next" type="button">הבא</button>
+    <span class="sp"></span>
+    <span class="hint mono">חצים במקלדת · מקש רווח</span>
+    <button id="fs" type="button">מסך מלא</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  document.getElementById('tot').textContent=slides.length;
+  var cur=document.getElementById('cur'),fill=document.getElementById('pfill'),
+      prev=document.getElementById('prev'),next=document.getElementById('next'),stage=document.getElementById('stage');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    cur.textContent=i+1;
+    fill.style.width=((i+1)/slides.length*100)+'%';
+    prev.disabled=(i===0); next.disabled=(i===slides.length-1);
+    stage.scrollTop=0;
+    if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+  }
+  prev.onclick=function(){show(i-1)}; next.onclick=function(){show(i+1)};
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+    if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
+    else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+    else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(slides.length-1)}
+  });
+  var x0=null;
+  stage.addEventListener('touchstart',function(e){x0=e.changedTouches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(x0===null)return; var d=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(d)>60) show(d<0?i+1:i-1);
+  },{passive:true});
+  document.getElementById('fs').onclick=function(){
+    if(document.fullscreenElement){document.exitFullscreen()}
+    else{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  };
+  [].forEach.call(document.querySelectorAll('.copy'),function(b){
+    b.onclick=function(){
+      var t=b.parentNode.querySelector('pre').textContent, done=function(){
+        b.textContent='הועתק ✓';b.classList.add('done');
+        setTimeout(function(){b.textContent='העתקה';b.classList.remove('done')},1700);
+      };
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){leg(t,done)})}
+      else{leg(t,done)}
+    };
+  });
+  function leg(t,done){
+    var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
+    document.body.appendChild(a);a.focus();a.setSelectionRange(0,t.length);
+    try{document.execCommand('copy');done()}catch(e){}
+    document.body.removeChild(a);
+  }
+  var h=parseInt(location.hash.replace('#',''),10);
+  show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
