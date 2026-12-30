@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 00 · התקנות וסביבת הפיתוח | AI Lab</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d12;--bg-2:#0f131a;--panel:#12171f;--panel-2:#161c25;
+  --line:#232b36;--line-soft:#1b222c;
+  --txt:#dfe4ea;--txt-dim:#98a1ad;--txt-faint:#6d7783;
+  --amber:#d99b3c;--amber-soft:#8a6326;--amber-glow:rgba(217,155,60,.11);
+  --ok:#5f8f6a;--mono:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:"Heebo",-apple-system,"Segoe UI",Arial,sans-serif;font-weight:300;
+  line-height:1.65;-webkit-font-smoothing:antialiased;overflow:hidden;
+  background-image:
+    radial-gradient(1100px 620px at 88% -12%,rgba(217,155,60,.075),transparent 62%),
+    radial-gradient(900px 520px at 6% 108%,rgba(86,116,152,.07),transparent 62%),
+    linear-gradient(180deg,#0d1119 0%,#0a0d12 55%,#080b0f 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M64 0H0v64' fill='none' stroke='%23ffffff' stroke-opacity='.032' stroke-width='1'/%3E%3Cpath d='M0 0h1v1H0z' fill='%23d99b3c' fill-opacity='.10'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-position:center;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);
+}
+h1,h2,h3{font-weight:500;line-height:1.28;margin:0}
+a{color:var(--amber)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+button{font-family:"Heebo",sans-serif;cursor:pointer;border-radius:4px;transition:border-color .15s,color .15s,background .15s}
+
+.deck{position:relative;z-index:1;display:flex;flex-direction:column;height:100dvh}
+.tb-back{color:var(--txt-faint);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:3px 10px;transition:color .15s,border-color .15s;white-space:nowrap}
+.tb-back:hover{color:var(--amber);border-color:var(--amber-soft)}
+.topbar{display:flex;align-items:center;gap:14px;padding:11px 22px;border-bottom:1px solid var(--line);background:rgba(10,13,18,.72);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--txt-faint);flex:none}
+.topbar .b{color:var(--amber)}
+.tb-title{color:var(--txt-dim);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbar{height:2px;background:var(--line-soft);flex:none}
+.pbar div{height:100%;background:var(--amber);width:0;transition:width .25s ease}
+#stage{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;align-items:stretch;justify-content:center}
+.slide{
+  display:none;flex-direction:column;justify-content:center;justify-content:safe center;
+  width:100%;max-width:1150px;min-width:0;
+  padding:clamp(24px,4.5vh,60px) clamp(20px,4.5vw,58px) clamp(24px,4.5vh,54px);
+  animation:fade .22s ease;
+}
+.slide.active{display:flex}
+.slide>*{flex-shrink:0}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.slide h2{font-size:clamp(24px,4vw,36px);margin-bottom:8px}
+.rule{height:1px;background:linear-gradient(to left,var(--amber-soft),transparent 65%);margin:16px 0 22px}
+.lead{color:var(--txt-dim);font-size:clamp(15.5px,2vw,18.5px);max-width:66ch;margin:0 0 22px}
+.lead b,.note b{color:var(--txt);font-weight:500}
+p.para{color:var(--txt);font-size:clamp(15.5px,2vw,18px);max-width:66ch;margin:0 0 16px}
+p.para b{font-weight:500;color:#fff}
+
+ul.b{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.b li{position:relative;padding-inline-start:20px;font-size:clamp(15.5px,2vw,18.5px)}
+ul.b li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:6px;height:6px;background:var(--amber-soft);border-radius:1px}
+ul.b li b{font-weight:500;color:#fff}
+ul.b li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
+ul.num{list-style:none;margin:0;padding:0;display:grid;gap:13px;counter-reset:n}
+ul.num li{position:relative;padding-inline-start:38px;font-size:clamp(15px,1.9vw,17.5px);counter-increment:n}
+ul.num li::before{content:counter(n,decimal-leading-zero);position:absolute;inset-inline-start:0;top:.15em;font-family:var(--mono);font-size:12px;color:var(--amber);border:1px solid var(--amber-soft);border-radius:2px;padding:1px 5px}
+ul.num li b{font-weight:500;color:#fff}
+ul.num li span{display:block;color:var(--txt-dim);font-size:.9em;margin-top:2px}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);background:rgba(18,23,31,.86);border-radius:4px;padding:16px 17px;min-width:0}
+.card h3{font-size:15.5px;margin-bottom:6px}
+.card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.11em;color:var(--amber);display:block;margin-bottom:7px}
+.card p{margin:0;color:var(--txt-dim);font-size:14px}
+.card ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.card ul li{font-size:13.5px;color:var(--txt-dim);padding-inline-start:13px;position:relative}
+.card ul li::before{content:"·";position:absolute;inset-inline-start:2px;color:var(--amber)}
+.card.hi{border-color:var(--amber-soft);background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9)}
+
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.compare .bad{border-color:#4a3030}
+.compare .good{border-color:var(--amber-soft)}
+.compare .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;margin-bottom:8px;display:block}
+.bad .lbl{color:#c07a68}.good .lbl{color:var(--amber)}
+
+.do{border:1px solid var(--line);background:rgba(18,23,31,.9);border-radius:4px;padding:17px 18px 16px;margin-top:6px}
+.do-h{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.do-h b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px;font-weight:500}
+.do-h span{font-family:var(--mono);font-size:11px;color:var(--txt-faint)}
+.do-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.check{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.check b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ok);display:block;margin-bottom:8px}
+.check ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.check li{font-size:13.5px;color:var(--txt-dim);padding-inline-start:19px;position:relative}
+.check li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--ok);font-size:12px}
+
+/* רשימת הכנה עם סימון */
+.prep{border:1px solid var(--amber-soft);background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9);border-radius:4px;padding:8px 18px 10px}
+.prep label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line-soft);font-size:clamp(15px,1.9vw,17px);color:var(--txt);cursor:pointer}
+.prep label:first-child{border-top:0}
+.prep input{width:20px;height:20px;margin-top:3px;accent-color:var(--amber);flex:none;cursor:pointer}
+.prep label:has(input:checked){color:var(--txt-faint);text-decoration:line-through}
+.prep label span small{display:block;color:var(--txt-faint);font-size:.82em;text-decoration:none}
+
+.ex{border:1px solid var(--amber-soft);background:linear-gradient(180deg,var(--amber-glow),transparent 60%),rgba(18,23,31,.9);border-radius:4px;padding:20px 20px 18px;margin-top:4px}
+.ex-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:6px}
+.ex-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;color:#12100b;background:var(--amber);padding:3px 9px;border-radius:2px}
+.model{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;padding:3px 9px;border-radius:2px;border:1px solid var(--line);color:var(--txt-faint)}
+.ex h3{font-size:clamp(17px,2.4vw,20px);width:100%}
+.ex .goal{color:var(--txt-dim);font-size:14.5px;margin:0 0 12px}
+
+.pbox{position:relative;margin:13px 0 0}
+.pbox pre{margin:0;background:rgba(10,13,18,.88);border:1px solid var(--line);border-radius:4px;padding:14px 15px;padding-top:40px;font-family:"Heebo",sans-serif;font-size:14px;line-height:1.6;color:var(--txt-dim);white-space:pre-wrap;overflow-wrap:anywhere;direction:rtl;max-height:40vh;overflow:auto}
+.copy{position:absolute;top:8px;inset-inline-end:8px;background:var(--panel);border:1px solid var(--line);color:var(--txt-faint);font-family:var(--mono);font-size:11px;padding:4px 10px;z-index:2}
+.copy:hover{border-color:var(--amber-soft);color:var(--amber)}
+.copy.done{border-color:#3c5a44;color:var(--ok)}
+.pcap{font-family:var(--mono);font-size:11px;color:var(--txt-faint);letter-spacing:.05em;margin:0 0 6px}
+
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 11px;text-align:right;vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--amber);font-weight:400;background:var(--panel)}
+.tbl td{color:var(--txt-dim)}
+.tbl td:first-child{color:var(--txt)}
+.tbl b.hl{color:var(--amber);font-weight:500}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+kbd{font-family:var(--mono);font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:1px 6px;color:var(--txt);direction:ltr;unicode-bidi:isolate;display:inline-block}
+.note{border-inline-start:2px solid var(--amber-soft);padding-inline-start:12px;color:var(--txt-dim);font-size:14px;margin-top:18px}
+
+.title-slide .big{font-size:clamp(30px,6vw,54px);line-height:1.18;margin:14px 0 18px}
+.title-slide .sub{color:var(--txt-dim);font-size:clamp(16px,2.2vw,20px);max-width:60ch}
+.title-slide .meta{margin-top:26px;font-family:var(--mono);font-size:11.5px;color:var(--txt-faint);letter-spacing:.1em;border-top:1px solid var(--line);padding-top:14px}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.facts span{font-size:14px;color:var(--txt);border:1px solid var(--amber-soft);background:var(--amber-glow);border-radius:999px;padding:5px 14px}
+
+.rule-slide .huge{font-size:clamp(26px,5vw,46px);line-height:1.25;margin:20px 0 14px;color:#fff}
+.rule-slide .huge b{color:var(--amber);font-weight:500}
+
+.navbar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 22px 14px;border-top:1px solid var(--line);background:rgba(10,13,18,.72)}
+.navbar button{background:transparent;border:1px solid var(--line);color:var(--txt-dim);font-size:13.5px;padding:7px 17px}
+.navbar button:hover{border-color:var(--amber-soft);color:var(--amber);background:var(--amber-glow)}
+.navbar button:disabled{opacity:.32;cursor:default}
+.navbar button:disabled:hover{border-color:var(--line);color:var(--txt-dim);background:transparent}
+.navbar .sp{flex:1}
+.navbar .hint{font-family:var(--mono);font-size:10.5px;color:var(--txt-faint);letter-spacing:.06em}
+@media (max-width:640px){
+  .topbar{padding:9px 14px;gap:9px;font-size:10.5px}
+  .tb-title{display:none}
+  .slide{padding:20px 16px 34px}
+  .navbar{padding:9px 14px 12px}
+  .navbar .hint{display:none}
+  .pbox pre{max-height:44vh}
+  .prep{padding:6px 14px 8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="topbar">
+    <span class="b">AI Lab</span><span>· שיעור 00</span>
+    <span class="tb-title">שיעור 0: התקנות וסביבת הפיתוח</span>
+    <a class="tb-back" href="index.html">חזרה לפורטל</a>
+    <span class="mono"><span id="cur">1</span> / <span id="tot">16</span></span>
+  </div>
+  <div class="pbar"><div id="pfill"></div></div>
+
+  <main id="stage">
+    <!-- 1 -->
+    <section class="slide title-slide active">
+      <div class="kick">שיעור 00 · התקנות וסביבת הפיתוח</div>
+      <h1 class="big">מתארגנים<br>לבנייה</h1>
+      <p class="sub">את פליידייט כבר בנית עם Claude, והקבצים שלה יושבים אצלך במחשב. היום מסדרים סביבת עבודה מלאה: מתקינים את הכלים ביחד, פותחים בהם את הפרויקט הקיים, ושומרים אותו במקום בטוח. את הבנייה עצמה מתחילים בשיעור 1.</p>
+      <div class="facts"><span>בזום</span><span>ווינדוס</span><span>לא צריך להתקין שום דבר לבד</span></div>
+      <div class="meta">AI LAB · מאיר לביא · שיעור 00</div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide">
+      <div class="kick">מה נעשה היום</div>
+      <h2>ארבעה דברים, בסדר הזה</h2>
+      <div class="rule"></div>
+      <ul class="num">
+        <li><b>ההתקנות</b>: Cursor, Claude בתוך Cursor, ו-Claude בכרום. <span>אני מוביל, אתה מאשר. צעד אחרי צעד.</span></li>
+        <li><b>GitHub</b>: פותחים חשבון, ומקום פרטי ששומר את הפרויקט. <span>מעכשיו שום גרסה לא הולכת לאיבוד.</span></li>
+        <li><b>פליידייט נפתחת ב-Cursor</b>: לוקחים את הקבצים שכבר קיימים אצלך במחשב, נותנים אותם ל-Claude בתוך Cursor, ומעלים ל-GitHub.</li>
+        <li><b>סיור, ובקשה לשדרוג העיצוב</b>: מכירים את המסך, ולומדים איך כותבים בקשה שהופכת את האתר והאפליקציה למוצר מודרני יותר.</li>
+      </ul>
+      <p class="note">אתה משתף מסך, ואנחנו מתקינים אצלך.</p>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide">
+      <div class="kick">מה להכין מראש</div>
+      <h2>שיהיה ליד המחשב</h2>
+      <div class="rule"></div>
+      <p class="lead">לא צריך להתקין שום דבר לבד לפני השיעור. רק שהדברים האלה יהיו זמינים. אפשר לסמן, והסימון נשמר גם בפורטל.</p>
+      <div class="prep" id="prep">
+        <label><input type="checkbox"><span>מחשב הווינדוס, מחובר לחשמל ולאינטרנט<small>עם מצלמה ומיקרופון. במחשב נייד הם כבר בנויים.</small></span></label>
+        <label><input type="checkbox"><span>סיסמת הכניסה למחשב<small>ווינדוס עשוי לבקש אותה כדי לאשר התקנה.</small></span></label>
+        <label><input type="checkbox"><span>החשבון שלך ב-Claude: המייל והסיסמה<small>אותו חשבון שאיתו בנית את פליידייט.</small></span></label>
+        <label><input type="checkbox"><span>הטלפון לידך, לקודי אימות</span></label>
+        <label><input type="checkbox"><span>תיקיית הפרויקט של פליידייט, במחשב<small>התיקייה שבה Claude עבד עד היום. לא יודע איפה היא? נמצא אותה ביחד.</small></span></label>
+        <label><input type="checkbox"><span>כרטיס אשראי, למקרה שנצטרך לשדרג את המנוי של Claude<small>את התשלום אתה מקליד בעצמך. אני לא רואה ולא שומר פרטי כרטיס.</small></span></label>
+      </div>
+      <p class="pcap" id="prep-count" style="margin-top:8px"></p>
+      <p class="note"><b>מחשב של מקום העבודה?</b> לפעמים התקנת תוכנות חסומה בו. אם זה המצב, תגיד לי לפני השיעור ונמצא פתרון.</p>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide">
+      <div class="kick">לפני שמתחילים · הזום</div>
+      <h2>משתפים מסך, ואני עוזר מרחוק</h2>
+      <div class="rule"></div>
+      <p class="lead">נכנסים מהכפתור "כניסה לשיעור בזום" שבראש הפורטל. אותו חדר ישמש אותנו בכל השיעורים.</p>
+      <div class="grid2">
+        <div class="card hi"><span class="tag mono">להתחיל</span><h3>הכפתור הירוק בתחתית חלון הזום</h3><p>לוחצים עליו, בוחרים את המסך כולו, ומאשרים.</p></div>
+        <div class="card"><span class="tag mono">להפסיק</span><h3>הכפתור האדום בראש המסך</h3><p>בזמן השיתוף מופיע למעלה פס קטן של זום. הכפתור האדום שבו מפסיק את השיתוף.</p></div>
+      </div>
+      <p class="note"><b>בהתקנות, שליטה מרחוק:</b> כדי שההתקנה תלך מהר, אבקש דרך הזום לשלוט בעכבר ובמקלדת שלך. זום יציג לך בקשה, ורק אם תאשר זה יקרה. אתה רואה כל מה שאני עושה, ויכול להפסיק בכל רגע. סיסמאות ופרטי אשראי אתה תמיד מקליד בעצמך.</p>
+      <p class="note"><b>לפני שמשתפים:</b> סוגרים חלונות שלא רוצים שיראו, למשל מייל פתוח או הודעות.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide">
+      <div class="kick">התמונה הגדולה</div>
+      <h2>שלושה שמות, שלושה תפקידים</h2>
+      <div class="rule"></div>
+      <p class="lead">עד היום עבדת עם Claude באפליקציה שלו. מהיום עובדים ב-Cursor: אותו Claude, אותם קבצים, ולידם רואים כל הזמן מה יש בפרויקט ומה השתנה.</p>
+      <div class="grid2">
+        <div class="card hi"><span class="tag mono">01 · בית המלאכה</span><h3>Cursor</h3><p>התוכנה שבה עובדים. בצד אחד רואים את הקבצים של פליידייט, ובצד השני מדברים עם Claude.</p></div>
+        <div class="card"><span class="tag mono">02 · הבנאי</span><h3>Claude Code</h3><p>Claude בתוך Cursor. הוא קורא את הקבצים, משנה אותם ובודק את עצמו. לפני כל שינוי הוא שואל.</p></div>
+        <div class="card"><span class="tag mono">03 · הכספת</span><h3>GitHub</h3><p>שומר כל גרסה של הפרויקט. אם משהו נשבר, חוזרים לגרסה שעבדה.</p></div>
+      </div>
+      <p class="note"><b>ועוד עוזר אחד:</b> Claude בכרום. הוא רואה את האתר בדפדפן כמו שהורה יראה אותו, ויכול לבדוק שהמסכים עובדים.</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide">
+      <div class="kick">התקנה 01 · החשבון</div>
+      <h2>בודקים את החשבון ב-Claude</h2>
+      <div class="rule"></div>
+      <ul class="num">
+        <li><b>נכנסים לחשבון</b> <span>בדפדפן, בשורת הכתובת: <bdi class="mono" dir="ltr">claude.ai</bdi></span></li>
+        <li><b>בודקים את המסלול</b> <span>כדי לעבוד עם Claude בתוך Cursor ובכרום צריך מנוי בתשלום. אם צריך לשדרג, מחליטים ביחד על המסלול.</span></li>
+        <li><b>שומרים סימנייה</b> <span>לוחצים על הכוכב שבקצה שורת הכתובת.</span></li>
+      </ul>
+      <div class="scroll" style="margin-top:16px"><table class="tbl">
+        <tr><th></th><th>מה זה</th><th>למי</th></tr>
+        <tr><td><b class="hl">Free</b></td><td>מכסת שימוש קטנה, רק באתר</td><td>כדי להכיר ולנסות</td></tr>
+        <tr><td><b class="hl">Pro</b></td><td>מנוי חודשי, כולל Claude בתוך Cursor ו-Claude בכרום</td><td>מה שצריך כדי להתחיל</td></tr>
+        <tr><td><b class="hl">Max</b></td><td>אותו דבר, עם מכסת שימוש גדולה בהרבה</td><td>אם נראה בהמשך שהמכסה לא מספיקה</td></tr>
+      </table></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <div class="kick">התקנה 02 · Cursor</div>
+      <h2>מורידים ומתקינים את Cursor</h2>
+      <div class="rule"></div>
+      <ul class="num">
+        <li><b>נכנסים לאתר של Cursor</b> <span>בשורת הכתובת: <bdi class="mono" dir="ltr">cursor.com</bdi>, ולוחצים על כפתור ההורדה לווינדוס.</span></li>
+        <li><b>מריצים את קובץ ההתקנה</b> <span>הוא נמצא בתיקיית "הורדות". לחיצה כפולה, ומאשרים את מה שווינדוס שואל.</span></li>
+        <li><b>פותחים את Cursor ונרשמים</b> <span>בפתיחה הראשונה Cursor מבקש חשבון משלו. נרשמים עם אותו מייל. החשבון הבסיסי של Cursor מספיק לנו.</span></li>
+        <li><b>מצמידים לשורת המשימות</b> <span>קליק ימני על הסמל של Cursor בתחתית המסך, ו"הצמד לשורת המשימות".</span></li>
+      </ul>
+      <p class="note"><b>Cursor כולו באנגלית.</b> זה בסדר: עם Claude מדברים בעברית, ואת הכפתורים שצריך נכיר אחד אחד.</p>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide">
+      <div class="kick">התקנה 03 · רכיב עזר</div>
+      <h2>Git: מה שמאפשר לשמור גרסאות</h2>
+      <div class="rule"></div>
+      <p class="lead">Git היא תוכנה קטנה שרצה ברקע. Claude בתוך Cursor צריך אותה בווינדוס, והיא גם זו שמדברת עם GitHub. מתקינים פעם אחת ושוכחים ממנה.</p>
+      <ul class="num">
+        <li><b>מורידים</b> <span>מהאתר <bdi class="mono" dir="ltr">git-scm.com</bdi>, הגרסה לווינדוס.</span></li>
+        <li><b>מריצים את קובץ ההתקנה</b> <span>יש בו הרבה מסכים של שאלות. משאירים את ברירות המחדל ולוחצים <bdi class="mono" dir="ltr">Next</bdi> עד הסוף.</span></li>
+        <li><b>סוגרים ופותחים מחדש את Cursor</b> <span>כדי שיזהה את ההתקנה.</span></li>
+      </ul>
+      <p class="note"><b>Git ו-GitHub הם לא אותו דבר.</b> Git שומר גרסאות אצלך במחשב. GitHub הוא האתר שמחזיק עותק שלהן בענן.</p>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide">
+      <div class="kick">התקנה 04 · החיבור</div>
+      <h2>Claude בתוך Cursor</h2>
+      <div class="rule"></div>
+      <ul class="num">
+        <li><b>פותחים את רשימת התוספים</b> <span>בתוך Cursor, במקלדת: <kbd class="mono">Ctrl Shift X</kbd>. נפתחת רשימה בצד המסך.</span></li>
+        <li><b>מחפשים <bdi class="mono" dir="ltr">Claude Code</bdi></b> <span>בוחרים את התוסף של Anthropic, ולוחצים <bdi class="mono" dir="ltr">Install</bdi>.</span></li>
+        <li><b>מתחברים לחשבון</b> <span>פותחים את החלונית של Claude. הוא מבקש להתחבר, הדפדפן נפתח, ומאשרים עם החשבון שלך.</span></li>
+        <li><b>בוחרים מודל</b> <span>מגדירים פעם אחת את המודל שנעבוד איתו, כדי שלא תצטרך לבחור בכל פעם.</span></li>
+      </ul>
+      <p class="note"><b>שם אחד, שני מקומות:</b> ב-<bdi class="mono" dir="ltr">claude.ai</bdi> Claude עונה בשיחה. בתוך Cursor אותו Claude עובד על הקבצים עצמם.</p>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide">
+      <div class="kick">התקנה 05 · הדפדפן</div>
+      <h2>Claude בכרום</h2>
+      <div class="rule"></div>
+      <p class="lead">תוסף שמאפשר ל-Claude לראות דף אינטרנט וללחוץ בו, כמו משתמש. אצלנו הוא ישמש לבדיקות: לפתוח את פליידייט, לעבור בין המסכים ולספר מה לא עובד.</p>
+      <ul class="num">
+        <li><b>פותחים את חנות התוספים של כרום</b> <span>ומחפשים <bdi class="mono" dir="ltr">Claude</bdi>. בוחרים את התוסף של Anthropic.</span></li>
+        <li><b>מוסיפים לכרום</b> <span>ומאשרים את ההרשאות שהדפדפן מציג.</span></li>
+        <li><b>מתחברים עם אותו חשבון</b> <span>ומצמידים את הסמל של Claude לשורת התוספים, ליד שורת הכתובת.</span></li>
+      </ul>
+      <p class="note"><b>כלל זהירות:</b> התוסף פועל בתוך הדפדפן שלך, עם החשבונות שמחוברים בו. מפעילים אותו רק על האתר של פליידייט, ולא על דפים של בנק, מייל או תשלומים.</p>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide">
+      <div class="kick">GitHub · החשבון</div>
+      <h2>פותחים חשבון, ומקום פרטי לפרויקט</h2>
+      <div class="rule"></div>
+      <ul class="num">
+        <li><b>נרשמים</b> <span>באתר <bdi class="mono" dir="ltr">github.com</bdi>, עם המייל שלך. החשבון החינמי מספיק.</span></li>
+        <li><b>יוצרים ריפו חדש</b> <span>כפתור <bdi class="mono" dir="ltr">New repository</bdi>. שם: <bdi class="mono" dir="ltr">playdate</bdi>.</span></li>
+        <li><b>מסמנים <bdi class="mono" dir="ltr">Private</bdi></b> <span>כך רק אתה רואה את הקוד. את השאר משאירים ריק.</span></li>
+        <li><b>מעתיקים את הכתובת של הריפו</b> <span>היא מופיעה בדף שנפתח אחרי היצירה. נצטרך אותה בעוד רגע.</span></li>
+      </ul>
+      <p class="note"><b>ריפו</b> הוא התיקייה של הפרויקט, יחד עם כל הגרסאות שלה. לכל פרויקט ריפו אחד.</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide">
+      <div class="kick">פליידייט נפתחת ב-Cursor</div>
+      <h2>אותם קבצים, בית מלאכה חדש</h2>
+      <div class="rule"></div>
+      <p class="lead">לא בונים מחדש ולא מעתיקים. הקבצים שבנית עם Claude באפליקציה כבר נמצאים בתיקייה אצלך במחשב. פותחים את אותה תיקייה ב-Cursor, ו-Claude ממשיך מאיפה שהפרויקט עומד.</p>
+      <ul class="num">
+        <li><b>מוצאים את תיקיית הפרויקט</b> <span>התיקייה שבה Claude עבד עד היום. אם לא ברור איפה היא, רואים את זה באפליקציה של Claude, בפרויקט של פליידייט.</span></li>
+        <li><b>פותחים אותה ב-Cursor</b> <span>בתפריט העליון: <bdi class="mono" dir="ltr">File</bdi>, ואז <bdi class="mono" dir="ltr">Open Folder</bdi>, ובוחרים את התיקייה.</span></li>
+        <li><b>מאשרים שסומכים על התיקייה</b> <span>Cursor שואל פעם אחת אם התיקייה שלך. מאשרים.</span></li>
+        <li><b>נותנים ל-Claude להכיר את הפרויקט</b> <span>בחלונית של Claude, בבקשה שלמטה.</span></li>
+      </ul>
+      <div class="pbox"><p class="pcap">הבקשה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>קרא את כל הקבצים שבתיקייה הזאת, כולל המסמכים, ותסביר לי בחמש שורות, בעברית פשוטה, מה יש בפרויקט ובאיזה מצב הוא. אל תשנה שום דבר.</pre></div>
+      <p class="note"><b>Claude בתוך Cursor לא זוכר את השיחות מהאפליקציה.</b> הוא לומד את הפרויקט מהקבצים עצמם, ולכן המסמכים שכתבת חשובים.</p>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide">
+      <div class="kick">עכשיו אתה · מעלים ל-GitHub</div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">אתה עושה</span>
+          <h3>Claude מעלה את הפרויקט ל-GitHub</h3></div>
+        <p class="goal">אתה כותב בקשה אחת, ו-Claude עושה את כל הצעדים הטכניים. בפעם הראשונה ייפתח חלון בדפדפן שמבקש להתחבר ל-GitHub. מאשרים.</p>
+        <div class="pbox"><p class="pcap">הבקשה · להעתקה</p><button class="copy" type="button">העתקה</button><pre>הפוך את התיקייה הזאת לריפו של Git, צור נקודת שמירה ראשונה עם כל הקבצים, והעלה אותה לריפו הפרטי שלי ב-GitHub בכתובת: [להדביק כאן את הכתובת של הריפו]. לפני כל צעד תסביר לי במשפט אחד מה אתה עושה.</pre></div>
+        <div class="check"><b>מה בודקים</b><ul>
+          <li>Claude שואל לפני כל פעולה. קוראים מה הוא מתכוון לעשות, ורק אז מאשרים</li>
+          <li>באתר של GitHub, בדף של הריפו, מופיעים הקבצים של פליידייט</li>
+          <li>ליד שם הריפו כתוב <bdi class="mono" dir="ltr">Private</bdi></li></ul></div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide">
+      <div class="kick">סיור · המסך של Cursor</div>
+      <h2>ארבעה מקומות שצריך להכיר</h2>
+      <div class="rule"></div>
+      <div class="grid2">
+        <div class="card"><span class="tag mono">01 · בצד</span><h3>רשימת הקבצים</h3><p>כל מה שיש בתיקיית הפרויקט. לחיצה על קובץ פותחת אותו.</p></div>
+        <div class="card hi"><span class="tag mono">02 · החלונית של Claude</span><h3>כאן מבקשים</h3><p>כותבים בעברית רגילה מה רוצים. Claude מציע שינוי, ואתה מאשר.</p></div>
+        <div class="card"><span class="tag mono">03 · באמצע</span><h3>הקובץ הפתוח</h3><p>רואים בו מה Claude שינה: מה שנוסף מסומן בירוק, ומה שנמחק באדום.</p></div>
+        <div class="card"><span class="tag mono">04 · בדפדפן</span><h3>התוצאה</h3><p>פותחים את הקובץ של האפליקציה בכרום, ורואים את פליידייט כמו שהורה יראה אותה.</p></div>
+      </div>
+      <div class="scroll" style="margin-top:16px"><table class="tbl">
+        <tr><th>אצלנו אומרים</th><th>בממשק כתוב</th><th>מה זה</th></tr>
+        <tr><td>נקודת שמירה</td><td><bdi class="mono" dir="ltr">Commit</bdi></td><td>צילום מצב של הפרויקט, עם משפט שמתאר מה השתנה</td></tr>
+        <tr><td>העלאה</td><td><bdi class="mono" dir="ltr">Push</bdi></td><td>שולחים את נקודות השמירה מהמחשב ל-GitHub</td></tr>
+      </table></div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide">
+      <div class="kick">בקשה לשדרוג העיצוב</div>
+      <h2>מה כותבים כדי לקבל מוצר מודרני</h2>
+      <div class="rule"></div>
+      <p class="lead">"תעשה את זה יפה יותר" נותן תוצאה אקראית. בקשה טובה לעיצוב בנויה מארבעה חלקים, וכל אחד מהם חוסך סבב תיקונים.</p>
+      <div class="grid2">
+        <div class="card hi"><span class="tag mono">01 · למי ולמה</span><h3>מי משתמש ומה הוא צריך להרגיש</h3><p>הורים, בטלפון, בין לבין. מוצר שנעים לפתוח ושמבינים בו מיד מה חשוב.</p></div>
+        <div class="card"><span class="tag mono">02 · מה חשוב</span><h3>איך זה צריך להיראות</h3><p>נקי ואוורירי, היררכיה ברורה, הצבעים של פליידייט. מתארים במילים שלך, לא במונחים של מעצבים.</p></div>
+        <div class="card"><span class="tag mono">03 · מה לא משנים</span><h3>הגבולות</h3><p>פעולות, טקסטים ונגישות נשארים כמו שהם. בלי זה Claude עלול "לשפר" גם דברים שעובדים.</p></div>
+        <div class="card"><span class="tag mono">04 · איך עובדים</span><h3>קודם הצעה, אחר כך מסך אחד</h3><p>Claude מציע כיוונים ואתה בוחר. מעצבים מסך אחד, בודקים, ורק אז ממשיכים לשאר.</p></div>
+      </div>
+      <p class="note"><b>לפני שמתחילים:</b> מבקשים מ-Claude נקודת שמירה. אם העיצוב החדש לא מוצא חן בעיניך, חוזרים אליה בבקשה אחת.</p>
+    </section>
+
+    <!-- 15b -->
+    <section class="slide">
+      <div class="kick">בקשה לשדרוג העיצוב · הנוסח</div>
+      <div class="ex">
+        <div class="ex-top"><span class="ex-badge mono">להעתקה</span>
+          <h3>הבקשה המלאה</h3></div>
+        <p class="goal">זה נוסח התחלה. משנים בו את מה שלא מתאים לך, ומוסיפים דוגמה לאפליקציה שאתה אוהב את המראה שלה, אם יש כזאת.</p>
+        <div class="pbox"><p class="pcap">הבקשה · להעתקה</p><button class="copy" type="button">העתקה</button><pre style="max-height:none">אני רוצה לשדרג את העיצוב של פליידייט, גם של דף ההרשמה וגם של האפליקציה, כך שייראו כמו מוצר מודרני שהורים נהנים לפתוח בטלפון.
+
+מה חשוב לי:
+- מראה נקי ואוורירי, עם היררכיה ברורה: בכל מסך רואים קודם את הדבר הכי חשוב.
+- להישאר עם הצבעים של פליידייט, ולשפר טיפוגרפיה, ריווחים, כרטיסים, כפתורים ואייקונים.
+- קודם כול טלפון. עברית, מימין לשמאל.
+
+מה לא משנים:
+- שום פעולה ושום טקסט. כל כפתור ממשיך לעשות בדיוק מה שהוא עושה היום.
+- הנגישות שכבר קיימת נשארת.
+
+איך עובדים:
+1. קודם תקרא את הקבצים, ותציע לי שני כיוונים עיצוביים בכמה שורות כל אחד. אל תשנה כלום עד שאבחר.
+2. אחרי שבחרתי, תעצב מחדש רק את מסך הבית, ותגיד לי איפה לבדוק.
+3. רק אחרי שאישרתי את מסך הבית, תמשיך לשאר המסכים, מסך אחד בכל פעם.</pre></div>
+        <div class="check"><b>מה בודקים</b><ul>
+          <li>Claude מציע כיוונים ולא מתחיל לשנות לפני שבחרת</li>
+          <li>אחרי מסך הבית: פותחים בכרום, בודקים שכל כפתור עדיין עובד, ומבקשים נקודת שמירה</li>
+          <li>משהו לא מוצא חן בעיניך? אומרים לו מה בדיוק, במילים פשוטות, והוא מתקן</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide">
+      <div class="kick">בסוף השיעור</div>
+      <h2>מה יהיה מותקן ומוכן</h2>
+      <div class="rule"></div>
+      <div class="grid2">
+        <div class="card hi"><span class="tag mono">01 · Cursor + Claude Code</span><h3>בית המלאכה</h3><p>מותקן, מחובר לחשבון, ומוצמד לשורת המשימות.</p></div>
+        <div class="card"><span class="tag mono">02 · GitHub</span><h3>הכספת</h3><p>חשבון על המייל שלך, וריפו פרטי עם כל הקבצים של פליידייט.</p></div>
+        <div class="card"><span class="tag mono">03 · Claude בכרום</span><h3>העוזר לבדיקות</h3><p>מותקן, מחובר ומוצמד ליד שורת הכתובת.</p></div>
+        <div class="card"><span class="tag mono">04 · הפורטל</span><h3>הדף הזה, בסימניות</h3><p>שמור בדפדפן, כדי שתמיד תדע מה הבא.</p></div>
+      </div>
+      <p class="note"><b>לא הספקנו הכול?</b> זה קורה. מה שנשאר משלימים בתחילת השיעור הבא.</p>
+    </section>
+
+    <!-- 17 -->
+    <section class="slide title-slide">
+      <div class="kick">מה קורה אחרי</div>
+      <h1 class="big">שיעור 1:<br>מתחילים לבנות</h1>
+      <p class="sub">מהשיעור הבא עובדים על פליידייט עצמה: מחברים את האפליקציה למקום שבו המידע נשמר, כדי שמה שהורה אחד עושה יופיע אצל האחרים.</p>
+      <ul class="b" style="margin-top:20px">
+        <li><b>עד אז</b><span>לפתוח את Cursor לבד, ולהתחיל את שדרוג העיצוב עם הבקשה מהשיעור: לבחור כיוון, ולעצב את מסך הבית.</span></li>
+        <li><b>הזום</b><span>הכפתור "כניסה לשיעור בזום" בפורטל. אותו חדר, תמיד.</span></li>
+        <li><b>ההקלטות</b><span>כל שיעור בזום מוקלט ומופיע בפורטל, לצפייה חוזרת.</span></li>
+        <li><b>שאלה באמצע השבוע?</b><span>שולחים לי בוואטסאפ.</span></li>
+      </ul>
+      <div class="meta">AI LAB · מאיר לביא · <a class="tb-back" href="index.html" style="margin-inline-start:8px">חזרה לפורטל</a></div>
+    </section>
+
+  </main>
+
+  <div class="navbar">
+    <button id="prev" type="button">הקודם</button>
+    <button id="next" type="button">הבא</button>
+    <span class="sp"></span>
+    <span class="hint mono">חצים במקלדת · מקש רווח</span>
+    <button id="fs" type="button">מסך מלא</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  document.getElementById('tot').textContent=slides.length;
+  var cur=document.getElementById('cur'),fill=document.getElementById('pfill'),
+      prev=document.getElementById('prev'),next=document.getElementById('next'),stage=document.getElementById('stage');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    cur.textContent=i+1;
+    fill.style.width=((i+1)/slides.length*100)+'%';
+    prev.disabled=(i===0); next.disabled=(i===slides.length-1);
+    stage.scrollTop=0;
+    if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+  }
+  prev.onclick=function(){show(i-1)}; next.onclick=function(){show(i+1)};
+  document.addEventListener('keydown',function(e){
+    var tg=e.target.tagName;
+    if((tg==='BUTTON'||tg==='INPUT'||tg==='A')&&(e.key===' '||e.key==='Enter'))return;
+    if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
+    else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+    else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(slides.length-1)}
+  });
+  var x0=null;
+  stage.addEventListener('touchstart',function(e){x0=e.changedTouches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(x0===null)return; var d=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(d)>60) show(d<0?i+1:i-1);
+  },{passive:true});
+  document.getElementById('fs').onclick=function(){
+    if(document.fullscreenElement){document.exitFullscreen()}
+    else{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  };
+  [].forEach.call(document.querySelectorAll('.copy'),function(b){
+    b.onclick=function(){
+      var t=b.parentNode.querySelector('pre').textContent, done=function(){
+        b.textContent='הועתק ✓';b.classList.add('done');
+        setTimeout(function(){b.textContent='העתקה';b.classList.remove('done')},1700);
+      };
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){leg(t,done)})}
+      else{leg(t,done)}
+    };
+  });
+  function leg(t,done){
+    var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.top='0';a.style.right='0';a.style.opacity='0';
+    document.body.appendChild(a);a.focus();a.setSelectionRange(0,t.length);
+    try{document.execCommand('copy');done()}catch(e){}
+    document.body.removeChild(a);
+  }
+
+  /* רשימת ההכנה: אותו מפתח כמו בפורטל (erez-tasks-l0), כדי שהסימונים יהיו משותפים */
+  var KEY='erez-tasks-l0', saved=[];
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){saved=[]}
+  var boxes=[].slice.call(document.querySelectorAll('#prep input')), cnt=document.getElementById('prep-count');
+  function upd(){
+    var d=boxes.filter(function(c){return c.checked}).length;
+    cnt.textContent=d===boxes.length?'הכל מוכן ✓':'סימנת '+d+' מתוך '+boxes.length;
+  }
+  boxes.forEach(function(c,k){
+    c.checked=!!saved[k];
+    c.addEventListener('change',function(){saved[k]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){} upd();});
+  });
+  upd();
+
+  var h=parseInt(location.hash.replace('#',''),10);
+  show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
