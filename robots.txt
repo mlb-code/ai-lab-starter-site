@@ -1,39 +1,25 @@
+# starter.ai-lab.co.il: robots.txt
+# קבוצה אחת משותפת. בוט שיש לו קבוצה משלו מתעלם מהקבוצה של "*",
+# ולכן כל הבוטים רשומים כאן יחד ומקבלים בדיוק את אותם כללים.
+# האתר הציבורי פתוח לכולם, כולל סוכני AI ומנועי תשובות. סגורים רק דף הכניסה והפורטל.
 User-agent: *
-Allow: /
-
-# Internal / auth pages — not for indexing
-Disallow: /login.html
-Disallow: /portal/
-
-# ── Explicitly welcome AI / answer-engine crawlers (GEO) ──
 User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
+User-agent: Claude-User
+User-agent: Claude-SearchBot
 User-agent: Claude-Web
-Allow: /
-
 User-agent: anthropic-ai
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
+User-agent: Perplexity-User
 User-agent: Google-Extended
-Allow: /
-
 User-agent: Applebot-Extended
-Allow: /
-
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
 User-agent: CCBot
 Allow: /
+Disallow: /login.html
+Disallow: /portal/
 
 Sitemap: https://starter.ai-lab.co.il/sitemap.xml

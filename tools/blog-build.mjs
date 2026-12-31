@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Blog build for starter.ai-lab.co.il — zero dependencies, Node 22+.
 // Reads blog/src/*.md + blog/queue.json, renders every "live" article to blog/<slug>/index.html,
-// plus blog/index.html, blog/feed.xml, and the blog section of sitemap.xml.
+// plus blog/index.html, blog/feed.xml, the blog section of sitemap.xml, and the article list in llms.txt.
 // Deterministic: output depends only on the source files and queue.json (no clock reads).
 // Usage: node tools/blog-build.mjs [--root=<repo dir>] [--check]
 //   --check  validate only, write nothing (exit 1 on errors in live articles)
@@ -338,8 +338,8 @@ const ANALYTICS = `<script defer src="/assets/track.js"></script>
     fbq('init', '1494500642118868');
     fbq('track', 'PageView');
   </script>`;
-const PUBLISHER = { "@type": "Organization", name: "AI Lab", url: "https://ai-lab.co.il", logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png` } };
-const AUTHOR = { "@type": "Person", name: "מאיר לביא", alternateName: "Meir Lavi", url: `${SITE}/`, jobTitle: "מנחה ומייסד AI Lab" };
+const PUBLISHER = { "@type": "Organization", "@id": "https://ai-lab.co.il/#org", name: "AI Lab", url: "https://ai-lab.co.il", logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png` } };
+const AUTHOR = { "@type": "Person", "@id": `${SITE}/#meir`, name: "מאיר לביא", alternateName: "Meir Lavi", url: `${SITE}/#who`, jobTitle: "מנחה ומייסד AI Lab" };
 const OG_IMAGE = `${SITE}/og-blog-2026-12.jpg`;
 
 function head({ title, description, canonical, ogType, extraMeta = "", ld = [] }) {
@@ -615,6 +615,23 @@ export function updateSitemap(xml, live) {
   return out.replace(/\s*<\/urlset>/, `\n${blog}\n</urlset>`);
 }
 
+// Regenerates only the article list under the "## מאמרים בבלוג" heading of llms.txt (up to the next "## " heading);
+// everything else is kept byte-for-byte. If the heading is missing, llms.txt is left untouched.
+export const LLMS_BLOG_HEADING = "## מאמרים בבלוג";
+export function updateLlms(text, live) {
+  const marker = `\n${LLMS_BLOG_HEADING}\n`;
+  const start = text.indexOf(marker);
+  if (start === -1) return text;
+  const bodyStart = start + marker.length;
+  const rel = text.slice(bodyStart).search(/\n## /);
+  const end = rel === -1 ? text.length : bodyStart + rel;
+  const oneLine = v => String(v ?? "").replace(/\s+/g, " ").trim();
+  const newestFirst = [...live].sort((x, y) => y.published_at.localeCompare(x.published_at) || (y.order - x.order) || x.slug.localeCompare(y.slug));
+  const items = newestFirst.map(a => `- [${oneLine(a.title).replace(/([\[\]])/g, "\\$1")}](${SITE}/blog/${a.slug}/): ${oneLine(a.description)}`);
+  const body = ["", `- [כל המאמרים](${SITE}/blog/): הרשימה המלאה, מהחדש לישן`, ...items, ""].join("\n");
+  return text.slice(0, bodyStart) + body + (rel === -1 ? "" : text.slice(end));
+}
+
 // ---------------------------------------------------------------- write
 export function writeIfChanged(file, content) {
   if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === content) return false;
@@ -639,6 +656,8 @@ export function build({ root = repoRoot(), write = true, log = console } = {}) {
   outputs.set("blog/feed.xml", renderFeed(live));
   const smPath = path.join(root, "sitemap.xml");
   if (fs.existsSync(smPath)) outputs.set("sitemap.xml", updateSitemap(fs.readFileSync(smPath, "utf8"), live));
+  const llmsPath = path.join(root, "llms.txt");
+  if (fs.existsSync(llmsPath)) outputs.set("llms.txt", updateLlms(fs.readFileSync(llmsPath, "utf8"), live));
 
   // stale generated article pages (article moved back to draft or deleted)
   const liveSlugs = new Set(live.map(a => a.slug));

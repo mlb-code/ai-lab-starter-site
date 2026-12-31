@@ -13,7 +13,7 @@
 | הפעלה אוטומטית כל יום ב-06:00 UTC | `.github/workflows/blog-publish.yml` |
 | עיצוב (אותו עיצוב של `/learn/`) | `blog/blog.css` |
 
-הקבצים שהבנייה מייצרת (לא עורכים אותם ידנית, הם נדרסים): `blog/index.html`, `blog/<slug>/index.html`, `blog/feed.xml`, והחלק של `/blog/` בתוך `sitemap.xml`.
+הקבצים שהבנייה מייצרת (לא עורכים אותם ידנית, הם נדרסים): `blog/index.html`, `blog/<slug>/index.html`, `blog/feed.xml`, החלק של `/blog/` בתוך `sitemap.xml`, ורשימת המאמרים תחת הכותרת `## מאמרים בבלוג` בתוך `llms.txt` (שאר `llms.txt` נערך ידנית ולא נדרס).
 
 `_config.yml` בשורש הריפו מוציא את `blog/src`, את הקובץ הזה ואת `tools` מהאתר הציבורי, כדי שטיוטות לא יופיעו כעמודים כפולים.
 

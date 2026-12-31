@@ -53,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A blog sitemap.xml
+          git add -A blog sitemap.xml llms.txt
           if git diff --cached --quiet; then echo "אין שינויים"; echo "pushed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "${{ steps.pub.outputs.published }}" != "0" ]; then MSG="blog: publish ${{ steps.pub.outputs.urls }}"; else MSG="blog: sync queue/build"; fi
           git commit -m "$MSG"
