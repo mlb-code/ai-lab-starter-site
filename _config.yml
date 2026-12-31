@@ -4,3 +4,7 @@ exclude:
   - blog/src
   - blog/README-blog.md
   - tools
+  # קבצי עבודה פנימיים וטיוטות: נשארים בריפו, לא עולים לאתר הציבורי (31.12.2026)
+  - index-v2-draft.html
+  - messaging-notes-2026-10.md
+  - "הצעה-תוכן-לכל-אדם-2026-10.md"
