@@ -3,6 +3,7 @@
 exclude:
   - blog/src
   - blog/README-blog.md
+  - blog/queue.json
   - tools
   # קבצי עבודה פנימיים וטיוטות: נשארים בריפו, לא עולים לאתר הציבורי (31.12.2026)
   - index-v2-draft.html
